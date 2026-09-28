@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Local agent skills (npx skills add)
+.agents/
+/.*/skills/
+skills-lock.json
+.loopkit/

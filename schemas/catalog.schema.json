@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hertls.dev/schemas/icon-catalog.schema.json",
+  "title": "Hertls Icon Catalog",
+  "type": "object",
+  "required": ["version", "icons"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string" },
+    "icons": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/icon" }
+    }
+  },
+  "$defs": {
+    "weight": {
+      "enum": ["thin", "light", "regular", "bold", "fill", "duotone"]
+    },
+    "icon": {
+      "type": "object",
+      "required": ["name", "pascalName", "categories", "tags", "aliases", "weights", "introducedIn"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "pascalName": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "categories": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "aliases": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "weights": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/weight" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "introducedIn": { "type": "string" },
+        "deprecated": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

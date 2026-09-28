@@ -1,0 +1,26 @@
+{
+  "name": "hertls-icons",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hertls expressive 24x24 multi-weight icon system.",
+  "scripts": {
+    "generate": "node scripts/generate-icons.mjs && node scripts/generate-preview.mjs",
+    "validate": "node scripts/validate-icons.mjs",
+    "check": "npm run generate && npm run validate && tsc --noEmit",
+    "dev": "npm run generate && vite",
+    "build": "npm run generate && npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.7.3",
+    "vite": "5.4.14"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/catalog.schema.json",
+  "version": "0.1.0",
+  "icons": {
+    "camera": {
+      "name": "camera",
+      "pascalName": "Camera",
+      "categories": ["media", "devices"],
+      "tags": ["photo", "picture", "capture"],
+      "aliases": [],
+      "weights": ["thin", "light", "regular", "bold", "fill", "duotone"],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    }
+  }
+}
