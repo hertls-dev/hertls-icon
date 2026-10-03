@@ -33,6 +33,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import { CATEGORY_ID_PATTERN, saveCategories } from "@/lib/catalog-api";
+import { cn } from "@/lib/utils";
 import type { CategoryInfo, IconEntry } from "@/lib/icons";
 
 type Draft = { label: string; description: string };
@@ -84,7 +85,9 @@ export function CategoryManager({
     if (!label) return;
     const description = editDraft.description.trim() || undefined;
     const ok = await save(
-      categories.map((category) => (category.id === id ? { id, label, description } : category)),
+      categories.map((category) =>
+        category.id === id ? { ...category, label, description } : category,
+      ),
     );
     if (ok) setEditingId(null);
   }
@@ -203,7 +206,13 @@ export function CategoryManager({
                   </form>
                 </li>
               ) : (
-                <li key={category.id} className="flex items-center gap-2 rounded-lg border p-2">
+                <li
+                  key={category.id}
+                  className={cn(
+                    "flex items-center gap-2 rounded-lg border p-2",
+                    category.parent && "ml-6",
+                  )}
+                >
                   <div className="flex flex-col">
                     <Button
                       variant="ghost"

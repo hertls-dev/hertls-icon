@@ -16,9 +16,14 @@ export async function saveCategories(
 ) {
   const body: CategoryUpdate = {
     categories: Object.fromEntries(
-      categories.map(({ id, label, description }) => [
+      categories.map(({ id, label, description, parent, members }) => [
         id,
-        description ? { label, description } : { label },
+        {
+          label,
+          ...(description ? { description } : {}),
+          ...(parent ? { parent } : {}),
+          ...(members ? { members } : {}),
+        },
       ]),
     ),
     iconCategories: Object.fromEntries(icons.map((icon) => [icon.name, icon.categories])),
