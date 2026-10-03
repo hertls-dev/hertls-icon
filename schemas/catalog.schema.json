@@ -3,16 +3,31 @@
   "$id": "https://hertls.dev/schemas/icon-catalog.schema.json",
   "title": "Hertls Icon Catalog",
   "type": "object",
-  "required": ["version", "icons"],
+  "required": ["version", "categories", "icons"],
   "properties": {
     "$schema": { "type": "string" },
     "version": { "type": "string" },
+    "categories": {
+      "description": "Category registry. Key order is display order; icon entries reference these keys.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+      "additionalProperties": { "$ref": "#/$defs/category" }
+    },
     "icons": {
       "type": "object",
       "additionalProperties": { "$ref": "#/$defs/icon" }
     }
   },
   "$defs": {
+    "category": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
     "weight": {
       "enum": ["thin", "light", "regular", "bold", "fill", "duotone"]
     },

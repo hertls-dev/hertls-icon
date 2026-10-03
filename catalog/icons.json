@@ -1,14 +1,50 @@
 {
   "$schema": "../schemas/catalog.schema.json",
   "version": "0.1.0",
+  "categories": {
+    "system": {
+      "label": "系统",
+      "description": "Navigation, actions, status and other UI chrome."
+    },
+    "sports": {
+      "label": "体育",
+      "description": "Sports, fitness and outdoor activities."
+    },
+    "home": {
+      "label": "居家",
+      "description": "Household, furniture and daily life."
+    },
+    "media": {
+      "label": "媒体",
+      "description": "Photo, video, audio and playback."
+    },
+    "devices": {
+      "label": "设备",
+      "description": "Hardware and electronic devices."
+    }
+  },
   "icons": {
     "camera": {
       "name": "camera",
       "pascalName": "Camera",
-      "categories": ["media", "devices"],
-      "tags": ["photo", "picture", "capture"],
+      "categories": [
+        "media",
+        "devices"
+      ],
+      "tags": [
+        "photo",
+        "picture",
+        "capture"
+      ],
       "aliases": [],
-      "weights": ["thin", "light", "regular", "bold", "fill", "duotone"],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
       "introducedIn": "0.1.0",
       "deprecated": false
     }

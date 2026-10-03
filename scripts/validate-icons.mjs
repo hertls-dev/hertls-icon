@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import Ajv2020 from "ajv/dist/2020.js";
-import { ALLOWED_TAGS, DEFAULT_STROKE_WIDTH, ICON_WEIGHTS, parseSvg, toPascalCase } from "./lib/svg.mjs";
+import { checkCatalog } from "./lib/catalog.mjs";
+import { ALLOWED_TAGS, DEFAULT_STROKE_WIDTH, ICON_WEIGHTS, parseSvg } from "./lib/svg.mjs";
 
 const root = process.cwd();
 const iconsDir = path.join(root, "icons");
@@ -11,25 +11,10 @@ const schema = JSON.parse(await fs.readFile(path.join(root, "schemas", "catalog.
 const allowedWeights = new Set(ICON_WEIGHTS);
 const allowedElements = new Set(["svg", ...ALLOWED_TAGS]);
 const forbidden = [/<script\b/i, /\son\w+\s*=/i, /<filter\b/i, /<mask\b/i, /<text\b/i, /<defs\b/i, /\stransform\s*=/i, /\sstyle\s*=/i, /\sid\s*=/i, /\shref\s*=/i, /url\(/i];
-const errors = [];
+const errors = checkCatalog(catalog, schema);
 let checked = 0;
 
-const validateCatalog = new Ajv2020({ allErrors: true }).compile(schema);
-if (!validateCatalog(catalog)) {
-  for (const err of validateCatalog.errors) errors.push(`catalog${err.instancePath}: ${err.message}`);
-}
-
-const pascalOwners = new Map();
 for (const [name, meta] of Object.entries(catalog.icons)) {
-  if (meta.name !== name) errors.push(`${name}: catalog name must match key`);
-  if (meta.pascalName !== toPascalCase(name)) {
-    errors.push(`${name}: pascalName should be ${toPascalCase(name)}, got ${meta.pascalName}`);
-  }
-  if (pascalOwners.has(meta.pascalName)) {
-    errors.push(`${name}: pascalName ${meta.pascalName} collides with ${pascalOwners.get(meta.pascalName)}`);
-  }
-  pascalOwners.set(meta.pascalName, name);
-
   for (const weight of meta.weights) {
     if (!allowedWeights.has(weight)) {
       errors.push(`${name}: unsupported weight ${weight}`);
