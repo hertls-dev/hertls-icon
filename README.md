@@ -66,6 +66,19 @@ Stroke weights render with fixed default stroke widths (thin 1, light 1.5, regul
 
 Never edit files under `packages/react/src/icons/generated/` manually.
 
+Every icon is exported twice, as `<Name>` and `<Name>Icon` (for example `Image` and `ImageIcon`), so names that match browser globals can be imported without shadowing them.
+
+## Author icons from geometry definitions
+
+`scripts/author/icons.cjs` defines icons once (regular stroke geometry, fill silhouette, duotone surface) and renders all six weights, including fill knockouts via path booleans.
+
+```bash
+npm run author                 # create defined icons that don't exist yet in icons/
+npm run author -- trash edit   # rewrite these icons from their definitions
+```
+
+Existing icons are only overwritten when named. Catalog entries are added for new icons only, so categories and tags edited later are kept. Review every weight in `dist/author/sheet.html`, then run `npm run generate` and `npm run validate`.
+
 ## HTML rendering
 
 The React playground mounts through `apps/playground/index.html`. `IconBase` renders icons as inline SVG, so the browser DOM contains real `<svg>` and child geometry nodes rather than `<img>` tags.

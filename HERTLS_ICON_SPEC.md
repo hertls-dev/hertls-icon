@@ -131,7 +131,7 @@ Each icon entry SHOULD define:
 
 - `name`: kebab-case public source name;
 - `pascalName`: generated component name;
-- `categories`: broad browsing groups;
+- `categories`: broad browsing groups, by id from the catalog's `categories` registry;
 - `tags`: search terms;
 - `aliases`: alternate names;
 - `weights`: available source weights;
@@ -139,6 +139,12 @@ Each icon entry SHOULD define:
 - `deprecated`: optional lifecycle flag.
 
 The catalog MUST NOT duplicate SVG path data.
+
+### Category registry
+
+`catalog.categories` declares every category once, keyed by a kebab-case id with a required `label` and optional `description`. Key order is display order. Icon entries MUST only reference declared ids; `npm run validate` rejects unknown ones.
+
+In development, the playground (`npm run dev`) can add, rename, reorder and delete categories and assign them to icons. Edits pass the same validation and are written back to `catalog/icons.json`; the static build is read-only.
 
 ## 6. Canonical node representation
 

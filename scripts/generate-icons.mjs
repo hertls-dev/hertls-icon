@@ -50,6 +50,9 @@ for (const file of await fs.readdir(outDir)) {
   }
 }
 
-const index = generatedNames.map((name) => `export { ${name} } from "./${name}";`).join("\n") + "\n";
+// Each icon is also exported as `<Name>Icon`, so names like Image, File or Link
+// can be imported without shadowing the browser globals of the same name.
+const index =
+  generatedNames.map((name) => `export { ${name}, ${name} as ${name}Icon } from "./${name}";`).join("\n") + "\n";
 await fs.writeFile(path.join(outDir, "index.ts"), index);
 console.log(`Generated ${generatedNames.length} React icon component(s): ${generatedNames.join(", ")}`);
