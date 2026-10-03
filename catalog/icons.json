@@ -24,6 +24,237 @@
     }
   },
   "icons": {
+    "alert-circle": {
+      "name": "alert-circle",
+      "pascalName": "AlertCircle",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "warning",
+        "error",
+        "attention",
+        "警告",
+        "错误",
+        "注意"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "alert-triangle": {
+      "name": "alert-triangle",
+      "pascalName": "AlertTriangle",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "warning",
+        "caution",
+        "danger",
+        "警告",
+        "危险",
+        "注意"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "arrow-down": {
+      "name": "arrow-down",
+      "pascalName": "ArrowDown",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "down",
+        "bottom",
+        "下",
+        "向下",
+        "下箭头"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "arrow-left": {
+      "name": "arrow-left",
+      "pascalName": "ArrowLeft",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "back",
+        "previous",
+        "返回",
+        "左箭头",
+        "上一步"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "arrow-right": {
+      "name": "arrow-right",
+      "pascalName": "ArrowRight",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "next",
+        "forward",
+        "前进",
+        "右箭头",
+        "下一步"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "arrow-up": {
+      "name": "arrow-up",
+      "pascalName": "ArrowUp",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "up",
+        "top",
+        "上",
+        "向上",
+        "上箭头"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "bell": {
+      "name": "bell",
+      "pascalName": "Bell",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "notification",
+        "alert",
+        "reminder",
+        "通知",
+        "提醒",
+        "消息",
+        "铃铛"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "bookmark": {
+      "name": "bookmark",
+      "pascalName": "Bookmark",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "save",
+        "favorite",
+        "read later",
+        "书签",
+        "收藏",
+        "稍后阅读"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "calendar": {
+      "name": "calendar",
+      "pascalName": "Calendar",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "date",
+        "schedule",
+        "event",
+        "日历",
+        "日期",
+        "日程"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "camera": {
       "name": "camera",
       "pascalName": "Camera",
@@ -35,6 +266,1146 @@
         "photo",
         "picture",
         "capture"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "check": {
+      "name": "check",
+      "pascalName": "Check",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "done",
+        "ok",
+        "confirm",
+        "确认",
+        "完成",
+        "勾选",
+        "对勾"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "check-circle": {
+      "name": "check-circle",
+      "pascalName": "CheckCircle",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "success",
+        "done",
+        "complete",
+        "成功",
+        "完成",
+        "通过"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "chevron-down": {
+      "name": "chevron-down",
+      "pascalName": "ChevronDown",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "caret",
+        "expand",
+        "dropdown",
+        "下",
+        "展开",
+        "下拉"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "chevron-left": {
+      "name": "chevron-left",
+      "pascalName": "ChevronLeft",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "caret",
+        "back",
+        "previous",
+        "左",
+        "返回",
+        "折叠"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "chevron-right": {
+      "name": "chevron-right",
+      "pascalName": "ChevronRight",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "caret",
+        "next",
+        "右",
+        "进入",
+        "更多"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "chevron-up": {
+      "name": "chevron-up",
+      "pascalName": "ChevronUp",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "caret",
+        "collapse",
+        "上",
+        "收起"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "clock": {
+      "name": "clock",
+      "pascalName": "Clock",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "time",
+        "history",
+        "pending",
+        "时间",
+        "历史",
+        "等待"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "copy": {
+      "name": "copy",
+      "pascalName": "Copy",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "duplicate",
+        "clipboard",
+        "复制",
+        "拷贝"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "download": {
+      "name": "download",
+      "pascalName": "Download",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "save",
+        "export",
+        "下载",
+        "保存",
+        "导出"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "edit": {
+      "name": "edit",
+      "pascalName": "Edit",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "pencil",
+        "write",
+        "modify",
+        "编辑",
+        "修改",
+        "铅笔"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "external-link": {
+      "name": "external-link",
+      "pascalName": "ExternalLink",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "open",
+        "new window",
+        "outbound",
+        "外部链接",
+        "新窗口",
+        "跳转"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "eye": {
+      "name": "eye",
+      "pascalName": "Eye",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "view",
+        "show",
+        "visible",
+        "preview",
+        "查看",
+        "显示",
+        "可见",
+        "预览"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "eye-off": {
+      "name": "eye-off",
+      "pascalName": "EyeOff",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "hide",
+        "hidden",
+        "invisible",
+        "隐藏",
+        "不可见"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "file": {
+      "name": "file",
+      "pascalName": "File",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "document",
+        "page",
+        "paper",
+        "文件",
+        "文档"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "filter": {
+      "name": "filter",
+      "pascalName": "Filter",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "funnel",
+        "sort",
+        "refine",
+        "筛选",
+        "过滤",
+        "漏斗"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "folder": {
+      "name": "folder",
+      "pascalName": "Folder",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "directory",
+        "category",
+        "collection",
+        "文件夹",
+        "目录"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "heart": {
+      "name": "heart",
+      "pascalName": "Heart",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "like",
+        "love",
+        "favorite",
+        "喜欢",
+        "点赞",
+        "爱心"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "help-circle": {
+      "name": "help-circle",
+      "pascalName": "HelpCircle",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "question",
+        "support",
+        "faq",
+        "帮助",
+        "问题",
+        "疑问"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "home": {
+      "name": "home",
+      "pascalName": "Home",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "house",
+        "dashboard",
+        "main",
+        "首页",
+        "主页",
+        "房子"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "image": {
+      "name": "image",
+      "pascalName": "Image",
+      "categories": [
+        "system",
+        "media"
+      ],
+      "tags": [
+        "picture",
+        "photo",
+        "gallery",
+        "图片",
+        "照片",
+        "相册"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "info": {
+      "name": "info",
+      "pascalName": "Info",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "information",
+        "about",
+        "details",
+        "信息",
+        "说明",
+        "提示"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "link": {
+      "name": "link",
+      "pascalName": "Link",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "chain",
+        "url",
+        "hyperlink",
+        "链接",
+        "超链接"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "lock": {
+      "name": "lock",
+      "pascalName": "Lock",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "secure",
+        "private",
+        "password",
+        "锁定",
+        "加密",
+        "安全",
+        "密码"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "log-out": {
+      "name": "log-out",
+      "pascalName": "LogOut",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "sign out",
+        "exit",
+        "leave",
+        "退出",
+        "登出",
+        "注销"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "mail": {
+      "name": "mail",
+      "pascalName": "Mail",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "email",
+        "message",
+        "envelope",
+        "inbox",
+        "邮件",
+        "邮箱",
+        "信封"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "map-pin": {
+      "name": "map-pin",
+      "pascalName": "MapPin",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "location",
+        "place",
+        "address",
+        "marker",
+        "位置",
+        "地点",
+        "地址",
+        "定位"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "menu": {
+      "name": "menu",
+      "pascalName": "Menu",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "hamburger",
+        "navigation",
+        "菜单",
+        "导航"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "minus": {
+      "name": "minus",
+      "pascalName": "Minus",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "remove",
+        "subtract",
+        "减少",
+        "减号"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "more-horizontal": {
+      "name": "more-horizontal",
+      "pascalName": "MoreHorizontal",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "dots",
+        "ellipsis",
+        "options",
+        "更多",
+        "省略"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "more-vertical": {
+      "name": "more-vertical",
+      "pascalName": "MoreVertical",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "dots",
+        "kebab",
+        "options",
+        "更多",
+        "竖向更多"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "plus": {
+      "name": "plus",
+      "pascalName": "Plus",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "add",
+        "create",
+        "new",
+        "添加",
+        "新增",
+        "加号"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "refresh": {
+      "name": "refresh",
+      "pascalName": "Refresh",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "reload",
+        "sync",
+        "retry",
+        "rotate",
+        "刷新",
+        "重新加载",
+        "同步"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "search": {
+      "name": "search",
+      "pascalName": "Search",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "find",
+        "magnifier",
+        "lookup",
+        "搜索",
+        "查找",
+        "放大镜"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "settings": {
+      "name": "settings",
+      "pascalName": "Settings",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "gear",
+        "cog",
+        "preferences",
+        "config",
+        "设置",
+        "齿轮",
+        "配置"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "share": {
+      "name": "share",
+      "pascalName": "Share",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "network",
+        "send",
+        "social",
+        "分享",
+        "转发"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "smartphone": {
+      "name": "smartphone",
+      "pascalName": "Smartphone",
+      "categories": [
+        "system",
+        "devices"
+      ],
+      "tags": [
+        "phone",
+        "mobile",
+        "device",
+        "手机",
+        "移动端",
+        "设备"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "star": {
+      "name": "star",
+      "pascalName": "Star",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "favorite",
+        "rating",
+        "bookmark",
+        "收藏",
+        "星标",
+        "评分"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "trash": {
+      "name": "trash",
+      "pascalName": "Trash",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "delete",
+        "remove",
+        "bin",
+        "删除",
+        "垃圾桶",
+        "移除"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "unlock": {
+      "name": "unlock",
+      "pascalName": "Unlock",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "open",
+        "unsecure",
+        "public",
+        "解锁",
+        "公开"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "upload": {
+      "name": "upload",
+      "pascalName": "Upload",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "import",
+        "send",
+        "上传",
+        "导入"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "user": {
+      "name": "user",
+      "pascalName": "User",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "person",
+        "account",
+        "profile",
+        "avatar",
+        "用户",
+        "个人",
+        "账号",
+        "头像"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "users": {
+      "name": "users",
+      "pascalName": "Users",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "people",
+        "group",
+        "team",
+        "members",
+        "用户组",
+        "团队",
+        "成员",
+        "多人"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "x": {
+      "name": "x",
+      "pascalName": "X",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "close",
+        "cancel",
+        "dismiss",
+        "关闭",
+        "取消",
+        "叉"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "x-circle": {
+      "name": "x-circle",
+      "pascalName": "XCircle",
+      "categories": [
+        "system"
+      ],
+      "tags": [
+        "error",
+        "failed",
+        "cancel",
+        "clear",
+        "失败",
+        "错误",
+        "清除"
       ],
       "aliases": [],
       "weights": [
