@@ -545,7 +545,7 @@ export { MergeCell, MergeCell as MergeCellIcon } from "./MergeCell";
 export { MessageCircle, MessageCircle as MessageCircleIcon, MessageCircle as Chat, MessageCircle as ChatIcon } from "./MessageCircle";
 export { MessageSquare, MessageSquare as MessageSquareIcon, MessageSquare as Message, MessageSquare as MessageIcon } from "./MessageSquare";
 export { Metric, Metric as MetricIcon, Metric as Analytics, Metric as AnalyticsIcon, Metric as Chart, Metric as ChartIcon, Metric as ChartBar, Metric as ChartBarIcon, Metric as ChartColumn, Metric as ChartColumnIcon, Metric as Statistics, Metric as StatisticsIcon } from "./Metric";
-export { Mfa, Mfa as MfaIcon } from "./Mfa";
+export { Mfa, Mfa as MfaIcon, Mfa as TwoFactor, Mfa as TwoFactorIcon } from "./Mfa";
 export { Microphone, Microphone as MicrophoneIcon } from "./Microphone";
 export { MicrophoneOff, MicrophoneOff as MicrophoneOffIcon } from "./MicrophoneOff";
 export { Migration, Migration as MigrationIcon } from "./Migration";
@@ -629,6 +629,7 @@ export { Payment, Payment as PaymentIcon, Payment as Pay, Payment as PayIcon } f
 export { PaymentFailed, PaymentFailed as PaymentFailedIcon } from "./PaymentFailed";
 export { PaymentSuccess, PaymentSuccess as PaymentSuccessIcon } from "./PaymentSuccess";
 export { Payroll, Payroll as PayrollIcon } from "./Payroll";
+export { PayrollCny, PayrollCny as PayrollCnyIcon } from "./PayrollCny";
 export { Pending, Pending as PendingIcon } from "./Pending";
 export { PendingApproval, PendingApproval as PendingApprovalIcon } from "./PendingApproval";
 export { Percentage, Percentage as PercentageIcon } from "./Percentage";

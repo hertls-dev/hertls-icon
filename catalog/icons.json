@@ -325,7 +325,7 @@
         "authentication",
         "authorization",
         "sso",
-        "2fa",
+        "two-factor",
         "mfa",
         "fingerprint",
         "face-id",
@@ -1213,6 +1213,7 @@
         "business-trip",
         "overtime",
         "payroll",
+        "payroll-cny",
         "salary",
         "bonus",
         "benefit",
@@ -16698,7 +16699,9 @@
         "双重验证",
         "动态码"
       ],
-      "aliases": [],
+      "aliases": [
+        "two-factor"
+      ],
       "weights": [
         "thin",
         "light",
@@ -18891,6 +18894,33 @@
         "pay stub",
         "工资单",
         "薪资单",
+        "发薪"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "payroll-cny": {
+      "name": "payroll-cny",
+      "pascalName": "PayrollCny",
+      "categories": [
+        "system-hr"
+      ],
+      "tags": [
+        "payroll",
+        "payslip",
+        "rmb",
+        "yuan",
+        "工资单",
+        "人民币工资",
         "发薪"
       ],
       "aliases": [],

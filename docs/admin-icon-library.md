@@ -349,7 +349,7 @@
 - authentication
 - authorization
 - sso
-- 2fa
+- two-factor
 - mfa
 - fingerprint
 - face-id
@@ -1128,6 +1128,7 @@
 - business-trip
 - overtime
 - payroll
+- payroll-cny
 - salary
 - bonus
 - benefit

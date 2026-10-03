@@ -345,6 +345,7 @@ module.exports = {
     building: ["office", "branch"],
     "building-2": ["company", "enterprise", "organization", "subsidiary"],
     "users-three": ["team", "department"],
+    mfa: ["two-factor"],
     users: ["group"],
     hierarchy: ["organization-chart", "hierarchy-vertical"],
     link: ["relation"],

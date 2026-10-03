@@ -226,6 +226,15 @@ add(withBadge(salary, "plus", { name: "bonus", tags: ["bonus", "incentive", "ext
     fill: (h) => h.sub(h.rrect(3.75, 1.75, 16.5, 20.5, 3.25), h.bandD(S, 1.75), bands(h, bar, 1.75)),
     secondary: (h) => h.rrect(4.5, 2.5, 15, 19, 2.5),
   });
+  // Same payslip with ¥ (one bar, like `cny`) for RMB payroll.
+  const yen = [P.poly([[8.5, 6.5], [12, 11], [15.5, 6.5]]), P.line(12, 11, 12, 17.5), P.line(9, 13.5, 15, 13.5)];
+  add({
+    name: "payroll-cny",
+    tags: ["payroll", "payslip", "rmb", "yuan", "工资单", "人民币工资", "发薪"],
+    stroke: [sheet, ...yen],
+    fill: (h) => h.sub(h.rrect(3.75, 1.75, 16.5, 20.5, 3.25), bands(h, yen, 1.75)),
+    secondary: (h) => h.rrect(4.5, 2.5, 15, 19, 2.5),
+  });
 }
 
 // ---------- benefit: gift box ----------
