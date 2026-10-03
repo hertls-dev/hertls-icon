@@ -8,27 +8,21 @@ const definitions =   [
       "thin",
       [
         [
-          "circle",
+          "path",
           {
-            "cx": 5.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M6 12L5.85 12.35L5.5 12.5L5.15 12.35L5 12L5.15 11.65L5.5 11.5L5.85 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 12,
-            "cy": 12,
-            "r": 0.5
+            "d": "M12.5 12L12.35 12.35L12 12.5L11.65 12.35L11.5 12L11.65 11.65L12 11.5L12.35 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 18.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M19 12L18.85 12.35L18.5 12.5L18.15 12.35L18 12L18.15 11.65L18.5 11.5L18.85 11.65Z"
           }
         ]
       ]
@@ -37,27 +31,21 @@ const definitions =   [
       "light",
       [
         [
-          "circle",
+          "path",
           {
-            "cx": 5.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M6 12L5.85 12.35L5.5 12.5L5.15 12.35L5 12L5.15 11.65L5.5 11.5L5.85 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 12,
-            "cy": 12,
-            "r": 0.5
+            "d": "M12.5 12L12.35 12.35L12 12.5L11.65 12.35L11.5 12L11.65 11.65L12 11.5L12.35 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 18.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M19 12L18.85 12.35L18.5 12.5L18.15 12.35L18 12L18.15 11.65L18.5 11.5L18.85 11.65Z"
           }
         ]
       ]
@@ -66,27 +54,21 @@ const definitions =   [
       "regular",
       [
         [
-          "circle",
+          "path",
           {
-            "cx": 5.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M6 12L5.85 12.35L5.5 12.5L5.15 12.35L5 12L5.15 11.65L5.5 11.5L5.85 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 12,
-            "cy": 12,
-            "r": 0.5
+            "d": "M12.5 12L12.35 12.35L12 12.5L11.65 12.35L11.5 12L11.65 11.65L12 11.5L12.35 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 18.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M19 12L18.85 12.35L18.5 12.5L18.15 12.35L18 12L18.15 11.65L18.5 11.5L18.85 11.65Z"
           }
         ]
       ]
@@ -95,27 +77,21 @@ const definitions =   [
       "bold",
       [
         [
-          "circle",
+          "path",
           {
-            "cx": 5.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M6 12L5.85 12.35L5.5 12.5L5.15 12.35L5 12L5.15 11.65L5.5 11.5L5.85 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 12,
-            "cy": 12,
-            "r": 0.5
+            "d": "M12.5 12L12.35 12.35L12 12.5L11.65 12.35L11.5 12L11.65 11.65L12 11.5L12.35 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 18.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M19 12L18.85 12.35L18.5 12.5L18.15 12.35L18 12L18.15 11.65L18.5 11.5L18.85 11.65Z"
           }
         ]
       ]
@@ -144,7 +120,7 @@ const definitions =   [
           }
         ],
         [
-          "circle",
+          "path",
           {
             "data-layer": "primary",
             "fill": "none",
@@ -152,13 +128,11 @@ const definitions =   [
             "stroke-width": 2,
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
-            "cx": 5.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M6 12L5.85 12.35L5.5 12.5L5.15 12.35L5 12L5.15 11.65L5.5 11.5L5.85 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
             "data-layer": "primary",
             "fill": "none",
@@ -166,13 +140,11 @@ const definitions =   [
             "stroke-width": 2,
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
-            "cx": 12,
-            "cy": 12,
-            "r": 0.5
+            "d": "M12.5 12L12.35 12.35L12 12.5L11.65 12.35L11.5 12L11.65 11.65L12 11.5L12.35 11.65Z"
           }
         ],
         [
-          "circle",
+          "path",
           {
             "data-layer": "primary",
             "fill": "none",
@@ -180,15 +152,13 @@ const definitions =   [
             "stroke-width": 2,
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
-            "cx": 18.5,
-            "cy": 12,
-            "r": 0.5
+            "d": "M19 12L18.85 12.35L18.5 12.5L18.15 12.35L18 12L18.15 11.65L18.5 11.5L18.85 11.65Z"
           }
         ]
       ]
     ]
   ] as unknown as readonly (readonly [IconWeight, IconNode])[];
-const weights: WeightsMap = new Map(definitions);
+const weights: WeightsMap = new globalThis.Map(definitions);
 
 export const MoreHorizontal = React.forwardRef<SVGSVGElement, IconProps>((props, ref) => (
   <IconBase ref={ref} weights={weights} {...props} />

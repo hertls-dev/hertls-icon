@@ -132,7 +132,7 @@ const definitions =   [
       ]
     ]
   ] as unknown as readonly (readonly [IconWeight, IconNode])[];
-const weights: WeightsMap = new Map(definitions);
+const weights: WeightsMap = new globalThis.Map(definitions);
 
 export const Settings = React.forwardRef<SVGSVGElement, IconProps>((props, ref) => (
   <IconBase ref={ref} weights={weights} {...props} />

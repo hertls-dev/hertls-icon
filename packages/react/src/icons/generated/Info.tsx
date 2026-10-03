@@ -22,11 +22,9 @@ const definitions =   [
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 12,
-            "cy": 7.75,
-            "r": 0.25
+            "d": "M12.25 7.75L12.18 7.93L12 8L11.82 7.93L11.75 7.75L11.82 7.57L12 7.5L12.18 7.57Z"
           }
         ]
       ]
@@ -49,11 +47,9 @@ const definitions =   [
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 12,
-            "cy": 7.75,
-            "r": 0.25
+            "d": "M12.25 7.75L12.18 7.93L12 8L11.82 7.93L11.75 7.75L11.82 7.57L12 7.5L12.18 7.57Z"
           }
         ]
       ]
@@ -76,11 +72,9 @@ const definitions =   [
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 12,
-            "cy": 7.75,
-            "r": 0.25
+            "d": "M12.25 7.75L12.18 7.93L12 8L11.82 7.93L11.75 7.75L11.82 7.57L12 7.5L12.18 7.57Z"
           }
         ]
       ]
@@ -103,11 +97,9 @@ const definitions =   [
           }
         ],
         [
-          "circle",
+          "path",
           {
-            "cx": 12,
-            "cy": 7.75,
-            "r": 0.25
+            "d": "M12.25 7.75L12.18 7.93L12 8L11.82 7.93L11.75 7.75L11.82 7.57L12 7.5L12.18 7.57Z"
           }
         ]
       ]
@@ -162,7 +154,7 @@ const definitions =   [
           }
         ],
         [
-          "circle",
+          "path",
           {
             "data-layer": "primary",
             "fill": "none",
@@ -170,15 +162,13 @@ const definitions =   [
             "stroke-width": 2,
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
-            "cx": 12,
-            "cy": 7.75,
-            "r": 0.25
+            "d": "M12.25 7.75L12.18 7.93L12 8L11.82 7.93L11.75 7.75L11.82 7.57L12 7.5L12.18 7.57Z"
           }
         ]
       ]
     ]
   ] as unknown as readonly (readonly [IconWeight, IconNode])[];
-const weights: WeightsMap = new Map(definitions);
+const weights: WeightsMap = new globalThis.Map(definitions);
 
 export const Info = React.forwardRef<SVGSVGElement, IconProps>((props, ref) => (
   <IconBase ref={ref} weights={weights} {...props} />
