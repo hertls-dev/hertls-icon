@@ -22,5 +22,5 @@
       "@hertls/icons-react": ["packages/react/src/index.ts"]
     }
   },
-  "include": ["apps/playground/src", "packages/core/src", "packages/react/src", "vite.config.ts"]
+  "include": ["apps/playground/src", "apps/playground/catalog-api.ts", "packages/core/src", "packages/react/src", "vite.config.ts"]
 }
