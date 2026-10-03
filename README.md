@@ -62,6 +62,8 @@ npm run validate
 4. Run `npm run generate`.
 5. Run `npm run validate`.
 
+Stroke weights render with fixed default stroke widths (thin 1, light 1.5, regular 2, bold 2.5). A source SVG's root `stroke-width` must match its weight's value, or validation fails. To get a different visual weight, change the geometry, not the stroke width.
+
 Never edit files under `packages/react/src/icons/generated/` manually.
 
 ## HTML rendering

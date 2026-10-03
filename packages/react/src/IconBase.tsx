@@ -22,6 +22,7 @@ interface IconBaseProps extends IconProps {
 }
 
 const STROKE_WEIGHTS = new Set<IconWeight>(["thin", "light", "regular", "bold"]);
+const DEFAULT_SECONDARY_OPACITY = 0.2;
 
 const ATTRIBUTE_MAP: Record<string, string> = {
   "stroke-width": "strokeWidth",
@@ -48,7 +49,7 @@ export const IconBase = React.forwardRef<SVGSVGElement, IconBaseProps>(
       strokeWidth,
       mirrored = false,
       secondaryColor,
-      secondaryOpacity = 0.2,
+      secondaryOpacity,
       title,
       children,
       style,
@@ -64,11 +65,17 @@ export const IconBase = React.forwardRef<SVGSVGElement, IconBaseProps>(
 
     const mergedStyle: React.CSSProperties = {
       ...style,
-      ...(mirrored ? { transform: "scaleX(-1)", transformOrigin: "center" } : {}),
+      ...(mirrored
+        ? {
+            transform: style?.transform ? `${style.transform} scaleX(-1)` : "scaleX(-1)",
+            transformOrigin: style?.transformOrigin ?? "center",
+          }
+        : {}),
     };
 
-    const ariaProps = title
-      ? { role: "img", "aria-label": title }
+    const hasAccessibleName = Boolean(title || rest["aria-label"] || rest["aria-labelledby"]);
+    const ariaProps = hasAccessibleName
+      ? { role: "img", ...(title && !rest["aria-label"] ? { "aria-label": title } : {}) }
       : { "aria-hidden": true as const };
 
     return (
@@ -109,7 +116,12 @@ export const IconBase = React.forwardRef<SVGSVGElement, IconBaseProps>(
                         ? secondaryColor ?? color
                         : color
                       : attrs.stroke,
-                  opacity: isSecondary ? secondaryOpacity : attrs.opacity,
+                  opacity: isSecondary
+                    ? secondaryOpacity ?? attrs.opacity ?? DEFAULT_SECONDARY_OPACITY
+                    : attrs.opacity,
+                  ...(strokeWidth !== undefined && attrs.strokeWidth !== undefined
+                    ? { strokeWidth }
+                    : {}),
                 }
               : {}),
           } as React.SVGProps<SVGSVGElement>;

@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "@hertls/icons-core": "0.1.0"
+  },
   "peerDependencies": {
     "react": ">=18"
   },

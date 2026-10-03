@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { IconWeight } from "@hertls/icons-core";
 import { Camera } from "@hertls/icons-react";
 
@@ -9,7 +9,6 @@ export default function App() {
   const [color, setColor] = useState("#171717");
   const [secondaryColor, setSecondaryColor] = useState("#ec5b3f");
   const [mirrored, setMirrored] = useState(false);
-  const sourcePath = useMemo(() => "icons/camera/<weight>.svg", []);
 
   return (
     <main className="shell">
@@ -68,7 +67,7 @@ export default function App() {
             </div>
             <div className="card-meta">
               <strong>{weight}</strong>
-              <code>{sourcePath.replace("<weight>", weight)}</code>
+              <code>{`icons/camera/${weight}.svg`}</code>
             </div>
           </article>
         ))}
