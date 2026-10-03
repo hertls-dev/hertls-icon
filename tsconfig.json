@@ -17,6 +17,7 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
+      "@/*": ["apps/playground/src/*"],
       "@hertls/icons-core": ["packages/core/src/index.ts"],
       "@hertls/icons-react": ["packages/react/src/index.ts"]
     }
