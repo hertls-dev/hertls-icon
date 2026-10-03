@@ -70,14 +70,17 @@ Every icon is exported twice, as `<Name>` and `<Name>Icon` (for example `Image` 
 
 ## Author icons from geometry definitions
 
-`scripts/author/icons.cjs` defines icons once (regular stroke geometry, fill silhouette, duotone surface) and renders all six weights, including fill knockouts via path booleans.
+`scripts/author/icons.cjs` defines icons once (regular stroke geometry, fill silhouette, duotone surface) and renders all six weights, including fill knockouts via path booleans. More definitions live in `scripts/author/sets/*.cjs`; `withBadge` and `withSlash` compose variants such as `user-add` or `bell-off`. Synonyms are catalog aliases (exported as components too), never second drawings.
 
 ```bash
 npm run author                 # create defined icons that don't exist yet in icons/
 npm run author -- trash edit   # rewrite these icons from their definitions
+npm run author -- --preview sets/20-actions.cjs   # review sheet only, writes nothing else
 ```
 
 Existing icons are only overwritten when named. Catalog entries are added for new icons only, so categories and tags edited later are kept. Review every weight in `dist/author/sheet.html`, then run `npm run generate` and `npm run validate`.
+
+The system category's sections come from `docs/admin-icon-library.md`: `npm run taxonomy` (also run by `npm run author`) files each icon under every section that lists its name or an alias, and `npm run validate` fails if the catalog is out of sync.
 
 ## HTML rendering
 

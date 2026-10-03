@@ -60,7 +60,12 @@ function primToSvg(p, extra = "") {
     case "d":
       return `<path${extra} d="${p.d}"/>`;
     case "dot":
-      return `<circle${extra} cx="${fmt(p.x)}" cy="${fmt(p.y)}" r="${fmt(p.r)}"/>`;
+      // A tiny stroked octagon, not a <circle>: Chrome renders a circle whose stroke is wider
+      // than its diameter as a hollow ring. The polygon's interior is always covered.
+      return `<path${extra} d="M${Array.from({ length: 8 }, (_, i) => {
+        const a = (i * Math.PI) / 4;
+        return `${fmt(p.x + p.r * Math.cos(a))} ${fmt(p.y + p.r * Math.sin(a))}`;
+      }).join("L")}Z"/>`;
     default:
       throw new Error(p.t);
   }
@@ -236,4 +241,127 @@ function rotateDef(def, deg, overrides) {
   };
 }
 
-module.exports = { P, h, renderIcon, rotateDef, rpolyD, fmt, paper };
+// ---- modifiers: clip a stroke design around a knockout, then add a badge / slash ----
+/** Stroke primitive -> paper path (centerline). Dots are kept as points via `null`. */
+function primToPaper(p) {
+  switch (p.t) {
+    case "poly":
+      return new paper.Path({ segments: p.pts.map((q) => pt(...q)), closed: p.closed });
+    case "circle":
+      return disc(p.cx, p.cy, p.r);
+    case "rect":
+      return rrect(p.x, p.y, p.w, p.h, p.r);
+    case "d":
+      return paper.PathItem.create(p.d);
+    default:
+      return null;
+  }
+}
+/**
+ * Cut the stroke centerlines of `prims` wherever they enter `knock` (a paper item).
+ * Open fragments keep round caps, so the cut reads as a clean gap at every weight.
+ */
+function clipPrims(prims, knock) {
+  const out = [];
+  for (const p of prims) {
+    if (p.t === "dot") {
+      if (!knock.contains(pt(p.x, p.y))) out.push(p);
+      continue;
+    }
+    const item = primToPaper(p);
+    const inside = item.bounds.intersects(knock.bounds) ? item.subtract(knock, { trace: false }) : item;
+    const d = inside.getPathData(null, 2);
+    if (d) out.push({ t: "d", d });
+  }
+  return out;
+}
+
+/** Badge zone: bottom-right, so the base silhouette still reads first. */
+const BADGE = { cx: 18, cy: 18, clip: 6.25, fillClip: 6, secondaryClip: 5.5 };
+
+/**
+ * Badge glyphs drawn in the 24 grid around (18, 18). Each has stroke prims and a fill shape.
+ * Fill shapes are solid so they stay legible when the base is filled.
+ */
+const BADGES = {
+  plus: { stroke: [P.line(18, 15, 18, 21), P.line(15, 18, 21, 18)] },
+  minus: { stroke: [P.line(15, 18, 21, 18)] },
+  check: { stroke: [P.poly([[15, 18.25], [17.25, 20.5], [21.25, 16]])] },
+  x: { stroke: [P.line(15.5, 15.5, 20.5, 20.5), P.line(20.5, 15.5, 15.5, 20.5)] },
+  "arrow-down": { stroke: [P.line(18, 14.5, 18, 21), P.poly([[15.25, 18.25], [18, 21], [20.75, 18.25]])] },
+  "arrow-up": { stroke: [P.line(18, 21, 18, 14.5), P.poly([[15.25, 17.25], [18, 14.5], [20.75, 17.25]])] },
+  "arrow-right": { stroke: [P.line(14.5, 18, 21, 18), P.poly([[18.25, 15.25], [21, 18], [18.25, 20.75]])] },
+  alert: { stroke: [P.line(18, 14.75, 18, 18.25), P.dot(18, 21)] },
+  question: { stroke: [P.d("M16 16.25a2 2 0 1 1 2.75 1.85c-.45.2-.75.6-.75 1.1v.3"), P.dot(18, 21.25)] },
+  search: { stroke: [P.circle(17.25, 17.25, 2.5), P.line(19.1, 19.1, 21, 21)] },
+  lock: { stroke: [P.rect(14.5, 17.5, 7, 4.5, 1), P.d("M16 17.5v-1.25a2 2 0 0 1 4 0v1.25")] },
+  // Shackle lifted and open on the right, so it reads differently from lock at 16px.
+  unlock: { stroke: [P.rect(14.5, 17.5, 7, 4.5, 1), P.d("M16 17.5v-2.75a2 2 0 0 1 3.85-.75")] },
+  edit: { stroke: [P.d("M14.5 21.5l.4-2.1 4.6-4.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6Z")] },
+  star: {
+    stroke: [
+      P.d(
+        rpolyD(
+          Array.from({ length: 10 }, (_, i) => {
+            const r = i % 2 === 0 ? 3.6 : 1.6;
+            const a = ((-90 + i * 36) * Math.PI) / 180;
+            return [18 + r * Math.cos(a), 18.3 + r * Math.sin(a)];
+          }),
+          0.4,
+        ),
+      ),
+    ],
+  },
+  heart: { stroke: [P.d("M18 21.25s-3.25-1.9-3.25-4.3a1.75 1.75 0 0 1 3.25-.85 1.75 1.75 0 0 1 3.25.85c0 2.4-3.25 4.3-3.25 4.3Z")] },
+  clock: { stroke: [P.circle(18, 18, 3.5), P.poly([[18, 16.25], [18, 18], [19.25, 18.75]])] },
+  settings: {
+    stroke: [
+      P.circle(18, 18, 2.25),
+      ...Array.from({ length: 6 }, (_, i) => {
+        const a = ((i * 60 - 90) * Math.PI) / 180;
+        return P.dot(18 + 4 * Math.cos(a), 18 + 4 * Math.sin(a));
+      }),
+    ],
+  },
+  shield: { stroke: [P.d("M18 14.5l3 1.1v2.4c0 1.9-1.3 3.2-3 3.75-1.7-.55-3-1.85-3-3.75v-2.4Z")] },
+  // A ring plus a center dot stays solid at every weight (a large stroked dot would not).
+  dot: { stroke: [P.circle(18, 18, 1.25), P.dot(18, 18)] },
+  share: { stroke: [P.d("M15 21v-1.5a3 3 0 0 1 3-3h3.5"), P.poly([[19.25, 14.25], [21.5, 16.5], [19.25, 18.75]])] },
+};
+
+/**
+ * Compose `<base>-<modifier>`: clip the base around the badge zone and add the badge glyph.
+ * `base` is a full def (stroke/fill/secondary); returns a new def.
+ */
+function withBadge(base, badgeName, overrides) {
+  const glyph = BADGES[badgeName];
+  if (!glyph) throw new Error(`unknown badge ${badgeName}`);
+  const knock = disc(BADGE.cx, BADGE.cy, BADGE.clip);
+  const stroke = [...clipPrims(base.stroke, knock), ...glyph.stroke];
+  knock.remove();
+  return {
+    ...base,
+    ...overrides,
+    stroke,
+    fill: (hh) =>
+      union(sub(base.fill(hh), disc(BADGE.cx, BADGE.cy, BADGE.fillClip)), glyph.fill ? glyph.fill(hh) : union(glyph.stroke.map((p) => band(p, 2.5)))),
+    secondary: (hh) => sub(base.secondary(hh), disc(BADGE.cx, BADGE.cy, BADGE.secondaryClip)),
+  };
+}
+
+/** Compose `<base>-off`: a diagonal slash with a clear channel cut through the base. */
+function withSlash(base, overrides) {
+  const slash = P.line(4, 4, 20, 20);
+  const channel = band(P.line(2, 2, 22, 22), 4.5);
+  const stroke = [...clipPrims(base.stroke, channel), slash];
+  channel.remove();
+  return {
+    ...base,
+    ...overrides,
+    stroke,
+    fill: (hh) => union(sub(base.fill(hh), band(P.line(1.5, 1.5, 22.5, 22.5), 5)), band(P.line(4, 4, 20, 20), 2.5)),
+    secondary: (hh) => sub(base.secondary(hh), band(P.line(1.5, 1.5, 22.5, 22.5), 4)),
+  };
+}
+
+module.exports = { P, h, renderIcon, rotateDef, rpolyD, fmt, paper, clipPrims, withBadge, withSlash, BADGES };
