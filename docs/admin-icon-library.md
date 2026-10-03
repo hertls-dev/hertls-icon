@@ -566,7 +566,6 @@
 - image-remove
 - gallery
 - photo
-- camera
 - camera-off
 - video
 - video-camera
@@ -1218,7 +1217,6 @@
 - server
 - phone
 - printer
-- camera
 - vehicle
 - building
 - furniture
@@ -1451,7 +1449,6 @@
 - mouse
 - printer
 - scanner
-- camera
 - microphone
 - speaker
 - headset

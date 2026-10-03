@@ -124,7 +124,6 @@ export { CalendarMonth, CalendarMonth as CalendarMonthIcon, CalendarMonth as Mon
 export { CalendarRemove, CalendarRemove as CalendarRemoveIcon, CalendarRemove as EventRemove, CalendarRemove as EventRemoveIcon } from "./CalendarRemove";
 export { CalendarSearch, CalendarSearch as CalendarSearchIcon } from "./CalendarSearch";
 export { CalendarWeek, CalendarWeek as CalendarWeekIcon, CalendarWeek as WeekView, CalendarWeek as WeekViewIcon } from "./CalendarWeek";
-export { Camera, Camera as CameraIcon } from "./Camera";
 export { CameraOff, CameraOff as CameraOffIcon } from "./CameraOff";
 export { CampaignAdd, CampaignAdd as CampaignAddIcon } from "./CampaignAdd";
 export { CancelSubscription, CancelSubscription as CancelSubscriptionIcon } from "./CancelSubscription";

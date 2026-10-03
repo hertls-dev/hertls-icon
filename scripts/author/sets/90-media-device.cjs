@@ -33,8 +33,17 @@ const grown = (h, pts, r, g = 0.75) => h.union(h.areaD(rpolyD(pts, r)), h.band(P
   add(withBadge(image, "minus", { name: "image-remove", tags: ["remove image", "delete photo", "移除图片", "删除图片"] }));
 }
 
-// ---------- camera-off ----------
-add(withSlash(setDef("./74-supply-assets.cjs", "camera"), { name: "camera-off", tags: ["camera off", "no camera", "disable camera", "关闭相机", "禁用摄像头"] }));
+// ---------- camera-off (slashed camera; there is no plain camera icon) ----------
+{
+  const bodyD = rpolyD([[2.5, 7], [7, 7], [8.75, 4], [15.25, 4], [17, 7], [21.5, 7], [21.5, 19.5], [2.5, 19.5]], 2);
+  const lens = P.circle(12, 13, 3.75);
+  const camera = {
+    stroke: [P.d(bodyD), lens],
+    fill: (h) => h.sub(h.scaled(h.areaD(bodyD), 1.08, h.pt(12, 12)), h.band(lens, 1.75)),
+    secondary: (h) => h.areaD(bodyD),
+  };
+  add(withSlash(camera, { name: "camera-off", tags: ["camera off", "no camera", "disable camera", "关闭相机", "禁用摄像头"] }));
+}
 
 // ---------- video (player: frame + play) / video-off (camcorder slashed) ----------
 {

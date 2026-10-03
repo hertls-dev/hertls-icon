@@ -311,19 +311,6 @@ add(withBadge(asset, "arrow-right", { name: "asset-transfer", tags: ["transfer a
   });
 }
 
-// ---------- camera ----------
-{
-  const bodyD = rpolyD([[2.5, 7], [7, 7], [8.75, 4], [15.25, 4], [17, 7], [21.5, 7], [21.5, 19.5], [2.5, 19.5]], 2);
-  const lens = P.circle(12, 13, 3.75);
-  add({
-    name: "camera",
-    tags: ["camera", "photo", "capture", "相机", "拍照", "摄像"],
-    stroke: [P.d(bodyD), lens],
-    fill: (h) => h.sub(h.scaled(h.areaD(bodyD), 1.08, h.pt(12, 12)), h.band(lens, 1.75)),
-    secondary: (h) => h.areaD(bodyD),
-  });
-}
-
 // ---------- vehicle: car, front view ----------
 {
   const cabin = P.d("M5 11l1.6-4.6A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.4L19 11");

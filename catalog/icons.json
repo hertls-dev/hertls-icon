@@ -580,7 +580,6 @@
         "image-remove",
         "gallery",
         "photo",
-        "camera",
         "camera-off",
         "video",
         "video-camera",
@@ -1315,7 +1314,6 @@
         "server",
         "phone",
         "printer",
-        "camera",
         "vehicle",
         "building",
         "furniture",
@@ -1576,7 +1574,6 @@
         "mouse",
         "printer",
         "scanner",
-        "camera",
         "microphone",
         "speaker",
         "headset",
@@ -5420,34 +5417,6 @@
       "aliases": [
         "week-view"
       ],
-      "weights": [
-        "thin",
-        "light",
-        "regular",
-        "bold",
-        "fill",
-        "duotone"
-      ],
-      "introducedIn": "0.1.0",
-      "deprecated": false
-    },
-    "camera": {
-      "name": "camera",
-      "pascalName": "Camera",
-      "categories": [
-        "system-media",
-        "system-assets",
-        "system-device"
-      ],
-      "tags": [
-        "camera",
-        "photo",
-        "capture",
-        "相机",
-        "拍照",
-        "摄像"
-      ],
-      "aliases": [],
       "weights": [
         "thin",
         "light",
