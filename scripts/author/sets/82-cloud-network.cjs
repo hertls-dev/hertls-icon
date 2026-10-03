@@ -46,13 +46,17 @@ cloudHost(
   (h) => h.sub(h.rrect(2.75, 14.25, 18.5, 8, 2.75), h.disc(7, 18.25, 1.4), h.band(P.line(10.5, 18.25, 16.5, 18.25), 1.75)),
   (h) => h.rrect(3.5, 15, 17, 6.5, 2),
 );
-cloudHost(
-  "cloud-storage",
-  ["cloud storage", "cloud drive", "oss", "object storage", "云存储", "云盘", "对象存储"],
-  [P.rect(3.5, 15, 17, 6.5, 2), P.dot(13.5, 18.25), P.dot(17, 18.25)],
-  (h) => h.sub(h.rrect(2.75, 14.25, 18.5, 8, 2.75), h.disc(13.5, 18.25, 1.4), h.disc(17, 18.25, 1.4)),
-  (h) => h.rrect(3.5, 15, 17, 6.5, 2),
-);
+// cloud-storage: a folder (cloud drive), so it can't be mistaken for cloud-server's box.
+{
+  const folder = "M3.5 16.5a1.5 1.5 0 0 1 1.5-1.5h3.4l1.5 1.5h9.1a1.5 1.5 0 0 1 1.5 1.5V20a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20Z";
+  cloudHost(
+    "cloud-storage",
+    ["cloud storage", "cloud drive", "oss", "object storage", "云存储", "云盘", "对象存储"],
+    [P.d(folder)],
+    (h) => h.union(h.areaD(folder), h.bandD(folder, 1.5)),
+    (h) => h.areaD(folder),
+  );
+}
 {
   const lid = "M5 16.5a7 1.75 0 1 0 14 0a7 1.75 0 1 0-14 0";
   const body = "M5 16.5v3.25a7 1.75 0 0 0 14 0V16.5";
