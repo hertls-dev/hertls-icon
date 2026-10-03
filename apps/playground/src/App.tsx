@@ -66,7 +66,15 @@ import { CategoryManager } from "@/components/category-manager";
 import { CategoryNav, type CategoryNavItem } from "@/components/category-nav";
 import { IconCategoriesField } from "@/components/icon-categories-field";
 import { CAN_EDIT_CATALOG } from "@/lib/catalog-api";
-import { CATALOG_VERSION, CATEGORIES, ICONS } from "@/lib/icons";
+import {
+  CATALOG_VERSION,
+  CATEGORIES,
+  CATEGORY_CHILDREN,
+  ICON_BY_KEY,
+  ICONS,
+  type CategoryInfo,
+  type IconEntry,
+} from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
 const WEIGHT_KIND: Record<IconWeight, string> = {
@@ -103,10 +111,48 @@ const ALL_CATEGORIES = "all";
 // Category ids are kebab-case, so this can't collide with a real one.
 const UNCATEGORIZED = "__uncategorized";
 
-function matchesCategory(iconCategories: string[], filter: string) {
-  if (filter === ALL_CATEGORIES) return true;
-  if (filter === UNCATEGORIZED) return iconCategories.length === 0;
-  return iconCategories.includes(filter);
+/** One tile: the name the plan doc uses, and the icon drawn for it (if any yet). */
+interface SectionEntry {
+  name: string;
+  icon: IconEntry | null;
+}
+
+interface IconSection {
+  id: string;
+  label: string;
+  description?: string;
+  entries: SectionEntry[];
+  /** Planned entries in the section (drawn or not), when it follows the plan doc. */
+  planned?: number;
+}
+
+const CATEGORY_BY_ID = new Map(CATEGORIES.map((c) => [c.id, c]));
+
+/**
+ * The content area is split into titled sections: a category with sections shows each of
+ * them (plus icons filed directly on it), "All icons" shows every leaf, a leaf shows itself.
+ */
+function sectionIdsFor(filter: string): string[] {
+  const expand = (category: CategoryInfo) => {
+    const children = CATEGORY_CHILDREN.get(category.id);
+    return children ? [...children, category.id] : [category.id];
+  };
+  if (filter === ALL_CATEGORIES) {
+    return [...CATEGORIES.filter((c) => !c.parent).flatMap(expand), UNCATEGORIZED];
+  }
+  const category = CATEGORY_BY_ID.get(filter);
+  return category && !category.parent ? expand(category) : [filter];
+}
+
+function sectionInfo(id: string): Omit<IconSection, "entries"> {
+  if (id === UNCATEGORIZED) return { id, label: "Uncategorized" };
+  const category = CATEGORY_BY_ID.get(id);
+  if (!category) return { id, label: id };
+  // Icons filed on a parent itself (not in any of its sections).
+  if (CATEGORY_CHILDREN.has(id)) {
+    return { id, label: `${category.label} · 其他`, description: "Not listed in any section" };
+  }
+  return { id, label: category.label, description: category.description };
 }
 
 // content.primary from the Figma bundle, per theme.
@@ -154,6 +200,8 @@ export default function App() {
   // Store the name, not the entry: catalog edits hot-reload ICONS with fresh objects.
   const [selectedName, setSelectedName] = useState<string | null>(null);
   const [managing, setManaging] = useState(false);
+  // Show plan-doc names that have no drawing yet, as placeholders.
+  const [showPlanned, setShowPlanned] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const { copiedKey, copy } = useCopy();
 
@@ -162,20 +210,25 @@ export default function App() {
 
   const selected = ICONS.find((icon) => icon.name === selectedName) ?? null;
 
+  // Parents count each icon once, even when it sits in several of their sections.
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
     for (const icon of ICONS) {
-      for (const id of icon.categories) counts.set(id, (counts.get(id) ?? 0) + 1);
+      for (const id of icon.memberOf) counts.set(id, (counts.get(id) ?? 0) + 1);
     }
     return counts;
   }, []);
 
+  const toNavItem = (c: CategoryInfo): CategoryNavItem => ({
+    value: c.id,
+    label: c.label,
+    count: categoryCounts.get(c.id) ?? 0,
+  });
   const categoryItems: CategoryNavItem[] = [
     { value: ALL_CATEGORIES, label: "All icons", count: ICONS.length },
-    ...CATEGORIES.map((c) => ({
-      value: c.id,
-      label: c.label,
-      count: categoryCounts.get(c.id) ?? 0,
+    ...CATEGORIES.filter((c) => !c.parent).map((c) => ({
+      ...toNavItem(c),
+      children: CATEGORY_CHILDREN.get(c.id)?.map((id) => toNavItem(CATEGORY_BY_ID.get(id)!)),
     })),
     {
       value: UNCATEGORIZED,
@@ -183,18 +236,34 @@ export default function App() {
       count: ICONS.filter((icon) => icon.categories.length === 0).length,
     },
   ];
+  const flatCategoryItems = categoryItems.flatMap((item) => [item, ...(item.children ?? [])]);
   // If the active category was deleted, fall back to "All icons".
-  const activeCategory = categoryItems.find((item) => item.value === category) ?? categoryItems[0];
+  const activeCategory =
+    flatCategoryItems.find((item) => item.value === category) ?? categoryItems[0];
 
-  const visibleIcons = useMemo(
-    () =>
-      ICONS.filter(
-        (icon) =>
-          matchesCategory(icon.categories, activeCategory.value) &&
-          (!deferredQuery || icon.keywords.includes(deferredQuery)),
-      ),
-    [activeCategory.value, deferredQuery],
-  );
+  const sections = useMemo(() => {
+    const matches = ({ name, icon }: SectionEntry) =>
+      !deferredQuery || name.includes(deferredQuery) || Boolean(icon?.keywords.includes(deferredQuery));
+    return sectionIdsFor(activeCategory.value)
+      .map((id): IconSection => {
+        const members = CATEGORY_BY_ID.get(id)?.members;
+        // Plan-doc sections list their doc names in doc order; synonyms share one drawing.
+        const entries: SectionEntry[] = members
+          ? members.map((name) => ({ name, icon: ICON_BY_KEY.get(name) ?? null }))
+          : ICONS.filter((icon) =>
+              id === UNCATEGORIZED ? icon.categories.length === 0 : icon.categories.includes(id),
+            ).map((icon) => ({ name: icon.name, icon }));
+        return {
+          ...sectionInfo(id),
+          planned: members?.length,
+          entries: entries.filter((entry) => (entry.icon || showPlanned) && matches(entry)),
+        };
+      })
+      .filter((section) => section.entries.length > 0);
+  }, [activeCategory.value, deferredQuery, showPlanned]);
+  const visibleCount = new Set(
+    sections.flatMap((s) => s.entries.flatMap((entry) => entry.icon?.name ?? [])),
+  ).size;
   const categoryLabels = new Map(CATEGORIES.map((c) => [c.id, c.label]));
 
   useEffect(() => {
@@ -297,7 +366,7 @@ export default function App() {
             {activeCategory.label}
           </h2>
           <Badge variant="secondary" className="tabular-nums">
-            {visibleIcons.length} {visibleIcons.length === 1 ? "icon" : "icons"}
+            {visibleCount} {visibleCount === 1 ? "icon" : "icons"}
           </Badge>
           <div className="ml-auto">{themeToggle}</div>
         </header>
@@ -317,13 +386,13 @@ export default function App() {
                 onChange={(event) => setQuery(event.target.value)}
               />
               <InputGroupAddon align="inline-end">
-                <InputGroupText className="tabular-nums">{visibleIcons.length}</InputGroupText>
+                <InputGroupText className="tabular-nums">{visibleCount}</InputGroupText>
               </InputGroupAddon>
             </InputGroup>
 
             {/* The sidebar replaces this on md+ screens. */}
             <Select
-              items={categoryItems.map(({ value, label }) => ({ value, label }))}
+              items={flatCategoryItems.map(({ value, label }) => ({ value, label }))}
               value={activeCategory.value}
               onValueChange={(value) => setCategory(value ?? ALL_CATEGORIES)}
             >
@@ -332,11 +401,16 @@ export default function App() {
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  {categoryItems.map((item) => (
+                  {categoryItems.flatMap((item) => [
                     <SelectItem key={item.value} value={item.value}>
                       {item.label}
-                    </SelectItem>
-                  ))}
+                    </SelectItem>,
+                    ...(item.children ?? []).map((child) => (
+                      <SelectItem key={child.value} value={child.value} className="pl-6">
+                        {child.label}
+                      </SelectItem>
+                    )),
+                  ])}
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -458,6 +532,13 @@ export default function App() {
               </TooltipContent>
             </Tooltip>
 
+            <Field orientation="horizontal" className="w-auto shrink-0">
+              <Switch id="show-planned" checked={showPlanned} onCheckedChange={setShowPlanned} />
+              <FieldLabel htmlFor="show-planned" className="shrink-0 text-xs">
+                待绘制
+              </FieldLabel>
+            </Field>
+
             <Popover>
               <PopoverTrigger render={<Button variant="outline" size="sm" />}>
                 <PaletteIcon data-icon="inline-start" />
@@ -521,7 +602,7 @@ export default function App() {
         </div>
 
         <main className="w-full flex-1 px-4 py-6 sm:px-6">
-          {visibleIcons.length === 0 ? (
+          {sections.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
@@ -532,36 +613,72 @@ export default function App() {
               </EmptyHeader>
             </Empty>
           ) : (
-            <ul
-              className="grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-2"
-              aria-label="Icons"
-            >
-              {visibleIcons.map((icon) => (
-                // content-visibility skips layout/paint for off-screen tiles, so 1000+ icons stay cheap.
-                <li
-                  key={icon.name}
-                  className="[contain-intrinsic-size:auto_6rem] [content-visibility:auto]"
+            <div className="flex flex-col gap-10">
+              {sections.map((section) => (
+                <section
+                  key={section.id}
+                  aria-labelledby={`section-${section.id}`}
+                  className="flex flex-col gap-3"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedName(icon.name)}
-                    aria-label={icon.pascalName}
-                    title={icon.name}
-                    className={cn(
-                      "flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-lg border bg-card p-2 text-card-foreground transition-colors outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-                      selected?.name === icon.name && "border-ring bg-accent",
+                  <div className="flex items-baseline gap-3">
+                    <h3
+                      id={`section-${section.id}`}
+                      className="font-heading text-base leading-6 font-semibold"
+                    >
+                      {section.label}
+                    </h3>
+                    {section.description && (
+                      <span className="truncate text-xs text-muted-foreground">
+                        {section.description}
+                      </span>
                     )}
-                  >
-                    <span className="flex flex-1 items-center justify-center">
-                      <icon.Component size={size} weight={weight} {...iconProps} />
-                    </span>
-                    <span className="w-full truncate text-center text-xs text-muted-foreground">
-                      {icon.name}
-                    </span>
-                  </button>
-                </li>
+                    <Badge variant="secondary" className="ml-auto tabular-nums">
+                      {section.planned
+                        ? `${section.entries.filter((entry) => entry.icon).length} / ${section.planned}`
+                        : section.entries.length}
+                    </Badge>
+                  </div>
+                  <Separator />
+                  <ul className="grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-2">
+                    {section.entries.map(({ name, icon }) => (
+                      // content-visibility skips layout/paint for off-screen tiles, so 1000+ icons stay cheap.
+                      <li
+                        key={name}
+                        className="[contain-intrinsic-size:auto_6rem] [content-visibility:auto]"
+                      >
+                        {icon ? (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedName(icon.name)}
+                            aria-label={name}
+                            title={name === icon.name ? name : `${name} → ${icon.name}`}
+                            className={cn(
+                              "flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-lg border bg-card p-2 text-card-foreground transition-colors outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+                              selected?.name === icon.name && "border-ring bg-accent",
+                            )}
+                          >
+                            <span className="flex flex-1 items-center justify-center">
+                              <icon.Component size={size} weight={weight} {...iconProps} />
+                            </span>
+                            <span className="w-full truncate text-center text-xs text-muted-foreground">
+                              {name}
+                            </span>
+                          </button>
+                        ) : (
+                          <div
+                            title={`${name} — not drawn yet`}
+                            className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-2 text-muted-foreground"
+                          >
+                            <span className="flex flex-1 items-center text-xs">待绘制</span>
+                            <span className="w-full truncate text-center text-xs">{name}</span>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
           )}
         </main>
       </div>
@@ -616,6 +733,19 @@ export default function App() {
                 </ToggleGroup>
 
                 <IconCategoriesField icon={selected} categories={CATEGORIES} icons={ICONS} />
+
+                {selected.aliases.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    <span className="text-sm font-medium">Also exported as</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {selected.aliases.map((alias) => (
+                        <Badge key={alias} variant="outline" className="font-mono">
+                          {alias}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {selected.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">

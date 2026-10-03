@@ -8,6 +8,8 @@ import { checkCatalog } from "../../scripts/lib/catalog.mjs";
 export interface CategoryRecord {
   label: string;
   description?: string;
+  parent?: string;
+  members?: string[];
 }
 
 /** Full replacement of the registry plus each icon's category list. */

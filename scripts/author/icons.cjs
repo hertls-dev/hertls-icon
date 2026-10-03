@@ -249,20 +249,6 @@ add({
   });
 }
 
-// ---------- log-out ----------
-{
-  const door = "M9.5 20.5h-3A2.5 2.5 0 0 1 4 18V6a2.5 2.5 0 0 1 2.5-2.5h3";
-  add({
-    name: "log-out",
-    tags: ["sign out", "exit", "leave", "退出", "登出", "注销"],
-    categories: SYS,
-    stroke: [P.d(door), P.line(10, 12, 20.5, 12), P.poly([[16.5, 8], [20.5, 12], [16.5, 16]])],
-    fill: (h) =>
-      h.union(h.band(P.d(door), 3), h.band(P.line(9.5, 12, 16, 12), 3), head(h, [[21.5, 12], [15, 5.75], [15, 18.25]])),
-    secondary: (h) => h.areaD(`${door}Z`),
-  });
-}
-
 // ---------- circle status ----------
 for (const [name, tags, prims, knock] of [
   [
@@ -546,6 +532,477 @@ add({
     stroke: [P.d(pin), P.circle(12, 9.5, 2.5)],
     fill: (h) => h.sub(h.scaled(h.areaD(pin), 1.07, h.pt(12, 11.5)), h.disc(12, 9.5, 3)),
     secondary: (h) => h.areaD(pin),
+  });
+}
+
+// ======================================================================
+// System infrastructure (admin-icon-library §30 System)
+// ======================================================================
+const HW = ["system", "devices"];
+/** Rounded polygon grown by `g` for fill silhouettes. */
+const grownPoly = (h, pts, r, g = 0.75) => h.union(h.areaD(rpolyD(pts, r)), h.band(P.poly(pts, true), g * 2));
+
+// ---------- system (layers) ----------
+{
+  const top = [[12, 3], [21, 7.75], [12, 12.5], [3, 7.75]];
+  const mid = P.poly([[3, 12], [12, 16.5], [21, 12]]);
+  const bot = P.poly([[3, 16.25], [12, 20.75], [21, 16.25]]);
+  add({
+    name: "system",
+    tags: ["layers", "architecture", "stack", "platform", "系统", "架构", "层级", "平台"],
+    categories: SYS,
+    stroke: [P.d(rpolyD(top, 1)), mid, bot],
+    fill: (h) => h.union(grownPoly(h, top, 1), h.band(mid, 2.75), h.band(bot, 2.75)),
+    secondary: (h) => h.areaD(rpolyD(top, 1)),
+  });
+}
+
+// ---------- configuration (sliders) ----------
+{
+  const tracks = [
+    [P.line(3.5, 6, 13, 6), P.line(17, 6, 20.5, 6)],
+    [P.line(3.5, 12, 6, 12), P.line(10, 12, 20.5, 12)],
+    [P.line(3.5, 18, 11, 18), P.line(15, 18, 20.5, 18)],
+  ].flat();
+  const knobs = [[15, 6], [8, 12], [13, 18]];
+  add({
+    name: "configuration",
+    tags: ["config", "sliders", "tune", "options", "配置", "参数", "调节"],
+    categories: SYS,
+    stroke: [...tracks, ...knobs.map(([x, y]) => P.circle(x, y, 2))],
+    fill: (h) =>
+      h.union(
+        [6, 12, 18].map((y) => h.band(P.line(3.5, y, 20.5, y), 2.5)),
+        knobs.map(([x, y]) => h.disc(x, y, 3)),
+      ),
+    secondary: (h) => h.union(knobs.map(([x, y]) => h.disc(x, y, 2))),
+  });
+}
+
+// ---------- control panel ----------
+{
+  const inner = [P.circle(8.5, 8.5, 2.25), P.line(14, 8.5, 17.5, 8.5), P.line(6.5, 15.5, 10, 15.5), P.circle(15.5, 15.5, 2.25)];
+  add({
+    name: "control-panel",
+    tags: ["controls", "panel", "toggles", "控制面板", "控制台", "开关"],
+    categories: SYS,
+    stroke: [P.rect(3, 3, 18, 18, 3), ...inner],
+    fill: (h) => h.sub(h.rrect(2.25, 2.25, 19.5, 19.5, 3.75), inner.map((p) => h.band(p, 1.75))),
+    secondary: (h) => h.rrect(3, 3, 18, 18, 3),
+  });
+}
+
+// ---------- console (terminal) ----------
+{
+  const prompt = P.poly([[6.5, 9], [9.5, 12], [6.5, 15]]);
+  const cursor = P.line(12, 15, 17, 15);
+  add({
+    name: "console",
+    tags: ["terminal", "shell", "command line", "cli", "控制台", "终端", "命令行"],
+    categories: SYS,
+    stroke: [P.rect(2.5, 4, 19, 16, 2.5), prompt, cursor],
+    fill: (h) => h.sub(h.rrect(1.75, 3.25, 20.5, 17.5, 3), h.band(prompt, 1.75), h.band(cursor, 1.75)),
+    secondary: (h) => h.rrect(2.5, 4, 19, 16, 2.5),
+  });
+}
+
+// ---------- dashboard (gauge) ----------
+{
+  const arc = "M4.21 18.5A9 9 0 1 1 19.79 18.5";
+  add({
+    name: "dashboard",
+    tags: ["gauge", "speedometer", "overview", "metrics", "仪表盘", "概览", "看板"],
+    categories: SYS,
+    stroke: [P.d(arc), P.line(12, 14, 15.75, 10.25), P.dot(12, 14, 0.5)],
+    fill: (h) =>
+      h.sub(h.areaD("M3.34 19A10 10 0 1 1 20.66 19Z"), h.band(P.line(12, 14, 16.25, 9.75), 2), h.disc(12, 14, 2.5)),
+    secondary: (h) => h.areaD(`${arc}Z`),
+  });
+}
+
+// ---------- server / servers ----------
+{
+  const unit = (y) => [P.dot(7, y), P.line(10.5, y, 16.5, y)];
+  const unitKnock = (h, y) => [h.disc(7, y, 1.4), h.band(P.line(10.5, y, 16.5, y), 1.75)];
+  add({
+    name: "server",
+    tags: ["host", "backend", "rack", "服务器", "后端", "机架"],
+    categories: SYS,
+    stroke: [P.rect(3.5, 3.5, 17, 7, 2), P.rect(3.5, 13.5, 17, 7, 2), ...unit(7), ...unit(17)],
+    fill: (h) =>
+      h.union(
+        h.sub(h.rrect(2.75, 2.75, 18.5, 8.5, 2.75), unitKnock(h, 7)),
+        h.sub(h.rrect(2.75, 12.75, 18.5, 8.5, 2.75), unitKnock(h, 17)),
+      ),
+    secondary: (h) => h.union(h.rrect(3.5, 3.5, 17, 7, 2), h.rrect(3.5, 13.5, 17, 7, 2)),
+  });
+  add({
+    name: "servers",
+    tags: ["server rack", "cabinet", "data center", "服务器组", "机柜", "机房", "数据中心"],
+    categories: SYS,
+    stroke: [P.rect(3.5, 3, 17, 18, 2), P.line(3.5, 9, 20.5, 9), P.line(3.5, 15, 20.5, 15), ...unit(6), ...unit(12), ...unit(18)],
+    fill: (h) =>
+      h.sub(
+        h.rrect(2.75, 2.25, 18.5, 19.5, 2.75),
+        h.band(P.line(1, 9, 23, 9), 1.5),
+        h.band(P.line(1, 15, 23, 15), 1.5),
+        unitKnock(h, 6),
+        unitKnock(h, 12),
+        unitKnock(h, 18),
+      ),
+    secondary: (h) => h.rrect(3.5, 3, 17, 18, 2),
+  });
+}
+
+// ---------- cloud family ----------
+{
+  const { h } = require("./lib.cjs");
+  const cloudShape = (hh) => hh.union(hh.rrect(3, 12, 18, 7.5, 3.75), hh.disc(10, 10.5, 5.5), hh.disc(16.25, 12.75, 4));
+  const outline = cloudShape(h).getPathData(null, 2);
+  const solid = (hh) => hh.scaled(hh.areaD(outline), 1.08, hh.pt(12, 12.5));
+  const cloud = (name, tags, inner) =>
+    add({
+      name,
+      tags,
+      categories: SYS,
+      stroke: [P.d(outline), ...inner],
+      fill: (hh) => hh.sub(solid(hh), inner.map((p) => hh.band(p, 2))),
+      secondary: (hh) => hh.areaD(outline),
+    });
+  cloud("cloud", ["cloud", "online", "saas", "云", "云端", "在线"], []);
+  cloud("cloud-upload", ["upload", "backup", "sync up", "上传到云", "云上传", "备份"], [
+    P.line(12, 17, 12, 10.5),
+    P.poly([[9.25, 13.25], [12, 10.5], [14.75, 13.25]]),
+  ]);
+  cloud("cloud-download", ["download", "restore", "从云下载", "云下载", "恢复"], [
+    P.line(12, 10.5, 12, 17),
+    P.poly([[9.25, 14.25], [12, 17], [14.75, 14.25]]),
+  ]);
+  cloud("cloud-sync", ["sync", "transfer", "replication", "云同步", "同步", "传输"], [
+    P.line(9.5, 16.5, 9.5, 10.5),
+    P.poly([[7.5, 12.5], [9.5, 10.5], [11.5, 12.5]]),
+    P.line(14.5, 10.5, 14.5, 16.5),
+    P.poly([[12.5, 14.5], [14.5, 16.5], [16.5, 14.5]]),
+  ]);
+}
+
+// ---------- storage (cylinder) ----------
+{
+  const lid = "M4 5.5a8 2.75 0 1 0 16 0a8 2.75 0 1 0-16 0";
+  const body = "M4 5.5v13a8 2.75 0 0 0 16 0v-13";
+  const seam = "M4 12a8 2.75 0 0 0 16 0";
+  add({
+    name: "storage",
+    tags: ["database", "disk", "volume", "persistence", "存储", "数据库", "磁盘", "存储卷"],
+    categories: SYS,
+    stroke: [P.d(lid), P.d(body), P.d(seam)],
+    fill: (h) =>
+      h.sub(
+        h.scaled(h.union(h.areaD(`${body}Z`), h.areaD(lid)), 1.08, h.pt(12, 12)),
+        h.bandD("M3 5.5a9 3.25 0 0 0 18 0", 1.5),
+        h.bandD("M3 12a9 3.25 0 0 0 18 0", 1.5),
+      ),
+    secondary: (h) => h.areaD(`${body}Z`),
+  });
+}
+
+// ---------- hard drive ----------
+{
+  const top = "M2.5 13.5L5.3 6.3A2 2 0 0 1 7.15 5h9.7a2 2 0 0 1 1.85 1.3l2.8 7.2";
+  add({
+    name: "hard-drive",
+    tags: ["hdd", "disk", "drive", "storage", "硬盘", "磁盘", "驱动器"],
+    categories: HW,
+    stroke: [P.d(top), P.rect(2.5, 13.5, 19, 6.5, 2), P.dot(6.5, 16.75), P.dot(9.5, 16.75)],
+    fill: (h) =>
+      h.sub(
+        h.union(h.rrect(1.75, 12.75, 20.5, 8, 2.75), h.areaD("M1.7 13.75L4.6 6A2.75 2.75 0 0 1 7.15 4.25h9.7A2.75 2.75 0 0 1 19.4 6l2.9 7.75Z")),
+        h.disc(6.5, 16.75, 1.4),
+        h.disc(9.5, 16.75, 1.4),
+        h.band(P.line(1, 13.5, 23, 13.5), 1.5),
+      ),
+    secondary: (h) => h.rrect(2.5, 13.5, 19, 6.5, 2),
+  });
+}
+
+// ---------- cpu / chip / memory ----------
+{
+  const pins = [];
+  for (const t of [9, 15]) {
+    pins.push(P.line(t, 2, t, 4.5), P.line(t, 19.5, t, 22), P.line(2, t, 4.5, t), P.line(19.5, t, 22, t));
+  }
+  add({
+    name: "cpu",
+    tags: ["processor", "compute", "core", "处理器", "算力", "芯片", "计算"],
+    categories: HW,
+    stroke: [P.rect(4.5, 4.5, 15, 15, 2), P.rect(9, 9, 6, 6, 1), ...pins],
+    fill: (h) =>
+      h.union(h.sub(h.rrect(3.75, 3.75, 16.5, 16.5, 2.75), h.band(P.rect(9, 9, 6, 6, 1), 1.75)), pins.map((p) => h.band(p, 2.5))),
+    secondary: (h) => h.rrect(4.5, 4.5, 15, 15, 2),
+  });
+}
+{
+  const pins = [];
+  for (const y of [7.5, 12, 16.5]) pins.push(P.line(3.5, y, 7, y), P.line(17, y, 20.5, y));
+  add({
+    name: "chip",
+    tags: ["integrated circuit", "ic", "semiconductor", "hardware", "芯片", "集成电路", "硬件"],
+    categories: HW,
+    stroke: [P.rect(7, 3.5, 10, 17, 2), P.d("M10 3.5a2 2 0 0 0 4 0"), ...pins],
+    fill: (h) =>
+      h.union(h.sub(h.rrect(6.25, 2.75, 11.5, 18.5, 2.75), h.disc(12, 2.75, 2.25)), pins.map((p) => h.band(p, 2.5))),
+    secondary: (h) => h.rrect(7, 3.5, 10, 17, 2),
+  });
+}
+{
+  const marks = [7.5, 12, 16.5].map((x) => P.line(x, 9, x, 12.5));
+  const pins = [6, 10, 14, 18].map((x) => P.line(x, 16, x, 19.5));
+  add({
+    name: "memory",
+    tags: ["ram", "memory stick", "dimm", "内存", "内存条", "运行内存"],
+    categories: HW,
+    stroke: [P.rect(2.5, 5.5, 19, 10.5, 2), ...marks, ...pins],
+    fill: (h) =>
+      h.union(h.sub(h.rrect(1.75, 4.75, 20.5, 12, 2.75), marks.map((p) => h.band(p, 1.75))), pins.map((p) => h.band(p, 2.5))),
+    secondary: (h) => h.rrect(2.5, 5.5, 19, 10.5, 2),
+  });
+}
+
+// ---------- network / network-node ----------
+{
+  const boxes = [[9, 2.5], [2.5, 16], [15.5, 16]];
+  const links = [P.line(12, 8, 12, 12), P.poly([[5.5, 16], [5.5, 12], [18.5, 12], [18.5, 16]])];
+  add({
+    name: "network",
+    tags: ["topology", "lan", "connection", "网络", "拓扑", "局域网", "连接"],
+    categories: SYS,
+    stroke: [...boxes.map(([x, y]) => P.rect(x, y, 6, 5.5, 1.5)), ...links],
+    fill: (h) =>
+      h.union(boxes.map(([x, y]) => h.rrect(x - 0.75, y - 0.75, 7.5, 7, 2.25)), links.map((p) => h.band(p, 2.5))),
+    secondary: (h) => h.union(boxes.map(([x, y]) => h.rrect(x, y, 6, 5.5, 1.5))),
+  });
+}
+{
+  const corners = [[5, 5], [19, 5], [5, 19], [19, 19]];
+  const spokes = corners.map(([x, y]) => {
+    const dx = Math.sign(x - 12);
+    const dy = Math.sign(y - 12);
+    return P.line(12 + dx * 2.12, 12 + dy * 2.12, x - dx * 1.41, y - dy * 1.41);
+  });
+  add({
+    name: "network-node",
+    tags: ["node", "hub", "mesh", "peer", "节点", "网络节点", "枢纽"],
+    categories: SYS,
+    stroke: [P.circle(12, 12, 3), ...corners.map(([x, y]) => P.circle(x, y, 2)), ...spokes],
+    fill: (h) =>
+      h.union(h.disc(12, 12, 3.75), corners.map(([x, y]) => h.disc(x, y, 2.75)), spokes.map((p) => h.band(p, 2.5))),
+    secondary: (h) => h.union(h.disc(12, 12, 3), corners.map(([x, y]) => h.disc(x, y, 2))),
+  });
+}
+
+// ---------- gateway ----------
+add({
+  name: "gateway",
+  tags: ["api gateway", "proxy", "ingress", "entry", "网关", "代理", "入口"],
+  categories: SYS,
+  stroke: [P.rect(8, 4.5, 8, 15, 2), P.line(2.5, 12, 8, 12), P.line(16, 12, 21.5, 12), P.poly([[18.5, 9], [21.5, 12], [18.5, 15]])],
+  fill: (h) =>
+    h.union(
+      h.rrect(7.25, 3.75, 9.5, 16.5, 2.75),
+      h.band(P.line(2, 12, 8, 12), 2.75),
+      h.band(P.line(16, 12, 19, 12), 2.75),
+      head(h, [[22.25, 12], [17, 6.75], [17, 17.25]]),
+    ),
+  secondary: (h) => h.rrect(8, 4.5, 8, 15, 2),
+});
+
+// ---------- router ----------
+{
+  const waves = ["M15.23 6.73a2.5 2.5 0 0 1 3.54 0", "M13.46 4.96a5 5 0 0 1 7.08 0"];
+  add({
+    name: "router",
+    tags: ["wifi", "wireless", "modem", "access point", "路由器", "无线", "网络设备"],
+    categories: HW,
+    stroke: [P.rect(2.5, 13, 19, 7.5, 2), P.dot(6.5, 16.75), P.dot(9.5, 16.75), P.line(17, 13, 17, 10), ...waves.map(P.d)],
+    fill: (h) =>
+      h.union(
+        h.sub(h.rrect(1.75, 12.25, 20.5, 9, 2.75), h.disc(6.5, 16.75, 1.4), h.disc(9.5, 16.75, 1.4)),
+        h.band(P.line(17, 13, 17, 10), 2.75),
+        waves.map((d) => h.bandD(d, 2.75)),
+      ),
+    secondary: (h) => h.rrect(2.5, 13, 19, 7.5, 2),
+  });
+}
+
+// ---------- dns (signpost) ----------
+{
+  const signA = [[5, 4.5], [17.5, 4.5], [20, 7.25], [17.5, 10], [5, 10]];
+  const signB = [[19, 12.5], [6.5, 12.5], [4, 15.25], [6.5, 18], [19, 18]];
+  const post = [P.line(12, 2.5, 12, 4.5), P.line(12, 10, 12, 12.5), P.line(12, 18, 12, 21.5)];
+  add({
+    name: "dns",
+    tags: ["name server", "resolve", "routing", "域名解析", "DNS", "解析", "路由"],
+    categories: SYS,
+    stroke: [P.d(rpolyD(signA, 1)), P.d(rpolyD(signB, 1)), ...post],
+    fill: (h) => h.union(grownPoly(h, signA, 1), grownPoly(h, signB, 1), h.band(P.line(12, 2.25, 12, 21.75), 2.75)),
+    secondary: (h) => h.union(h.areaD(rpolyD(signA, 1)), h.areaD(rpolyD(signB, 1))),
+  });
+}
+
+// ---------- domain (globe) ----------
+{
+  const meridians = ["M12 3c-2.5 2.5-3.75 5.5-3.75 9s1.25 6.5 3.75 9", "M12 3c2.5 2.5 3.75 5.5 3.75 9s-1.25 6.5-3.75 9"];
+  add({
+    name: "domain",
+    tags: ["globe", "website", "internet", "url", "www", "域名", "网站", "互联网", "地球"],
+    categories: SYS,
+    stroke: [P.circle(12, 12, 9), ...meridians.map(P.d), P.line(3, 12, 21, 12)],
+    fill: (h) => h.sub(h.disc(12, 12, 10), meridians.map((d) => h.bandD(d, 1.75)), h.band(P.line(1.5, 12, 22.5, 12), 1.75)),
+    secondary: (h) => h.disc(12, 12, 9),
+  });
+}
+
+// ---------- host / virtual machine ----------
+{
+  const stand = [P.line(12, 16.5, 12, 20.5), P.line(8, 20.5, 16, 20.5)];
+  const standFill = (h) => [h.band(P.line(12, 16, 12, 20.5), 2.75), h.band(P.line(7.5, 20.5, 16.5, 20.5), 2.75)];
+  add({
+    name: "host",
+    tags: ["computer", "desktop", "machine", "monitor", "主机", "电脑", "终端设备", "显示器"],
+    categories: HW,
+    stroke: [P.rect(2.5, 3.5, 19, 13, 2), ...stand],
+    fill: (h) => h.union(h.rrect(1.75, 2.75, 20.5, 14.5, 2.75), standFill(h)),
+    secondary: (h) => h.rrect(2.5, 3.5, 19, 13, 2),
+  });
+  add({
+    name: "virtual-machine",
+    tags: ["vm", "virtualization", "instance", "ecs", "虚拟机", "虚拟化", "实例", "云主机"],
+    categories: SYS,
+    stroke: [P.rect(2.5, 3.5, 19, 13, 2), P.rect(7, 7, 10, 6, 1), ...stand],
+    fill: (h) => h.union(h.sub(h.rrect(1.75, 2.75, 20.5, 14.5, 2.75), h.band(P.rect(7, 7, 10, 6, 1), 1.75)), standFill(h)),
+    secondary: (h) => h.rrect(7, 7, 10, 6, 1),
+  });
+}
+
+// ---------- port (ethernet jack) ----------
+{
+  const jack = [[3.5, 8], [7.5, 8], [7.5, 5], [16.5, 5], [16.5, 8], [20.5, 8], [20.5, 19.5], [3.5, 19.5]];
+  const pins = [8.5, 12, 15.5].map((x) => P.line(x, 12, x, 15.5));
+  add({
+    name: "port",
+    tags: ["ethernet", "socket", "rj45", "interface", "端口", "网口", "接口"],
+    categories: SYS,
+    stroke: [P.d(rpolyD(jack, 1.25)), ...pins],
+    fill: (h) => h.sub(grownPoly(h, jack, 1.25), pins.map((p) => h.band(p, 1.75))),
+    secondary: (h) => h.areaD(rpolyD(jack, 1.25)),
+  });
+}
+
+// ---------- load balancer ----------
+{
+  const trunk = [P.line(12, 8, 12, 19.5), P.poly([[5, 19.5], [5, 12.5], [19, 12.5], [19, 19.5]])];
+  const heads = [5, 12, 19].map((x) => P.poly([[x - 2, 17.5], [x, 19.5], [x + 2, 17.5]]));
+  add({
+    name: "load-balancer",
+    tags: ["balancer", "distribute", "traffic", "slb", "负载均衡", "分流", "流量分发"],
+    categories: SYS,
+    stroke: [P.rect(8.5, 2.5, 7, 5.5, 1.5), ...trunk, ...heads],
+    fill: (h) =>
+      h.union(
+        h.rrect(7.75, 1.75, 8.5, 7, 2.25),
+        h.band(P.line(12, 8, 12, 17), 2.75),
+        h.band(P.poly([[5, 17], [5, 12.5], [19, 12.5], [19, 17]]), 2.75),
+        [5, 12, 19].map((x) => head(h, [[x, 21.25], [x - 2.75, 16.5], [x + 2.75, 16.5]], 0.75)),
+      ),
+    secondary: (h) => h.rrect(8.5, 2.5, 7, 5.5, 1.5),
+  });
+}
+
+// ---------- cluster ----------
+{
+  const nodes = [[12, 7.25], [6.5, 16.75], [17.5, 16.75]];
+  add({
+    name: "cluster",
+    tags: ["nodes", "group", "kubernetes", "集群", "节点组", "分布式"],
+    categories: SYS,
+    stroke: nodes.map(([x, y]) => P.circle(x, y, 3.5)),
+    fill: (h) => h.union(nodes.map(([x, y]) => h.disc(x, y, 4.25))),
+    secondary: (h) => h.union(nodes.map(([x, y]) => h.disc(x, y, 3.5))),
+  });
+}
+
+// ---------- container (cube) / service (hexagon) ----------
+{
+  const hex = (start) =>
+    Array.from({ length: 6 }, (_, i) => {
+      const a = ((start + i * 60) * Math.PI) / 180;
+      return [12 + 9 * Math.cos(a), 12 + 9 * Math.sin(a)];
+    });
+  const cube = hex(-90);
+  const yJoint = [P.poly([[4.6, 7.75], [12, 12], [19.4, 7.75]]), P.line(12, 12, 12, 20.5)];
+  add({
+    name: "container",
+    tags: ["docker", "package", "box", "image", "容器", "镜像", "包"],
+    categories: SYS,
+    stroke: [P.d(rpolyD(cube, 1.25)), ...yJoint],
+    fill: (h) =>
+      h.sub(grownPoly(h, cube, 1.25), h.band(P.poly([[3, 6.85], [12, 12], [21, 6.85]]), 1.75), h.band(P.line(12, 12, 12, 23), 1.75)),
+    secondary: (h) => h.areaD(rpolyD([cube[5], cube[0], cube[1], [12, 12]], 1)),
+  });
+  const nut = hex(0);
+  add({
+    name: "service",
+    tags: ["microservice", "component", "module", "服务", "微服务", "组件", "模块"],
+    categories: SYS,
+    stroke: [P.d(rpolyD(nut, 1.25)), P.circle(12, 12, 3)],
+    fill: (h) => h.sub(grownPoly(h, nut, 1.25), h.disc(12, 12, 3.25)),
+    secondary: (h) => h.areaD(rpolyD(nut, 1.25)),
+  });
+}
+
+// ---------- process (flow) ----------
+{
+  const flow = "M6.25 9.5v6.25a2 2 0 0 0 2 2h6.25";
+  add({
+    name: "process",
+    tags: ["workflow", "flow", "pipeline", "task", "进程", "流程", "工作流"],
+    categories: SYS,
+    stroke: [P.rect(3, 3, 6.5, 6.5, 1.5), P.rect(14.5, 14.5, 6.5, 6.5, 1.5), P.d(flow)],
+    fill: (h) => h.union(h.rrect(2.25, 2.25, 8, 8, 2.25), h.rrect(13.75, 13.75, 8, 8, 2.25), h.bandD(flow, 2.75)),
+    secondary: (h) => h.union(h.rrect(3, 3, 6.5, 6.5, 1.5), h.rrect(14.5, 14.5, 6.5, 6.5, 1.5)),
+  });
+}
+
+// ---------- daemon (background loop) ----------
+{
+  const prims = [
+    P.d("M4.76 10.06A7.5 7.5 0 0 1 17.3 6.7"),
+    P.poly([[14.3, 6.7], [17.3, 6.7], [17.3, 3.7]]),
+    P.d("M19.24 13.94A7.5 7.5 0 0 1 6.7 17.3"),
+    P.poly([[9.7, 17.3], [6.7, 17.3], [6.7, 20.3]]),
+    P.dot(12, 12, 0.5),
+  ];
+  add({
+    name: "daemon",
+    tags: ["background", "service", "loop", "worker", "守护进程", "后台服务", "常驻"],
+    categories: SYS,
+    stroke: prims,
+    fill: glyphFill(prims, 2.75),
+    secondary: (h) => h.disc(12, 12, 7.5),
+  });
+}
+
+// ---------- environment (braces) ----------
+{
+  const left = "M8 3.5H7a2 2 0 0 0-2 2V10a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4.5a2 2 0 0 0 2 2h1";
+  const right = "M16 3.5h1a2 2 0 0 1 2 2V10a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4.5a2 2 0 0 1-2 2h-1";
+  add({
+    name: "environment",
+    tags: ["env", "variables", "config", "stage", "环境", "环境变量", "部署环境"],
+    categories: SYS,
+    stroke: [P.d(left), P.d(right), P.dot(12, 12, 0.5)],
+    fill: (h) => h.union(h.bandD(left, 2.75), h.bandD(right, 2.75), h.disc(12, 12, 2)),
+    secondary: (h) => h.rrect(5, 3.5, 14, 17, 2),
   });
 }
 

@@ -6,12 +6,13 @@
   "description": "Hertls expressive 24x24 multi-weight icon system.",
   "scripts": {
     "generate": "node scripts/generate-icons.mjs && node scripts/generate-preview.mjs",
-    "validate": "node scripts/validate-icons.mjs",
+    "validate": "node scripts/validate-icons.mjs && node scripts/sync-taxonomy.mjs --check",
     "check": "npm run validate && npm run generate && tsc --noEmit",
     "dev": "npm run generate && vite",
     "build": "npm run validate && npm run generate && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "author": "node scripts/author/build.cjs"
+    "author": "node scripts/author/build.cjs",
+    "taxonomy": "node scripts/sync-taxonomy.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

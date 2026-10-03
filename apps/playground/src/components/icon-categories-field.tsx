@@ -57,27 +57,42 @@ export function IconCategoriesField({
     }
   }
 
+  function renderCheckbox(category: CategoryInfo) {
+    const id = `icon-category-${category.id}`;
+    return (
+      <Field key={category.id} orientation="horizontal" data-disabled={pending || undefined}>
+        <Checkbox
+          id={id}
+          checked={icon.categories.includes(category.id)}
+          disabled={pending}
+          onCheckedChange={(checked) => void toggle(category.id, checked)}
+        />
+        <FieldLabel htmlFor={id} className="font-normal">
+          {category.label}
+        </FieldLabel>
+      </Field>
+    );
+  }
+
+  const topLevel = categories.filter((category) => !category.parent);
   return (
     <FieldSet>
       <FieldLegend variant="label">Categories</FieldLegend>
       <FieldGroup data-slot="checkbox-group" className="grid grid-cols-2 gap-3">
-        {categories.map((category) => {
-          const id = `icon-category-${category.id}`;
-          return (
-            <Field key={category.id} orientation="horizontal" data-disabled={pending || undefined}>
-              <Checkbox
-                id={id}
-                checked={icon.categories.includes(category.id)}
-                disabled={pending}
-                onCheckedChange={(checked) => void toggle(category.id, checked)}
-              />
-              <FieldLabel htmlFor={id} className="font-normal">
-                {category.label}
-              </FieldLabel>
-            </Field>
-          );
-        })}
+        {topLevel.map(renderCheckbox)}
       </FieldGroup>
+      {topLevel.map((parent) => {
+        const sections = categories.filter((category) => category.parent === parent.id);
+        if (!sections.length) return null;
+        return (
+          <FieldSet key={parent.id}>
+            <FieldLegend variant="label">{parent.label} · Sections</FieldLegend>
+            <FieldGroup data-slot="checkbox-group" className="grid grid-cols-2 gap-3">
+              {sections.map(renderCheckbox)}
+            </FieldGroup>
+          </FieldSet>
+        );
+      })}
       {error && <FieldError className="whitespace-pre-line">{error}</FieldError>}
     </FieldSet>
   );

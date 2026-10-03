@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { parseSvg } from "./lib/svg.mjs";
+import { parseSvg, toPascalCase } from "./lib/svg.mjs";
 
 const root = process.cwd();
 const iconsDir = path.join(root, "icons");
@@ -31,7 +31,8 @@ for (const [name, meta] of Object.entries(catalog.icons)) {
 `import type { IconNode, IconWeight, WeightsMap } from "@hertls/icons-core";\n` +
 `import { IconBase, type IconProps } from "../../IconBase";\n\n` +
 `const definitions = ${serialize(rows)} as unknown as readonly (readonly [IconWeight, IconNode])[];\n` +
-`const weights: WeightsMap = new Map(definitions);\n\n` +
+// globalThis: an icon named "map" exports a component called Map, which would shadow the builtin.
+`const weights: WeightsMap = new globalThis.Map(definitions);\n\n` +
 `export const ${pascalName} = React.forwardRef<SVGSVGElement, IconProps>((props, ref) => (\n` +
 `  <IconBase ref={ref} weights={weights} {...props} />\n` +
 `));\n\n` +
@@ -52,7 +53,14 @@ for (const file of await fs.readdir(outDir)) {
 
 // Each icon is also exported as `<Name>Icon`, so names like Image, File or Link
 // can be imported without shadowing the browser globals of the same name.
+// Catalog aliases (synonyms such as `add` for `plus`) are exported the same way.
 const index =
-  generatedNames.map((name) => `export { ${name}, ${name} as ${name}Icon } from "./${name}";`).join("\n") + "\n";
+  Object.values(catalog.icons)
+    .map((meta) => {
+      const names = [meta.pascalName, ...meta.aliases.map(toPascalCase)];
+      const specifiers = names.flatMap((n, i) => (i === 0 ? [n, `${n} as ${n}Icon`] : [`${meta.pascalName} as ${n}`, `${meta.pascalName} as ${n}Icon`]));
+      return `export { ${specifiers.join(", ")} } from "./${meta.pascalName}";`;
+    })
+    .join("\n") + "\n";
 await fs.writeFile(path.join(outDir, "index.ts"), index);
 console.log(`Generated ${generatedNames.length} React icon component(s): ${generatedNames.join(", ")}`);

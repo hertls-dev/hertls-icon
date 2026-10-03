@@ -106,7 +106,7 @@ Source elements MAY use `data-layer="primary"` and `data-layer="secondary"` so t
 ```text
 hertls/
 ├── icons/
-│   ├── camera/
+│   ├── bell/
 │   │   ├── thin.svg
 │   │   ├── light.svg
 │   │   ├── regular.svg
@@ -188,11 +188,11 @@ export interface IconProps {
 Expected behavior:
 
 ```tsx
-<Camera />                       // regular geometry, regular stroke token
-<Camera weight="bold" />         // bold geometry, bold stroke token
-<Camera weight="fill" />         // fill geometry
-<Camera weight="duotone" />      // duotone geometry
-<Camera weight="bold" strokeWidth={3} /> // bold geometry, runtime override
+<Bell />                       // regular geometry, regular stroke token
+<Bell weight="bold" />         // bold geometry, bold stroke token
+<Bell weight="fill" />         // fill geometry
+<Bell weight="duotone" />      // duotone geometry
+<Bell weight="bold" strokeWidth={3} /> // bold geometry, runtime override
 ```
 
 ## 8. Color behavior

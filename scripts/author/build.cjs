@@ -2,6 +2,12 @@
 //
 //   npm run author                 create icons that don't exist yet in icons/
 //   npm run author -- trash edit   (re)write these icons from their definitions
+//   npm run author -- --preview sets/user.cjs [--out file.html]
+//                                  only render a review sheet for one set (writes nothing else)
+//
+// Definitions live in ./icons.cjs (core) and ./sets/*.cjs. A set exports either an array of
+// defs or { defs, aliases }, where `aliases` maps an icon name to extra names it answers to
+// (synonyms are aliases, never redrawn copies).
 //
 // icons/ stays the source of truth. Existing icons are never overwritten unless named,
 // and catalog metadata is only added for new icons (categories edited in the playground
@@ -9,7 +15,26 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { renderIcon } = require("./lib.cjs");
-const defs = require("./icons.cjs");
+
+function loadSet(file) {
+  const mod = require(file);
+  return Array.isArray(mod) ? { defs: mod, aliases: {} } : { defs: mod.defs ?? [], aliases: mod.aliases ?? {} };
+}
+const setsDir = path.join(__dirname, "sets");
+const sets = [
+  loadSet("./icons.cjs"),
+  ...fs
+    .readdirSync(setsDir)
+    .filter((f) => f.endsWith(".cjs"))
+    .sort()
+    .map((f) => loadSet(path.join(setsDir, f))),
+];
+const defs = sets.flatMap((set) => set.defs);
+const aliasMap = {};
+for (const set of sets) {
+  for (const [name, list] of Object.entries(set.aliases)) (aliasMap[name] ??= []).push(...list);
+  for (const def of set.defs) if (def.aliases?.length) (aliasMap[def.name] ??= []).push(...def.aliases);
+}
 
 const WEIGHTS = ["thin", "light", "regular", "bold", "fill", "duotone"];
 const root = path.resolve(__dirname, "..", "..");
@@ -19,8 +44,23 @@ const sheetPath = path.join(root, "dist", "author", "sheet.html");
 
 async function main() {
   const { toPascalCase } = await import("../lib/svg.mjs");
-  const requested = new Set(process.argv.slice(2));
-  const known = new Set(defs.map((def) => def.name));
+  const args = process.argv.slice(2);
+  const previewAt = args.indexOf("--preview");
+  if (previewAt !== -1) {
+    const file = path.resolve(__dirname, args[previewAt + 1]);
+    const outAt = args.indexOf("--out");
+    const out = outAt !== -1 ? path.resolve(args[outAt + 1]) : path.join(root, "dist", "author", `${path.basename(file, ".cjs")}.html`);
+    const set = loadSet(file);
+    writeSheet(set.defs.map((def) => ({ name: def.name, svgs: renderIcon(def) })), out);
+    console.log(`Preview: ${path.relative(root, out)} (${set.defs.length} icons)`);
+    return;
+  }
+  const requested = new Set(args);
+  const known = new Set();
+  for (const def of defs) {
+    if (known.has(def.name)) throw new Error(`Duplicate definition "${def.name}"`);
+    known.add(def.name);
+  }
   for (const name of requested) {
     if (!known.has(name)) throw new Error(`No definition for "${name}" in scripts/author/icons.cjs`);
   }
@@ -55,14 +95,33 @@ async function main() {
     written.push(def.name);
   }
 
-  if (written.length) {
+  // Aliases are merged into every catalog entry they name (existing icons included).
+  let aliasesChanged = false;
+  for (const [name, list] of Object.entries(aliasMap)) {
+    const meta = catalog.icons[name];
+    if (!meta) throw new Error(`Aliases given for unknown icon "${name}"`);
+    const merged = [...new Set([...meta.aliases, ...list])].sort();
+    if (merged.join() !== meta.aliases.join()) {
+      meta.aliases = merged;
+      aliasesChanged = true;
+    }
+  }
+
+  if (written.length || aliasesChanged) {
     catalog.icons = Object.fromEntries(
       Object.entries(catalog.icons).sort(([a], [b]) => a.localeCompare(b)),
     );
     fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
   }
 
-  writeSheet(rows);
+  writeSheet(rows, sheetPath);
+  // New icons start in "system"; file them under the doc's sections.
+  if (written.length || aliasesChanged) {
+    require("node:child_process").execFileSync(process.execPath, [path.join(root, "scripts", "sync-taxonomy.mjs")], {
+      cwd: root,
+      stdio: "inherit",
+    });
+  }
   console.log(
     written.length
       ? `Wrote ${written.length} icon(s): ${written.join(", ")}. Next: npm run generate && npm run validate`
@@ -71,7 +130,7 @@ async function main() {
   console.log(`Review sheet: ${path.relative(root, sheetPath)}`);
 }
 
-function writeSheet(rows) {
+function writeSheet(rows, out) {
   const at = (svg, size) => svg.replace('width="24" height="24"', `width="${size}" height="${size}"`);
   const head = [...WEIGHTS, "bold@48", "fill@48", "duotone@48", "regular@16"];
   const html = `<!doctype html><meta charset="utf-8"><title>Icon authoring sheet</title><style>
@@ -87,8 +146,8 @@ ${rows
   )
   .join("\n")}
 </table>`;
-  fs.mkdirSync(path.dirname(sheetPath), { recursive: true });
-  fs.writeFileSync(sheetPath, html);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, html);
 }
 
 main().catch((err) => {
