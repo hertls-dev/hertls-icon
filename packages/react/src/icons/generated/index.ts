@@ -1,1 +1,1 @@
-export { Camera } from "./Camera";
+export { Camera, Camera as CameraIcon } from "./Camera";

@@ -66,6 +66,8 @@ Stroke weights render with fixed default stroke widths (thin 1, light 1.5, regul
 
 Never edit files under `packages/react/src/icons/generated/` manually.
 
+Every icon is exported twice, as `<Name>` and `<Name>Icon` (for example `Image` and `ImageIcon`), so names that match browser globals can be imported without shadowing them.
+
 ## HTML rendering
 
 The React playground mounts through `apps/playground/index.html`. `IconBase` renders icons as inline SVG, so the browser DOM contains real `<svg>` and child geometry nodes rather than `<img>` tags.

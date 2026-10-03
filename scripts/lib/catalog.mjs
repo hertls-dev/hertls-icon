@@ -20,10 +20,13 @@ export function checkCatalog(catalog, schema) {
     if (meta.pascalName !== toPascalCase(name)) {
       errors.push(`${name}: pascalName should be ${toPascalCase(name)}, got ${meta.pascalName}`);
     }
-    if (pascalOwners.has(meta.pascalName)) {
-      errors.push(`${name}: pascalName ${meta.pascalName} collides with ${pascalOwners.get(meta.pascalName)}`);
+    // Every icon is exported as both <Name> and <Name>Icon; neither may be taken twice.
+    for (const exportName of [meta.pascalName, `${meta.pascalName}Icon`]) {
+      if (pascalOwners.has(exportName)) {
+        errors.push(`${name}: export ${exportName} collides with ${pascalOwners.get(exportName)}`);
+      }
+      pascalOwners.set(exportName, name);
     }
-    pascalOwners.set(meta.pascalName, name);
 
     for (const id of meta.categories ?? []) {
       if (!Object.hasOwn(categories, id)) {
