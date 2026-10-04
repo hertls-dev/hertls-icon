@@ -80,7 +80,7 @@ npm run author -- --preview sets/20-actions.cjs   # review sheet only, writes no
 
 Existing icons are only overwritten when named. Catalog entries are added for new icons only, so categories and tags edited later are kept. Review every weight in `dist/author/sheet.html`, then run `npm run generate` and `npm run validate`.
 
-The system category's sections come from `docs/admin-icon-library.md`: `npm run taxonomy` (also run by `npm run author`) files each icon under every section that lists its name or an alias, and `npm run validate` fails if the catalog is out of sync.
+The system category's sections come from `docs/admin-icon-library.md` and the media category's from `docs/media-icon-library.md`: `npm run taxonomy` (also run by `npm run author`) files each icon under every section that lists its name or an alias, and `npm run validate` fails if the catalog is out of sync.
 
 ## HTML rendering
 

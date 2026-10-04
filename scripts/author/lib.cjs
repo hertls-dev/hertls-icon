@@ -235,6 +235,8 @@ function rotateDef(def, deg, overrides) {
   return {
     ...def,
     ...overrides,
+    // A variant is a new name: it never inherits its base's aliases.
+    aliases: overrides?.aliases,
     stroke: def.stroke.map((p) => rotatePrim(p, deg)),
     fill: (hh) => rotated(def.fill(hh), deg),
     secondary: (hh) => rotated(def.secondary(hh), deg),
@@ -342,6 +344,8 @@ function withBadge(base, badgeName, overrides) {
   return {
     ...base,
     ...overrides,
+    // A variant is a new name: it never inherits its base's aliases.
+    aliases: overrides?.aliases,
     stroke,
     fill: (hh) =>
       union(sub(base.fill(hh), disc(BADGE.cx, BADGE.cy, BADGE.fillClip)), glyph.fill ? glyph.fill(hh) : union(glyph.stroke.map((p) => band(p, 2.5)))),
@@ -358,6 +362,8 @@ function withSlash(base, overrides) {
   return {
     ...base,
     ...overrides,
+    // A variant is a new name: it never inherits its base's aliases.
+    aliases: overrides?.aliases,
     stroke,
     fill: (hh) => union(sub(base.fill(hh), band(P.line(1.5, 1.5, 22.5, 22.5), 5)), band(P.line(4, 4, 20, 20), 2.5)),
     secondary: (hh) => sub(base.secondary(hh), band(P.line(1.5, 1.5, 22.5, 22.5), 4)),

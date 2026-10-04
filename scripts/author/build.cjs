@@ -115,7 +115,7 @@ async function main() {
   }
 
   writeSheet(rows, sheetPath);
-  // New icons start in "system"; file them under the doc's sections.
+  // New icons start in "system" or "media"; file them under their doc's sections.
   if (written.length || aliasesChanged) {
     require("node:child_process").execFileSync(process.execPath, [path.join(root, "scripts", "sync-taxonomy.mjs")], {
       cwd: root,
