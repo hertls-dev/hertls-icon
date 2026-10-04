@@ -228,22 +228,7 @@ add(withBadge(base("clock"), "alert", { name: "overdue", tags: ["late", "past du
   });
 }
 
-// badges: new / hot / beta
-{
-  const sparkle = (cx, cy, R) => {
-    const k = R * 0.18;
-    return `M${cx} ${cy - R}Q${cx + k} ${cy - k} ${cx + R} ${cy}Q${cx + k} ${cy + k} ${cx} ${cy + R}Q${cx - k} ${cy + k} ${cx - R} ${cy}Q${cx - k} ${cy - k} ${cx} ${cy - R}Z`;
-  };
-  const big = sparkle(10, 13, 8);
-  const small = sparkle(18, 6, 3.5);
-  add({
-    name: "new",
-    tags: ["sparkle", "fresh", "new feature", "新", "新功能", "上新"],
-    stroke: [P.d(big), P.d(small)],
-    fill: (h) => h.union(h.scaled(h.areaD(big), 1.12, h.pt(10, 13)), h.scaled(h.areaD(small), 1.2, h.pt(18, 6))),
-    secondary: (h) => h.areaD(big),
-  });
-}
+// badges: hot / beta ("new" is an alias of the AI sparkle)
 {
   const flame =
     "M12 21.5c-3.6 0-6.5-2.7-6.5-6.5 0-2.6 1.3-4.6 2.9-6.2.2 1.6.9 2.7 2.1 3.2-.2-3.6 1.2-6.6 3.9-8.5.5 3 4.1 5.2 4.1 10.2 0 4.6-2.9 7.8-6.5 7.8Z";

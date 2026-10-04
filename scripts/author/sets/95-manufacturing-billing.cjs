@@ -3,7 +3,6 @@ const { P, h: H, rpolyD, withBadge } = require("../lib.cjs");
 const find = (file, name) => require(file).defs.find((d) => d.name === name);
 const cube = find("./62-editor-search-data.cjs", "cube");
 const clipboard = find("./61-comm-content.cjs", "clipboard");
-const repeat = find("./63-time-task.cjs", "repeat");
 
 const SYS = ["system"];
 const defs = [];
@@ -152,20 +151,6 @@ const subscription = add({
 add(withBadge(subscription, "x", { name: "cancel-subscription", tags: ["cancel subscription", "unsubscribe", "取消订阅", "退订"] }));
 add(withBadge(subscription, "clock", { name: "trial", tags: ["trial", "free trial", "evaluation period", "试用", "免费试用", "试用期"] }));
 
-// ---------- auto-renew: repeat loop with an "A" ----------
-{
-  const letter = [P.poly([[10, 14.5], [12, 9.5], [14, 14.5]]), P.line(10.8, 12.75, 13.2, 12.75)];
-  add({
-    ...repeat,
-    name: "auto-renew",
-    tags: ["auto renew", "auto-renewal", "automatic renewal", "自动续费", "自动续订"],
-    stroke: [...repeat.stroke, ...letter],
-    fill: (h) => h.union(repeat.fill(h), bands(h, letter, 2.5)),
-    secondary: repeat.secondary,
-  });
-}
-
-
 // ---------- pricing: price tag with a dollar sign ----------
 {
   const tag = rpolyD([[8.5, 5], [21, 5], [21, 19], [8.5, 19], [2.5, 12]], 2);
@@ -230,7 +215,7 @@ module.exports = {
     layers: ["plan"],
     crown: ["enterprise-plan"],
     process: ["operation"],
-    repeat: ["renew"],
+    repeat: ["renew", "auto-renew"],
     expired: ["trial-expired"],
     // Same bolt as the workflow trigger.
     trigger: ["energy"],

@@ -344,7 +344,8 @@ module.exports = {
     store: ["marketplace"],
     "database-sync": ["data-sync"],
     authorize: ["oauth"],
-    ai: ["sparkle"],
+    // The two-sparkle "new" glyph read the same as ai.
+    ai: ["sparkle", "new"],
     magic: ["generate"],
     "knowledge-base": ["knowledge"],
     // Same thumbs-up as social.

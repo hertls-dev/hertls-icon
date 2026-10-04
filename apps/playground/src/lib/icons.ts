@@ -1,8 +1,9 @@
-import type { ComponentType } from "react";
+import { createElement, type ComponentType } from "react";
 import type { IconWeight } from "@hertls/icons-core";
 import * as Icons from "@hertls/icons-react";
-import type { IconProps } from "@hertls/icons-react";
+import { BrandIcon, type BrandName, type IconProps } from "@hertls/icons-react";
 
+import brandCatalog from "../../../../catalog/brands.json";
 import catalog from "../../../../catalog/icons.json";
 
 export interface CategoryInfo {
@@ -29,6 +30,8 @@ export interface IconEntry {
   Component: ComponentType<IconProps>;
   /** Lower-cased name, tags, aliases and category ids/labels, for substring search. */
   keywords: string;
+  /** Set on brand logos (rendered by BrandIcon, not a weighted icon). */
+  brand?: { name: string; title: string; hex: string; source: string; guidelines?: string };
 }
 
 const registry = catalog.categories as Record<string, Omit<CategoryInfo, "id">>;
@@ -92,6 +95,58 @@ export const ICON_BY_KEY = new Map<string, IconEntry>();
 for (const icon of ICONS) {
   ICON_BY_KEY.set(icon.name, icon);
   for (const alias of icon.aliases) ICON_BY_KEY.set(alias, icon);
+}
+
+type BrandMeta = { name: string; title: string; hex: string; source: string; guidelines?: string; aliases: string[]; categories: string[] };
+
+function isNearBlack(hex: string) {
+  // Every channel dark: catches black/near-black, not deep brand blues like Visa's.
+  return [1, 3, 5].every((i) => parseInt(hex.slice(i, i + 2), 16) < 0x30);
+}
+
+// Brand logos: same entry shape so the grid can show them, but keyed "brand:<name>" because
+// names like x, signal and docker also exist as UI icons.
+export const BRAND_ICONS: IconEntry[] = Object.values(brandCatalog.brands as Record<string, BrandMeta>)
+  .map((meta) => {
+    const categories = [...meta.categories];
+    const parents = categories.flatMap((id) => registry[id]?.parent ?? []);
+    // Near-black marks (X, TikTok, Honor…) vanish on the dark theme, so the preview shows them
+    // in the ink colour instead; the library itself always defaults to the official colour.
+    const mode = isNearBlack(meta.hex) ? "monochrome" : "original";
+    const Component = ({ size, className, color }: IconProps) =>
+      createElement(BrandIcon, { name: meta.name as BrandName, size, className, mode, color });
+    return {
+      name: `brand:${meta.name}`,
+      pascalName: meta.title,
+      categories,
+      memberOf: [...new Set([...categories, ...parents])],
+      tags: [],
+      aliases: meta.aliases,
+      weights: [],
+      deprecated: false,
+      Component,
+      keywords: [meta.name, meta.title, ...meta.aliases, ...categories.map((id) => registry[id]?.label ?? "")]
+        .join(" ")
+        .toLowerCase(),
+      brand: { name: meta.name, title: meta.title, hex: meta.hex, source: meta.source, guidelines: meta.guidelines },
+    };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+/** Brand logo by doc name or alias. */
+export const BRAND_BY_KEY = new Map<string, IconEntry>();
+for (const entry of BRAND_ICONS) {
+  BRAND_BY_KEY.set(entry.brand!.name, entry);
+  for (const alias of entry.aliases) BRAND_BY_KEY.set(alias, entry);
+}
+
+/** UI icons and brand logos together (what "All icons" and the counts cover). */
+export const ALL_ENTRIES: IconEntry[] = [...ICONS, ...BRAND_ICONS];
+
+/** Brand sections resolve names against logos, everything else against UI icons. */
+export function lookupFor(sectionId: string) {
+  const root = registry[sectionId]?.parent ?? sectionId;
+  return root === "logos" ? BRAND_BY_KEY : ICON_BY_KEY;
 }
 
 export const CATALOG_VERSION = catalog.version;

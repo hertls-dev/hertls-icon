@@ -66,12 +66,14 @@ import { CategoryManager } from "@/components/category-manager";
 import { CategoryNav, type CategoryNavItem } from "@/components/category-nav";
 import { IconCategoriesField } from "@/components/icon-categories-field";
 import { CAN_EDIT_CATALOG } from "@/lib/catalog-api";
+import { BrandIcon, type BrandName } from "@hertls/icons-react";
 import {
   CATALOG_VERSION,
   CATEGORIES,
+  ALL_ENTRIES,
   CATEGORY_CHILDREN,
-  ICON_BY_KEY,
   ICONS,
+  lookupFor,
   type CategoryInfo,
   type IconEntry,
 } from "@/lib/icons";
@@ -208,12 +210,12 @@ export default function App() {
   // Keep typing responsive while a large grid re-filters.
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
 
-  const selected = ICONS.find((icon) => icon.name === selectedName) ?? null;
+  const selected = ALL_ENTRIES.find((icon) => icon.name === selectedName) ?? null;
 
   // Parents count each icon once, even when it sits in several of their sections.
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const icon of ICONS) {
+    for (const icon of ALL_ENTRIES) {
       for (const id of icon.memberOf) counts.set(id, (counts.get(id) ?? 0) + 1);
     }
     return counts;
@@ -225,7 +227,7 @@ export default function App() {
     count: categoryCounts.get(c.id) ?? 0,
   });
   const categoryItems: CategoryNavItem[] = [
-    { value: ALL_CATEGORIES, label: "All icons", count: ICONS.length },
+    { value: ALL_CATEGORIES, label: "All icons", count: ALL_ENTRIES.length },
     ...CATEGORIES.filter((c) => !c.parent).map((c) => ({
       ...toNavItem(c),
       children: CATEGORY_CHILDREN.get(c.id)?.map((id) => toNavItem(CATEGORY_BY_ID.get(id)!)),
@@ -249,8 +251,8 @@ export default function App() {
         const members = CATEGORY_BY_ID.get(id)?.members;
         // Plan-doc sections list their doc names in doc order; synonyms share one drawing.
         const entries: SectionEntry[] = members
-          ? members.map((name) => ({ name, icon: ICON_BY_KEY.get(name) ?? null }))
-          : ICONS.filter((icon) =>
+          ? members.map((name) => ({ name, icon: lookupFor(id).get(name) ?? null }))
+          : ALL_ENTRIES.filter((icon) =>
               id === UNCATEGORIZED ? icon.categories.length === 0 : icon.categories.includes(id),
             ).map((icon) => ({ name: icon.name, icon }));
         return {
@@ -321,9 +323,11 @@ export default function App() {
         ]
       : []),
   ].join(" ");
-  const snippet = selected
-    ? `import { ${selected.pascalName} } from "@hertls/icons-react";\n\n<${selected.pascalName} ${snippetProps} />`
-    : "";
+  const snippet = !selected
+    ? ""
+    : selected.brand
+      ? `import { BrandIcon } from "@hertls/icons-react";\n\n<BrandIcon name="${selected.brand.name}" size={${size}} />`
+      : `import { ${selected.pascalName} } from "@hertls/icons-react";\n\n<${selected.pascalName} ${snippetProps} />`;
 
   const themeToggle = (
     <Tooltip>
@@ -651,7 +655,7 @@ export default function App() {
                             type="button"
                             onClick={() => setSelectedName(icon.name)}
                             aria-label={name}
-                            title={name === icon.name ? name : `${name} → ${icon.name}`}
+                            title={name === (icon.brand?.name ?? icon.name) ? name : `${name} → ${icon.brand?.name ?? icon.name}`}
                             className={cn(
                               "flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-lg border bg-card p-2 text-card-foreground transition-colors outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
                               selected?.name === icon.name && "border-ring bg-accent",
@@ -700,39 +704,72 @@ export default function App() {
                   <selected.Component size={96} weight={weight} {...iconProps} />
                 </div>
 
-                <ToggleGroup
-                  variant="outline"
-                  spacing={2}
-                  aria-label="Weight"
-                  className="grid w-full grid-cols-3"
-                  value={[weight]}
-                  onValueChange={(value) => {
-                    if (value[0]) setWeight(value[0] as IconWeight);
-                  }}
-                >
-                  {selected.weights.map((option) => (
-                    <ToggleGroupItem
-                      key={option}
-                      value={option}
-                      aria-label={option}
-                      className="h-auto flex-col gap-1 py-3"
-                    >
-                      {/* Toggle forces nested SVGs to size-4; this is a preview, so size it explicitly. */}
-                      <selected.Component
-                        size={32}
-                        weight={option}
-                        className="size-8"
-                        {...iconProps}
-                      />
-                      <span className="text-xs capitalize">{option}</span>
-                      <span className="text-[10px] text-muted-foreground">
-                        {WEIGHT_KIND[option]}
-                      </span>
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
+                {selected.brand ? (
+                  <div className="flex flex-col gap-3">
+                    <div className="grid grid-cols-2 gap-2">
+                      {(["original", "monochrome"] as const).map((mode) => (
+                        <div key={mode} className="flex flex-col items-center gap-1 rounded-lg border py-3">
+                          <BrandIcon name={selected.brand!.name as BrandName} mode={mode} size={32} />
+                          <span className="text-xs capitalize">{mode}</span>
+                          <span className="text-[10px] text-muted-foreground">
+                            {mode === "original" ? selected.brand!.hex : "currentColor"}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Official mark from{" "}
+                      <a className="underline" href={selected.brand.source} target="_blank" rel="noreferrer">
+                        brand source
+                      </a>
+                      {selected.brand.guidelines && (
+                        <>
+                          {" · "}
+                          <a className="underline" href={selected.brand.guidelines} target="_blank" rel="noreferrer">
+                            usage guidelines
+                          </a>
+                        </>
+                      )}
+                      . Don't recolour or reshape it; monochrome only where the brand allows.
+                    </p>
+                  </div>
+                ) : (
+                  <ToggleGroup
+                    variant="outline"
+                    spacing={2}
+                    aria-label="Weight"
+                    className="grid w-full grid-cols-3"
+                    value={[weight]}
+                    onValueChange={(value) => {
+                      if (value[0]) setWeight(value[0] as IconWeight);
+                    }}
+                  >
+                    {selected.weights.map((option) => (
+                      <ToggleGroupItem
+                        key={option}
+                        value={option}
+                        aria-label={option}
+                        className="h-auto flex-col gap-1 py-3"
+                      >
+                        {/* Toggle forces nested SVGs to size-4; this is a preview, so size it explicitly. */}
+                        <selected.Component
+                          size={32}
+                          weight={option}
+                          className="size-8"
+                          {...iconProps}
+                        />
+                        <span className="text-xs capitalize">{option}</span>
+                        <span className="text-[10px] text-muted-foreground">
+                          {WEIGHT_KIND[option]}
+                        </span>
+                      </ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                )}
 
-                <IconCategoriesField icon={selected} categories={CATEGORIES} icons={ICONS} />
+                {!selected.brand && (
+                  <IconCategoriesField icon={selected} categories={CATEGORIES} icons={ICONS} />
+                )}
 
                 {selected.aliases.length > 0 && (
                   <div className="flex flex-col gap-2">
@@ -768,7 +805,7 @@ export default function App() {
                 <Button
                   variant="outline"
                   className="flex-1"
-                  onClick={() => copy("name", selected.pascalName)}
+                  onClick={() => copy("name", selected.brand?.name ?? selected.pascalName)}
                 >
                   {copiedKey === "name" ? (
                     <CheckIcon data-icon="inline-start" />
