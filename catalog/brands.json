@@ -1,6 +1,57 @@
 {
   "version": "0.1.0",
   "brands": {
+    "adobe": {
+      "name": "adobe",
+      "pascalName": "Adobe",
+      "title": "Adobe",
+      "hex": "#FF0000",
+      "source": "https://www.adobe.com",
+      "guidelines": "https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines",
+      "origin": "simple-icons@13.21.0/adobe",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology",
+        "logos-design-creator-tools"
+      ]
+    },
+    "affinity": {
+      "name": "affinity",
+      "pascalName": "Affinity",
+      "title": "Affinity",
+      "hex": "#222324",
+      "source": "https://affinity.serif.com",
+      "origin": "simple-icons@15.22.0/affinity",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "after-effects": {
+      "name": "after-effects",
+      "pascalName": "AfterEffects",
+      "title": "Adobe After Effects",
+      "hex": "#9999FF",
+      "source": "https://www.adobe.com/creativecloud.html",
+      "guidelines": "https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines",
+      "origin": "simple-icons@13.21.0/adobeaftereffects",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "alibaba": {
+      "name": "alibaba",
+      "pascalName": "Alibaba",
+      "title": "Alibaba",
+      "hex": "#FF5A00",
+      "source": "https://commons.wikimedia.org/wiki/File:Alibaba_en_logo.svg",
+      "origin": "wikimedia/Alibaba_en_logo.svg",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "alipay": {
       "name": "alipay",
       "pascalName": "Alipay",
@@ -13,6 +64,32 @@
       "categories": [
         "logos-china-internet-technology",
         "logos-commerce-payments"
+      ]
+    },
+    "amazon": {
+      "name": "amazon",
+      "pascalName": "Amazon",
+      "title": "Amazon",
+      "hex": "#FF9900",
+      "source": "https://www.amazon.com",
+      "origin": "simple-icons@14.15.0/amazon",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology",
+        "logos-commerce-payments"
+      ]
+    },
+    "amazon-music": {
+      "name": "amazon-music",
+      "pascalName": "AmazonMusic",
+      "title": "Amazon Music",
+      "hex": "#46C3D0",
+      "source": "https://music.amazon.com",
+      "guidelines": "https://artists.amazonmusic.com/brand-guidelines",
+      "origin": "simple-icons@14.15.0/amazonmusic",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
       ]
     },
     "amd": {
@@ -135,6 +212,44 @@
         "logos-music-audio-podcast"
       ]
     },
+    "audition": {
+      "name": "audition",
+      "pascalName": "Audition",
+      "title": "Adobe Audition",
+      "hex": "#9999FF",
+      "source": "https://www.adobe.com/creativecloud.html",
+      "guidelines": "https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines",
+      "origin": "simple-icons@13.21.0/adobeaudition",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "aws": {
+      "name": "aws",
+      "pascalName": "Aws",
+      "title": "Amazon Web Services",
+      "hex": "#232F3E",
+      "source": "https://commons.wikimedia.org/wiki/File:Amazon_Web_Services_Logo.svg",
+      "origin": "simple-icons@14.15.0/amazonwebservices",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "azure": {
+      "name": "azure",
+      "pascalName": "Azure",
+      "title": "Microsoft Azure",
+      "hex": "#0078D4",
+      "source": "https://github.com/microsoft/vscode-azureresourcegroups/blob/0a06362e82170fd7f8dc2496286825b1a69cc42b/resources/azure.svg",
+      "guidelines": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "origin": "simple-icons@12.4.0/microsoftazure",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
     "baidu": {
       "name": "baidu",
       "pascalName": "Baidu",
@@ -172,6 +287,19 @@
         "logos-gaming-entertainment"
       ]
     },
+    "bbc": {
+      "name": "bbc",
+      "pascalName": "Bbc",
+      "title": "BBC",
+      "hex": "#000000",
+      "source": "https://www.bbc.co.uk",
+      "guidelines": "https://www.bbc.co.uk/branding/logo-use",
+      "origin": "simple-icons@9.21.0/bbc",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
     "behance": {
       "name": "behance",
       "pascalName": "Behance",
@@ -195,6 +323,20 @@
       "categories": [
         "logos-china-internet-technology",
         "logos-china-video-content"
+      ]
+    },
+    "bing": {
+      "name": "bing",
+      "pascalName": "Bing",
+      "title": "Microsoft Bing",
+      "hex": "#258FFA",
+      "source": "https://www.bing.com/covid/",
+      "guidelines": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "origin": "simple-icons@12.4.0/microsoftbing",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology",
+        "logos-search-browser-portal"
       ]
     },
     "bitbucket": {
@@ -273,6 +415,18 @@
         "logos-china-internet-technology"
       ]
     },
+    "canva": {
+      "name": "canva",
+      "pascalName": "Canva",
+      "title": "Canva",
+      "hex": "#00C4CC",
+      "source": "https://www.canva.com",
+      "origin": "simple-icons@15.22.0/canva",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
     "chrome": {
       "name": "chrome",
       "pascalName": "Chrome",
@@ -334,6 +488,18 @@
       "aliases": [],
       "categories": [
         "logos-news-publishing"
+      ]
+    },
+    "codepen": {
+      "name": "codepen",
+      "pascalName": "Codepen",
+      "title": "CodePen",
+      "hex": "#000000",
+      "source": "https://blog.codepen.io/documentation/brand-assets/logos/",
+      "origin": "simple-icons@15.22.0/codepen",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
       ]
     },
     "codesandbox": {
@@ -520,6 +686,19 @@
       "aliases": [],
       "categories": [
         "logos-commerce-payments"
+      ]
+    },
+    "edge": {
+      "name": "edge",
+      "pascalName": "Edge",
+      "title": "Microsoft Edge",
+      "hex": "#0078D7",
+      "source": "https://support.microsoft.com/en-us/help/17171/microsoft-edge-get-to-know",
+      "guidelines": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "origin": "simple-icons@12.4.0/microsoftedge",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
       ]
     },
     "epic-games": {
@@ -726,6 +905,19 @@
         "logos-video-streaming"
       ]
     },
+    "heroku": {
+      "name": "heroku",
+      "pascalName": "Heroku",
+      "title": "Heroku",
+      "hex": "#430098",
+      "source": "https://devcenter.heroku.com/articles/heroku-brand-guidelines#logos",
+      "guidelines": "https://devcenter.heroku.com/articles/heroku-brand-guidelines",
+      "origin": "simple-icons@15.22.0/heroku",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
     "honor": {
       "name": "honor",
       "pascalName": "Honor",
@@ -765,6 +957,32 @@
         "logos-china-internet-technology"
       ]
     },
+    "hulu": {
+      "name": "hulu",
+      "pascalName": "Hulu",
+      "title": "Hulu",
+      "hex": "#1CE783",
+      "source": "https://thisis.hulu.com",
+      "guidelines": "https://thisis.hulu.com",
+      "origin": "simple-icons@10.4.0/hulu",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "ibm": {
+      "name": "ibm",
+      "pascalName": "Ibm",
+      "title": "IBM",
+      "hex": "#052FAD",
+      "source": "https://www.ibm.com/design/language/ibm-logos/8-bar/",
+      "guidelines": "https://www.ibm.com/design/language/ibm-logos/8-bar/",
+      "origin": "simple-icons@12.4.0/ibm",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
     "iheartradio": {
       "name": "iheartradio",
       "pascalName": "Iheartradio",
@@ -776,6 +994,19 @@
       "aliases": [],
       "categories": [
         "logos-music-audio-podcast"
+      ]
+    },
+    "illustrator": {
+      "name": "illustrator",
+      "pascalName": "Illustrator",
+      "title": "Adobe Illustrator",
+      "hex": "#FF9A00",
+      "source": "https://www.adobe.com/creativecloud.html",
+      "guidelines": "https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines",
+      "origin": "simple-icons@13.21.0/adobeillustrator",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
       ]
     },
     "instagram": {
@@ -879,6 +1110,19 @@
         "logos-china-internet-technology"
       ]
     },
+    "lightroom": {
+      "name": "lightroom",
+      "pascalName": "Lightroom",
+      "title": "Adobe Lightroom",
+      "hex": "#31A8FF",
+      "source": "https://www.adobe.com/creativecloud.html",
+      "guidelines": "https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines",
+      "origin": "simple-icons@13.21.0/adobelightroom",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
     "line": {
       "name": "line",
       "pascalName": "Line",
@@ -891,6 +1135,19 @@
       "categories": [
         "logos-global-social-media",
         "logos-messaging-community"
+      ]
+    },
+    "linkedin": {
+      "name": "linkedin",
+      "pascalName": "Linkedin",
+      "title": "LinkedIn",
+      "hex": "#0A66C2",
+      "source": "https://brand.linkedin.com",
+      "guidelines": "https://brand.linkedin.com/policies",
+      "origin": "simple-icons@13.21.0/linkedin",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
       ]
     },
     "mastercard": {
@@ -983,6 +1240,31 @@
         "logos-global-internet-technology"
       ]
     },
+    "microsoft": {
+      "name": "microsoft",
+      "pascalName": "Microsoft",
+      "title": "Microsoft",
+      "hex": "#5E5E5E",
+      "source": "https://developer.microsoft.com",
+      "guidelines": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "origin": "simple-icons@12.4.0/microsoft",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "minecraft": {
+      "name": "minecraft",
+      "pascalName": "Minecraft",
+      "title": "Minecraft",
+      "hex": "#3C8527",
+      "source": "https://www.minecraft.net",
+      "origin": "simple-icons@12.4.0/minecraft",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
     "miro": {
       "name": "miro",
       "pascalName": "Miro",
@@ -1061,6 +1343,18 @@
         "logos-cloud-dev-technology"
       ]
     },
+    "nintendo": {
+      "name": "nintendo",
+      "pascalName": "Nintendo",
+      "title": "Nintendo",
+      "hex": "#E60012",
+      "source": "https://www.nintendo.com",
+      "origin": "simple-icons@13.21.0/nintendo",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
     "notion": {
       "name": "notion",
       "pascalName": "Notion",
@@ -1098,6 +1392,31 @@
         "logos-global-internet-technology"
       ]
     },
+    "nytimes": {
+      "name": "nytimes",
+      "pascalName": "Nytimes",
+      "title": "New York Times",
+      "hex": "#000000",
+      "source": "https://www.nytimes.com",
+      "origin": "simple-icons@15.22.0/newyorktimes",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "openai": {
+      "name": "openai",
+      "pascalName": "Openai",
+      "title": "OpenAI",
+      "hex": "#412991",
+      "source": "https://openai.com/brand",
+      "guidelines": "https://openai.com/brand",
+      "origin": "simple-icons@15.22.0/openai",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
     "opera": {
       "name": "opera",
       "pascalName": "Opera",
@@ -1122,6 +1441,19 @@
       "aliases": [],
       "categories": [
         "logos-china-internet-technology"
+      ]
+    },
+    "oracle": {
+      "name": "oracle",
+      "pascalName": "Oracle",
+      "title": "Oracle",
+      "hex": "#F80000",
+      "source": "https://www.oracle.com/opn/index.html",
+      "guidelines": "https://www.oracle.com/legal/logos.html",
+      "origin": "simple-icons@13.21.0/oracle",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
       ]
     },
     "pandora": {
@@ -1173,6 +1505,19 @@
         "logos-global-internet-technology"
       ]
     },
+    "photoshop": {
+      "name": "photoshop",
+      "pascalName": "Photoshop",
+      "title": "Adobe Photoshop",
+      "hex": "#31A8FF",
+      "source": "https://www.adobe.com/creativecloud.html",
+      "guidelines": "https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines",
+      "origin": "simple-icons@13.21.0/adobephotoshop",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
     "pinterest": {
       "name": "pinterest",
       "pascalName": "Pinterest",
@@ -1196,6 +1541,32 @@
       "aliases": [],
       "categories": [
         "logos-gaming-entertainment"
+      ]
+    },
+    "premiere-pro": {
+      "name": "premiere-pro",
+      "pascalName": "PremierePro",
+      "title": "Adobe Premiere Pro",
+      "hex": "#9999FF",
+      "source": "https://www.adobe.com/creativecloud.html",
+      "guidelines": "https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines",
+      "origin": "simple-icons@13.21.0/adobepremierepro",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "prime-video": {
+      "name": "prime-video",
+      "pascalName": "PrimeVideo",
+      "title": "Prime Video",
+      "hex": "#1F2E3E",
+      "source": "https://videodirect.amazon.com/home/help?topicId=GT7W7GJBTDJW6Z8W#G8T2JFQZXPMHJLRZ",
+      "guidelines": "https://videodirect.amazon.com/home/help?topicId=GT7W7GJBTDJW6Z8W#G8T2JFQZXPMHJLRZ",
+      "origin": "simple-icons@14.15.0/primevideo",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
       ]
     },
     "qq": {
@@ -1324,6 +1695,19 @@
         "logos-search-browser-portal"
       ]
     },
+    "salesforce": {
+      "name": "salesforce",
+      "pascalName": "Salesforce",
+      "title": "Salesforce",
+      "hex": "#00A1E0",
+      "source": "https://brand.salesforce.com/content/logo-guidelines",
+      "guidelines": "https://brand.salesforce.com/content/logo-guidelines",
+      "origin": "simple-icons@15.22.0/salesforce",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
     "samsung": {
       "name": "samsung",
       "pascalName": "Samsung",
@@ -1398,6 +1782,31 @@
       "aliases": [],
       "categories": [
         "logos-design-creator-tools"
+      ]
+    },
+    "skype": {
+      "name": "skype",
+      "pascalName": "Skype",
+      "title": "Skype",
+      "hex": "#00AFF0",
+      "source": "https://blogs.skype.com/?attachment_id=56273",
+      "origin": "simple-icons@12.4.0/skype",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
+    "slack": {
+      "name": "slack",
+      "pascalName": "Slack",
+      "title": "Slack",
+      "hex": "#4A154B",
+      "source": "https://slack.com/brand-guidelines",
+      "guidelines": "https://slack.com/brand-guidelines",
+      "origin": "simple-icons@15.22.0/slack",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
       ]
     },
     "snapchat": {
@@ -1525,6 +1934,23 @@
         "logos-commerce-payments"
       ]
     },
+    "teams": {
+      "name": "teams",
+      "pascalName": "Teams",
+      "title": "Microsoft Teams",
+      "hex": "#6264A7",
+      "source": "https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products",
+      "guidelines": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "license": {
+        "type": "custom",
+        "url": "https://aka.ms/fluentui-assets-license"
+      },
+      "origin": "simple-icons@12.4.0/microsoftteams",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
     "telegram": {
       "name": "telegram",
       "pascalName": "Telegram",
@@ -1535,6 +1961,30 @@
       "aliases": [],
       "categories": [
         "logos-messaging-community"
+      ]
+    },
+    "tencent": {
+      "name": "tencent",
+      "pascalName": "Tencent",
+      "title": "Tencent",
+      "hex": "#0052D9",
+      "source": "https://www.tencent.com/zh-cn/",
+      "origin": "official/tencent.com (safari-pinned-tab.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "tencent-video": {
+      "name": "tencent-video",
+      "pascalName": "TencentVideo",
+      "title": "Tencent Video",
+      "hex": "#0098FF",
+      "source": "https://v.qq.com/",
+      "origin": "official/v.qq.com (logo mark)",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
       ]
     },
     "the-guardian": {
@@ -1588,6 +2038,19 @@
         "logos-china-internet-technology",
         "logos-china-video-content",
         "logos-global-social-media"
+      ]
+    },
+    "tmall": {
+      "name": "tmall",
+      "pascalName": "Tmall",
+      "title": "Tmall",
+      "hex": "#FF0036",
+      "source": "https://commons.wikimedia.org/wiki/File:Tmall_logo.svg",
+      "origin": "wikimedia/Tmall_logo.svg",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-commerce-payments"
       ]
     },
     "tubi": {
@@ -1732,6 +2195,18 @@
         "logos-messaging-community"
       ]
     },
+    "wechat-pay": {
+      "name": "wechat-pay",
+      "pascalName": "WechatPay",
+      "title": "WeChat Pay",
+      "hex": "#22AC38",
+      "source": "https://pay.weixin.qq.com/",
+      "origin": "official/pay.weixin.qq.com (logo mark)",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
     "weibo": {
       "name": "weibo",
       "pascalName": "Weibo",
@@ -1769,6 +2244,19 @@
         "logos-news-publishing"
       ]
     },
+    "windows": {
+      "name": "windows",
+      "pascalName": "Windows",
+      "title": "Windows",
+      "hex": "#0078D4",
+      "source": "https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021_(Black).svg",
+      "guidelines": "https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE1voQq",
+      "origin": "simple-icons@12.4.0/windows",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
     "wordpress": {
       "name": "wordpress",
       "pascalName": "Wordpress",
@@ -1797,6 +2285,18 @@
         "logos-global-social-media"
       ]
     },
+    "xbox": {
+      "name": "xbox",
+      "pascalName": "Xbox",
+      "title": "Xbox",
+      "hex": "#107C10",
+      "source": "https://www.xbox.com/en-US/consoles",
+      "origin": "simple-icons@12.4.0/xbox",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
     "xiaohongshu": {
       "name": "xiaohongshu",
       "pascalName": "Xiaohongshu",
@@ -1817,9 +2317,48 @@
       "hex": "#FF6900",
       "source": "https://www.mi.com/global",
       "origin": "simple-icons/xiaomi",
-      "aliases": [],
+      "aliases": [
+        "mi"
+      ],
       "categories": [
         "logos-china-internet-technology"
+      ]
+    },
+    "yahoo": {
+      "name": "yahoo",
+      "pascalName": "Yahoo",
+      "title": "Yahoo!",
+      "hex": "#6001D2",
+      "source": "https://yahoo.com",
+      "origin": "simple-icons@9.21.0/yahoo",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology",
+        "logos-search-browser-portal"
+      ]
+    },
+    "yandex": {
+      "name": "yandex",
+      "pascalName": "Yandex",
+      "title": "Yandex",
+      "hex": "#FF0000",
+      "source": "https://yandex.com/company/general_info/logotype_rules",
+      "origin": "simple-icons@4.25.0/yandex",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
+      ]
+    },
+    "youku": {
+      "name": "youku",
+      "pascalName": "Youku",
+      "title": "Youku",
+      "hex": "#2C78FF",
+      "source": "https://commons.wikimedia.org/wiki/File:Youku_Global_logo_(Thu,_21_Mar_2024).svg",
+      "origin": "wikimedia/Youku_Global_logo_(Thu,_21_Mar_2024).svg",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
       ]
     },
     "youtube": {

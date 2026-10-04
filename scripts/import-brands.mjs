@@ -6,7 +6,8 @@
 //
 // Doc names map to simple-icons slugs by normalised name/title, plus the overrides below.
 // Doc names with no simple-icons entry (removed at the brand's request, or never added)
-// stay as planned placeholders until official SVGs are added to brands/ by hand.
+// stay as planned placeholders until official SVGs are added to brands/ by hand. Logos taken
+// from an older simple-icons release count as hand-added (origin "simple-icons@<version>/<slug>").
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -33,6 +34,7 @@ const ALIASES = {
   twitter: "x", // rebranded; simple-icons lists Twitter as an aka of X
   "google-g": "google", // the Google logo in simple-icons is the G mark
   douyin: "tiktok", // Douyin and TikTok share the same note mark
+  mi: "xiaomi", // Xiaomi's "mi" mark is the Xiaomi logo
 };
 
 const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
@@ -78,4 +80,5 @@ for (const [name, meta] of Object.entries(previous)) {
 const sorted = Object.fromEntries(Object.entries(brands).sort(([a], [b]) => a.localeCompare(b)));
 fs.writeFileSync(catalogPath, `${JSON.stringify({ version: "0.1.0", brands: sorted }, null, 2)}\n`);
 console.log(`Imported ${Object.keys(sorted).length} brand logos (${Object.keys(ALIASES).length} doc names are aliases).`);
-console.log(`No simple-icons entry for ${missing.length} doc names: ${missing.join(", ")}`);
+const planned = missing.filter((name) => !sorted[name]);
+console.log(`No logo yet for ${planned.length} doc names (planned): ${planned.join(", ")}`);
