@@ -44,13 +44,20 @@
     --color-background: var(--background);
     --color-selection: var(--selection);
     --color-selection-foreground: var(--selection-foreground);
-    --radius-sm: calc(var(--radius) * 0.6);
+    /* radius.sm = 4px: menu items, tags, segments */
+    --radius-sm: 0.25rem;
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
+    /* radius.component.lg = 12px: cards */
+    --radius-xl: 0.75rem;
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    /* styles.json Effect/Elevation/* */
+    --shadow-raised: 0 2px 6px -1px var(--shadow-color-raised);
+    --shadow-sticky: 0 4px 10px -2px var(--shadow-color-sticky);
+    --shadow-overlay: 0 8px 20px -4px var(--shadow-color-overlay);
+    --shadow-modal: 0 16px 32px -8px var(--shadow-color-modal);
 }
 
 :root {
@@ -89,6 +96,10 @@
     --sidebar-accent-foreground: #3d7500;
     --sidebar-border: #b5b8b4;
     --sidebar-ring: #3d7500;
+    --shadow-color-raised: #01020114; /* shadow.raised */
+    --shadow-color-sticky: #0102011f; /* shadow.sticky */
+    --shadow-color-overlay: #01020129; /* shadow.overlay */
+    --shadow-color-modal: #0102013d; /* shadow.modal */
 }
 
 .dark {
@@ -126,6 +137,10 @@
     --sidebar-accent-foreground: #95c07b;
     --sidebar-border: #414340;
     --sidebar-ring: #95c07b;
+    --shadow-color-raised: #01020129;
+    --shadow-color-sticky: #0102013d;
+    --shadow-color-overlay: #01020152;
+    --shadow-color-modal: #01020170;
 }
 
 @layer base {

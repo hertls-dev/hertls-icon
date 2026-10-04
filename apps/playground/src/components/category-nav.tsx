@@ -1,7 +1,19 @@
 import { GearSixIcon } from "@phosphor-icons/react";
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import {
+  SidebarGroup,
+  SidebarGroupAction,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  useSidebar,
+} from "@/components/ui/sidebar";
 
 export interface CategoryNavItem {
   value: string;
@@ -23,50 +35,67 @@ export function CategoryNav({
   /** Omit to hide the manage button (e.g. in the static build). */
   onManage?: () => void;
 }) {
-  function renderItem(item: CategoryNavItem, nested = false) {
-    const active = item.value === value;
-    return (
-      <Button
-        key={item.value}
-        variant={active ? "secondary" : "ghost"}
-        size="sm"
-        className={cn("justify-between font-normal", nested && "pl-5")}
-        aria-current={active ? "page" : undefined}
-        onClick={() => onValueChange(item.value)}
-      >
-        <span className="truncate">{item.label}</span>
-        <span className="text-xs text-muted-foreground tabular-nums">{item.count}</span>
-      </Button>
-    );
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  function select(next: string) {
+    onValueChange(next);
+    // On mobile the sidebar is a sheet; close it so the grid shows.
+    if (isMobile) setOpenMobile(false);
   }
 
   return (
-    <nav aria-label="Categories" className="flex flex-col gap-1">
-      <div className="flex h-7 items-center justify-between px-2">
-        <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          Categories
-        </span>
-        {onManage && (
-          <Button variant="ghost" size="icon-xs" aria-label="Manage categories" onClick={onManage}>
-            <GearSixIcon />
-          </Button>
-        )}
-      </div>
-      {items.map((item) => {
-        const expanded =
-          item.children?.length &&
-          (item.value === value || item.children.some((child) => child.value === value));
-        return (
-          <div key={item.value} className="flex flex-col gap-1">
-            {renderItem(item)}
-            {expanded ? (
-              <div className="ml-2 flex flex-col gap-0.5 border-l pl-1">
-                {item.children!.map((child) => renderItem(child, true))}
-              </div>
-            ) : null}
-          </div>
-        );
-      })}
-    </nav>
+    <SidebarGroup>
+      <SidebarGroupLabel>Categories</SidebarGroupLabel>
+      {onManage && (
+        <SidebarGroupAction title="Manage categories" onClick={onManage}>
+          <GearSixIcon />
+          <span className="sr-only">Manage categories</span>
+        </SidebarGroupAction>
+      )}
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {items.map((item) => {
+            const active = item.value === value;
+            const expanded =
+              item.children?.length &&
+              (active || item.children.some((child) => child.value === value));
+            return (
+              <SidebarMenuItem key={item.value}>
+                <SidebarMenuButton
+                  isActive={active}
+                  className="pr-8"
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => select(item.value)}
+                >
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+                <SidebarMenuBadge>{item.count}</SidebarMenuBadge>
+                {expanded ? (
+                  <SidebarMenuSub>
+                    {item.children!.map((child) => {
+                      const childActive = child.value === value;
+                      return (
+                        <SidebarMenuSubItem key={child.value}>
+                          <SidebarMenuSubButton
+                            render={<button type="button" />}
+                            isActive={childActive}
+                            aria-current={childActive ? "page" : undefined}
+                            onClick={() => select(child.value)}
+                            className="w-full pr-8"
+                          >
+                            <span>{child.label}</span>
+                          </SidebarMenuSubButton>
+                          <SidebarMenuBadge className="top-1.5">{child.count}</SidebarMenuBadge>
+                        </SidebarMenuSubItem>
+                      );
+                    })}
+                  </SidebarMenuSub>
+                ) : null}
+              </SidebarMenuItem>
+            );
+          })}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
   );
 }

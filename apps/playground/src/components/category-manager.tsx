@@ -193,12 +193,11 @@ export function CategoryManager({
                       <Button
                         type="button"
                         variant="ghost"
-                        size="sm"
                         onClick={() => setEditingId(null)}
                       >
                         Cancel
                       </Button>
-                      <Button type="submit" size="sm" disabled={pending || !editDraft.label.trim()}>
+                      <Button type="submit" disabled={pending || !editDraft.label.trim()}>
                         {pending && <Spinner data-icon="inline-start" />}
                         Save
                       </Button>
@@ -239,7 +238,7 @@ export function CategoryManager({
                       <span className="font-mono text-xs text-muted-foreground">{category.id}</span>
                     </div>
                     {category.description && (
-                      <p className="truncate text-xs text-muted-foreground">
+                      <p className="truncate text-sm text-muted-foreground">
                         {category.description}
                       </p>
                     )}

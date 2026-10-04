@@ -24,7 +24,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   InputGroup,
@@ -58,6 +58,15 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarInset,
+  SidebarProvider,
+  SidebarRail,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -99,6 +108,11 @@ function isStrokeWeight(weight: IconWeight): weight is StrokeIconWeight {
 function clampStroke(value: number) {
   return Math.min(STROKE_MAX, Math.max(STROKE_MIN, Math.round(value * 100) / 100));
 }
+
+const WEIGHT_ITEMS = ICON_WEIGHTS.map((weight) => ({
+  value: weight,
+  label: weight[0].toUpperCase() + weight.slice(1),
+}));
 
 // 24 is the design grid; the rest are common UI sizes.
 const SIZE_ITEMS = [16, 20, 24, 32, 40, 48].map((px) => ({
@@ -202,8 +216,6 @@ export default function App() {
   // Store the name, not the entry: catalog edits hot-reload ICONS with fresh objects.
   const [selectedName, setSelectedName] = useState<string | null>(null);
   const [managing, setManaging] = useState(false);
-  // Show plan-doc names that have no drawing yet, as placeholders.
-  const [showPlanned, setShowPlanned] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const { copiedKey, copy } = useCopy();
 
@@ -258,11 +270,11 @@ export default function App() {
         return {
           ...sectionInfo(id),
           planned: members?.length,
-          entries: entries.filter((entry) => (entry.icon || showPlanned) && matches(entry)),
+          entries: entries.filter((entry) => entry.icon && matches(entry)),
         };
       })
       .filter((section) => section.entries.length > 0);
-  }, [activeCategory.value, deferredQuery, showPlanned]);
+  }, [activeCategory.value, deferredQuery]);
   const visibleCount = new Set(
     sections.flatMap((s) => s.entries.flatMap((entry) => entry.icon?.name ?? [])),
   ).size;
@@ -335,8 +347,7 @@ export default function App() {
         render={
           <Button
             variant="ghost"
-            size="icon-sm"
-            className="ml-auto"
+            size="icon"
             onClick={toggleTheme}
             aria-label="Toggle dark mode"
           />
@@ -349,35 +360,44 @@ export default function App() {
   );
 
   return (
-    <div className="flex min-h-svh">
-      <aside className="sticky top-0 hidden h-svh w-60 shrink-0 flex-col gap-5 overflow-y-auto border-r border-sidebar-border bg-sidebar px-3 py-5 text-sidebar-foreground md:flex">
-        <div className="flex items-center gap-2 px-2">
-          <h1 className="font-heading text-xl leading-7 font-bold">Hertls Icons</h1>
+    <SidebarProvider>
+      <Sidebar>
+        {/* Same height as the page header, so the two borders line up. */}
+        <SidebarHeader className="h-16 flex-row items-center gap-2 border-b border-sidebar-border px-4">
+          <h1 className="font-heading text-base leading-6 font-semibold">Hertls Icons</h1>
           <Badge variant="outline">v{CATALOG_VERSION}</Badge>
-        </div>
-        <CategoryNav
-          items={categoryItems}
-          value={activeCategory.value}
-          onValueChange={setCategory}
-          onManage={CAN_EDIT_CATALOG ? () => setManaging(true) : undefined}
-        />
-      </aside>
+        </SidebarHeader>
+        <SidebarContent>
+          <CategoryNav
+            items={categoryItems}
+            value={activeCategory.value}
+            onValueChange={setCategory}
+            onManage={CAN_EDIT_CATALOG ? () => setManaging(true) : undefined}
+          />
+        </SidebarContent>
+        <SidebarRail />
+      </Sidebar>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 px-4 pt-5 pb-3 sm:px-6">
-          <h1 className="font-heading text-xl leading-7 font-bold md:hidden">Hertls Icons</h1>
-          <h2 className="hidden font-heading text-xl leading-7 font-bold md:block">
-            {activeCategory.label}
-          </h2>
-          <Badge variant="secondary" className="tabular-nums">
-            {visibleCount} {visibleCount === 1 ? "icon" : "icons"}
-          </Badge>
-          <div className="ml-auto">{themeToggle}</div>
+      <SidebarInset className="min-w-0">
+        {/* components.json PageHeader: title + subtitle on the left, actions on the right. */}
+        <header className="flex h-16 items-center gap-4 border-b px-4 sm:px-6 xl:px-12">
+          <SidebarTrigger size="icon" className="-ml-2.5" />
+          <Separator orientation="vertical" className="data-vertical:h-5 data-vertical:self-auto" />
+          <div className="flex min-w-0 items-baseline gap-3">
+            <h2 className="truncate font-heading text-xl leading-7 font-medium sm:text-2xl sm:leading-8">
+              {activeCategory.label}
+            </h2>
+            <p className="shrink-0 text-muted-foreground tabular-nums">
+              {visibleCount} {visibleCount === 1 ? "icon" : "icons"}
+            </p>
+          </div>
+          <div className="ml-auto flex items-center gap-2">{themeToggle}</div>
         </header>
 
-        <div className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
-          <div className="flex w-full flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
-            <InputGroup className="min-w-48 flex-1">
+        {/* Container query, not viewport: the open sidebar eats 256px of the viewport. */}
+        <div className="@container sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
+          <div className="flex w-full flex-wrap items-center gap-2 px-4 py-3 sm:px-6 xl:px-12 @4xl:flex-nowrap @4xl:gap-4">
+            <InputGroup className="basis-full @4xl:min-w-40 @4xl:flex-1 @4xl:basis-auto">
               <InputGroupAddon>
                 <MagnifyingGlassIcon />
               </InputGroupAddon>
@@ -389,40 +409,12 @@ export default function App() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
-              <InputGroupAddon align="inline-end">
-                <InputGroupText className="tabular-nums">{visibleCount}</InputGroupText>
-              </InputGroupAddon>
             </InputGroup>
 
-            {/* The sidebar replaces this on md+ screens. */}
-            <Select
-              items={flatCategoryItems.map(({ value, label }) => ({ value, label }))}
-              value={activeCategory.value}
-              onValueChange={(value) => setCategory(value ?? ALL_CATEGORIES)}
-            >
-              <SelectTrigger className="w-40 md:hidden" aria-label="Category">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {categoryItems.flatMap((item) => [
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>,
-                    ...(item.children ?? []).map((child) => (
-                      <SelectItem key={child.value} value={child.value} className="pl-6">
-                        {child.label}
-                      </SelectItem>
-                    )),
-                  ])}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-
             <ToggleGroup
-              variant="outline"
-              size="sm"
-              spacing={0}
+              variant="segmented"
+              className="shrink-0 @max-4xl:hidden"
+              spacing={0.5}
               aria-label="Weight"
               value={[weight]}
               onValueChange={(value) => {
@@ -436,124 +428,120 @@ export default function App() {
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
+            {/* Six segments don't fit a narrow toolbar; the same choice as a select. */}
+            <Select
+              items={WEIGHT_ITEMS}
+              value={weight}
+              onValueChange={(value) => value && setWeight(value as IconWeight)}
+            >
+              <SelectTrigger aria-label="Weight" className="min-w-0 flex-1 @4xl:hidden">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {WEIGHT_ITEMS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
 
-            <Field orientation="horizontal" className="w-auto shrink-0">
-              <FieldLabel htmlFor="icon-size" className="shrink-0 text-xs">
-                Size
-              </FieldLabel>
-              <Select
-                items={SIZE_ITEMS}
-                value={String(size)}
-                onValueChange={(value) => value && setSize(Number(value))}
-              >
-                <SelectTrigger id="icon-size" className="w-32 tabular-nums">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {SIZE_ITEMS.map((item) => (
-                      <SelectItem key={item.value} value={item.value} className="tabular-nums">
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Field
-                    orientation="horizontal"
-                    className="w-auto shrink-0"
-                    data-disabled={!strokeEnabled || undefined}
-                  />
-                }
-              >
-                <FieldLabel htmlFor="stroke-width-input" className="shrink-0 text-xs">
-                  Stroke
-                </FieldLabel>
-                <Slider
-                  aria-label="Stroke width"
-                  className="w-24 shrink-0 data-horizontal:w-24"
-                  min={STROKE_MIN}
-                  max={STROKE_MAX}
-                  step={STROKE_STEP}
-                  disabled={!strokeEnabled}
-                  value={[strokeWidth ?? DEFAULT_STROKE_WIDTH.regular]}
-                  onValueChange={(value) => {
-                    setStrokeDraft(null);
-                    setStrokeOverride(Array.isArray(value) ? value[0] : value);
-                  }}
-                />
-                <InputGroup className="w-24 shrink-0">
-                  <InputGroupInput
-                    id="stroke-width-input"
-                    type="number"
-                    inputMode="decimal"
-                    min={STROKE_MIN}
-                    max={STROKE_MAX}
-                    step={STROKE_STEP}
-                    disabled={!strokeEnabled}
-                    className="tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                    value={strokeDraft ?? (strokeWidth === null ? "" : String(strokeWidth))}
-                    onChange={(event) => {
-                      setStrokeDraft(event.target.value);
-                      const parsed = Number.parseFloat(event.target.value);
-                      // Apply live while typing, but only once the value is in range.
-                      if (parsed >= STROKE_MIN && parsed <= STROKE_MAX) setStrokeOverride(parsed);
-                    }}
-                    onBlur={commitStrokeDraft}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") commitStrokeDraft();
-                    }}
-                  />
-                  <InputGroupAddon align="inline-end">
-                    {strokeOverride !== null && strokeEnabled ? (
-                      <InputGroupButton
-                        size="icon-xs"
-                        aria-label="Reset to weight default"
-                        onClick={() => {
-                          setStrokeDraft(null);
-                          setStrokeOverride(null);
-                        }}
-                      >
-                        <ArrowCounterClockwiseIcon />
-                      </InputGroupButton>
-                    ) : (
-                      <InputGroupText>px</InputGroupText>
-                    )}
-                  </InputGroupAddon>
-                </InputGroup>
-              </TooltipTrigger>
-              <TooltipContent>
-                {strokeEnabled
-                  ? strokeOverride === null
-                    ? `${weight} default: ${DEFAULT_STROKE_WIDTH[weight]}px`
-                    : `Overrides ${weight} default (${DEFAULT_STROKE_WIDTH[weight]}px)`
-                  : "Fill and duotone are surface geometries; stroke width doesn't apply."}
-              </TooltipContent>
-            </Tooltip>
-
-            <Field orientation="horizontal" className="w-auto shrink-0">
-              <Switch id="show-planned" checked={showPlanned} onCheckedChange={setShowPlanned} />
-              <FieldLabel htmlFor="show-planned" className="shrink-0 text-xs">
-                待绘制
-              </FieldLabel>
-            </Field>
+            <Select
+              items={SIZE_ITEMS}
+              value={String(size)}
+              onValueChange={(value) => value && setSize(Number(value))}
+            >
+              <SelectTrigger aria-label="Size" className="w-32 shrink-0 tabular-nums">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {SIZE_ITEMS.map((item) => (
+                    <SelectItem key={item.value} value={item.value} className="tabular-nums">
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
 
             <Popover>
-              <PopoverTrigger render={<Button variant="outline" size="sm" />}>
+              <PopoverTrigger render={<Button variant="outline" className="shrink-0" />}>
                 <PaletteIcon data-icon="inline-start" />
-                Style
+                <span className="max-sm:sr-only">Style</span>
               </PopoverTrigger>
-              <PopoverContent align="end" className="w-64">
+              <PopoverContent align="end" className="w-72">
                 <PopoverHeader>
                   <PopoverTitle>Style</PopoverTitle>
                   <PopoverDescription>Applied to every icon in the grid.</PopoverDescription>
                 </PopoverHeader>
                 <FieldGroup className="gap-4">
+                  <Field data-disabled={!strokeEnabled || undefined}>
+                    <FieldLabel htmlFor="stroke-width-input">Stroke width</FieldLabel>
+                    <div className="flex items-center gap-3">
+                      <Slider
+                        aria-label="Stroke width"
+                        min={STROKE_MIN}
+                        max={STROKE_MAX}
+                        step={STROKE_STEP}
+                        disabled={!strokeEnabled}
+                        value={[strokeWidth ?? DEFAULT_STROKE_WIDTH.regular]}
+                        onValueChange={(value) => {
+                          setStrokeDraft(null);
+                          setStrokeOverride(Array.isArray(value) ? value[0] : value);
+                        }}
+                      />
+                      <InputGroup className="w-20 shrink-0">
+                        <InputGroupInput
+                          id="stroke-width-input"
+                          type="number"
+                          inputMode="decimal"
+                          min={STROKE_MIN}
+                          max={STROKE_MAX}
+                          step={STROKE_STEP}
+                          disabled={!strokeEnabled}
+                          className="tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                          value={strokeDraft ?? (strokeWidth === null ? "" : String(strokeWidth))}
+                          onChange={(event) => {
+                            setStrokeDraft(event.target.value);
+                            const parsed = Number.parseFloat(event.target.value);
+                            // Apply live while typing, but only once the value is in range.
+                            if (parsed >= STROKE_MIN && parsed <= STROKE_MAX) setStrokeOverride(parsed);
+                          }}
+                          onBlur={commitStrokeDraft}
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter") commitStrokeDraft();
+                          }}
+                        />
+                        <InputGroupAddon align="inline-end">
+                          {strokeOverride !== null && strokeEnabled ? (
+                            <InputGroupButton
+                              size="icon-xs"
+                              aria-label="Reset to weight default"
+                              onClick={() => {
+                                setStrokeDraft(null);
+                                setStrokeOverride(null);
+                              }}
+                            >
+                              <ArrowCounterClockwiseIcon />
+                            </InputGroupButton>
+                          ) : (
+                            <InputGroupText>px</InputGroupText>
+                          )}
+                        </InputGroupAddon>
+                      </InputGroup>
+                    </div>
+                    <FieldDescription>
+                      {strokeEnabled
+                        ? strokeOverride === null
+                          ? `${weight} default: ${DEFAULT_STROKE_WIDTH[weight]}px`
+                          : `Overrides ${weight} default (${DEFAULT_STROKE_WIDTH[weight]}px)`
+                        : "Fill and duotone are surface geometries; stroke width doesn't apply."}
+                    </FieldDescription>
+                  </Field>
+                  <Separator />
                   <Field orientation="horizontal">
                     <FieldLabel htmlFor="icon-color">Primary</FieldLabel>
                     <Input
@@ -605,7 +593,8 @@ export default function App() {
           </div>
         </div>
 
-        <main className="w-full flex-1 px-4 py-6 sm:px-6">
+        {/* styles.json page grid offsets: 16 / 24 / 48. */}
+        <div className="w-full flex-1 px-4 py-8 sm:px-6 xl:px-12">
           {sections.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
@@ -617,7 +606,7 @@ export default function App() {
               </EmptyHeader>
             </Empty>
           ) : (
-            <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-8">
               {sections.map((section) => (
                 <section
                   key={section.id}
@@ -627,7 +616,7 @@ export default function App() {
                   <div className="flex items-baseline gap-3">
                     <h3
                       id={`section-${section.id}`}
-                      className="font-heading text-base leading-6 font-semibold"
+                      className="font-heading text-base leading-6 font-medium"
                     >
                       {section.label}
                     </h3>
@@ -638,27 +627,27 @@ export default function App() {
                     )}
                     <Badge variant="secondary" className="ml-auto tabular-nums">
                       {section.planned
-                        ? `${section.entries.filter((entry) => entry.icon).length} / ${section.planned}`
+                        ? `${section.entries.length} / ${section.planned}`
                         : section.entries.length}
                     </Badge>
                   </div>
                   <Separator />
-                  <ul className="grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-2">
+                  <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-3">
                     {section.entries.map(({ name, icon }) => (
                       // content-visibility skips layout/paint for off-screen tiles, so 1000+ icons stay cheap.
                       <li
                         key={name}
                         className="[contain-intrinsic-size:auto_6rem] [content-visibility:auto]"
                       >
-                        {icon ? (
+                        {icon && (
                           <button
                             type="button"
                             onClick={() => setSelectedName(icon.name)}
                             aria-label={name}
                             title={name === (icon.brand?.name ?? icon.name) ? name : `${name} → ${icon.brand?.name ?? icon.name}`}
                             className={cn(
-                              "flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-lg border bg-card p-2 text-card-foreground transition-colors outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-                              selected?.name === icon.name && "border-ring bg-accent",
+                              "flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-xl border bg-card p-2 text-card-foreground shadow-raised transition-colors outline-none hover:border-ring/40 hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+                              selected?.name === icon.name && "border-ring bg-selection",
                             )}
                           >
                             <span className="flex flex-1 items-center justify-center">
@@ -668,14 +657,6 @@ export default function App() {
                               {name}
                             </span>
                           </button>
-                        ) : (
-                          <div
-                            title={`${name} — not drawn yet`}
-                            className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-2 text-muted-foreground"
-                          >
-                            <span className="flex flex-1 items-center text-xs">待绘制</span>
-                            <span className="w-full truncate text-center text-xs">{name}</span>
-                          </div>
                         )}
                       </li>
                     ))}
@@ -684,22 +665,23 @@ export default function App() {
               ))}
             </div>
           )}
-        </main>
-      </div>
+        </div>
+      </SidebarInset>
 
       <Sheet open={selected !== null} onOpenChange={(open) => !open && setSelectedName(null)}>
-        <SheetContent className="w-full overflow-y-auto sm:max-w-md">
+        <SheetContent className="w-full gap-0 sm:max-w-md">
           {selected && (
             <>
-              <SheetHeader>
-                <SheetTitle>{selected.pascalName}</SheetTitle>
+              {/* components.json Drawer: bordered header and footer, only the body scrolls. */}
+              <SheetHeader className="border-b pr-14">
+                <SheetTitle className="truncate">{selected.pascalName}</SheetTitle>
                 <SheetDescription>
                   {selected.categories.map((id) => categoryLabels.get(id) ?? id).join(" · ") ||
                     "Uncategorized"}
                 </SheetDescription>
               </SheetHeader>
 
-              <div className="flex flex-col gap-6 px-4">
+              <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-6 *:shrink-0">
                 <div className="grid aspect-[2/1] place-items-center rounded-lg bg-muted">
                   <selected.Component size={96} weight={weight} {...iconProps} />
                 </div>
@@ -711,13 +693,13 @@ export default function App() {
                         <div key={mode} className="flex flex-col items-center gap-1 rounded-lg border py-3">
                           <BrandIcon name={selected.brand!.name as BrandName} mode={mode} size={32} />
                           <span className="text-xs capitalize">{mode}</span>
-                          <span className="text-[10px] text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             {mode === "original" ? selected.brand!.hex : "currentColor"}
                           </span>
                         </div>
                       ))}
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       Official mark from{" "}
                       <a className="underline" href={selected.brand.source} target="_blank" rel="noreferrer">
                         brand source
@@ -759,13 +741,17 @@ export default function App() {
                           {...iconProps}
                         />
                         <span className="text-xs capitalize">{option}</span>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {WEIGHT_KIND[option]}
                         </span>
                       </ToggleGroupItem>
                     ))}
                   </ToggleGroup>
                 )}
+
+                <pre className="overflow-x-auto rounded-lg bg-muted p-4 font-mono text-xs leading-5">
+                  <code>{snippet}</code>
+                </pre>
 
                 {!selected.brand && (
                   <IconCategoriesField icon={selected} categories={CATEGORIES} icons={ICONS} />
@@ -794,14 +780,9 @@ export default function App() {
                   </div>
                 )}
 
-                <Separator />
-
-                <pre className="overflow-x-auto rounded-lg bg-muted p-4 font-mono text-xs leading-relaxed">
-                  <code>{snippet}</code>
-                </pre>
               </div>
 
-              <SheetFooter className="flex-row">
+              <SheetFooter className="flex-row border-t">
                 <Button
                   variant="outline"
                   className="flex-1"
@@ -837,6 +818,6 @@ export default function App() {
           counts={categoryCounts}
         />
       )}
-    </div>
+    </SidebarProvider>
   );
 }
