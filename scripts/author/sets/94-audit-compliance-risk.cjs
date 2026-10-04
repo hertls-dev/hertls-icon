@@ -84,7 +84,6 @@ logGlyph(GLYPH.pulse, "activity-log", ["activity log", "activity stream", "feed"
 logGlyph(GLYPH.cursor, "operation-log", ["operation log", "action log", "user operations", "操作日志", "操作记录"]);
 logGlyph(GLYPH.login, "login-log", ["login log", "sign-in history", "login record", "登录日志", "登录记录"]);
 logGlyph(GLYPH.key, "access-log", ["access log", "access record", "visit log", "访问日志", "访问记录"]);
-logBadge("shield", "security-log", ["security log", "security events", "安全日志", "安全事件"]);
 logBadge("settings", "system-log", ["system log", "syslog", "server log", "系统日志", "运行日志"]);
 logBadge("edit", "change-log", ["changelog", "change history", "release notes", "变更日志", "修改记录"]);
 logGlyph(GLYPH.bolt, "event-log", ["event log", "events", "event record", "事件日志", "事件记录"]);
@@ -274,8 +273,9 @@ add(
 // ---------- risk levels: three-segment dial, needle on the level ----------
 {
   const CX = 12;
-  const CY = 16.5;
-  const R = 10;
+  // A 240° dial (ends dipping below centre) so it fills the square instead of a flat half-circle.
+  const CY = 13.5;
+  const R = 9;
   const at = (deg, r) => {
     const a = (deg * Math.PI) / 180;
     return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
@@ -286,7 +286,7 @@ add(
     const [x2, y2] = at(a2, r);
     return `M${f(x1)} ${f(y1)}A${r} ${r} 0 0 1 ${f(x2)} ${f(y2)}`;
   };
-  const SEGS = [[180, 224], [248, 292], [316, 360]];
+  const SEGS = [[150, 214], [238, 302], [326, 390]];
   const segs = SEGS.map(([a, b]) => P.d(arcD(a, b)));
   const wedgeD = (a1, a2, r) => {
     const [x1, y1] = at(a1, r);
@@ -295,8 +295,9 @@ add(
   };
   const level = (name, tags, idx) => {
     const [a, b] = SEGS[idx];
-    const dir = (a + b) / 2;
-    const tip = at(dir, 5.5);
+    // Needles lean up-left / up / up-right (inside their segment) so low and high don't mirror as flat bars.
+    const dir = [210, 270, 330][idx];
+    const tip = at(dir, 5);
     const needle = P.line(CX, CY, tip[0], tip[1]);
     add({
       name,
@@ -305,7 +306,7 @@ add(
       fill: (h) =>
         h.union(
           segs.map((s) => h.bandD(s.d, 2.75)),
-          h.sub(h.areaD(wedgeD(a - 4, b + 4, R + 1.25)), h.disc(CX, CY, 8.6)),
+          h.sub(h.areaD(wedgeD(a - 4, b + 4, R + 1.25)), h.disc(CX, CY, R - 1.4)),
           h.band(needle, 2.75),
           h.disc(CX, CY, 2.1),
         ),
@@ -391,6 +392,8 @@ module.exports = {
   defs,
   aliases: {
     review: ["audit", "inspection"],
+    // A page + shield read the same as policy at 16px.
+    policy: ["security-log"],
     "approval-history": ["approval-log"],
     deal: ["agreement"],
     controls: ["control"],

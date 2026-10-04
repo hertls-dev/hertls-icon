@@ -2552,6 +2552,7 @@
       "name": "ai",
       "pascalName": "Ai",
       "categories": [
+        "system-status",
         "system-ai-automation"
       ],
       "tags": [
@@ -2564,6 +2565,7 @@
         "AI"
       ],
       "aliases": [
+        "new",
         "sparkle"
       ],
       "weights": [
@@ -3895,31 +3897,6 @@
       "aliases": [
         "oauth"
       ],
-      "weights": [
-        "thin",
-        "light",
-        "regular",
-        "bold",
-        "fill",
-        "duotone"
-      ],
-      "introducedIn": "0.1.0",
-      "deprecated": false
-    },
-    "auto-renew": {
-      "name": "auto-renew",
-      "pascalName": "AutoRenew",
-      "categories": [
-        "system-billing-saas"
-      ],
-      "tags": [
-        "auto renew",
-        "auto-renewal",
-        "automatic renewal",
-        "自动续费",
-        "自动续订"
-      ],
-      "aliases": [],
       "weights": [
         "thin",
         "light",
@@ -17231,32 +17208,6 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
-    "new": {
-      "name": "new",
-      "pascalName": "New",
-      "categories": [
-        "system-status"
-      ],
-      "tags": [
-        "sparkle",
-        "fresh",
-        "new feature",
-        "新",
-        "新功能",
-        "上新"
-      ],
-      "aliases": [],
-      "weights": [
-        "thin",
-        "light",
-        "regular",
-        "bold",
-        "fill",
-        "duotone"
-      ],
-      "introducedIn": "0.1.0",
-      "deprecated": false
-    },
     "news": {
       "name": "news",
       "pascalName": "News",
@@ -19356,6 +19307,7 @@
       "pascalName": "Policy",
       "categories": [
         "system-permission",
+        "system-audit-logs",
         "system-compliance"
       ],
       "tags": [
@@ -19368,7 +19320,8 @@
       ],
       "aliases": [
         "abac",
-        "rules"
+        "rules",
+        "security-log"
       ],
       "weights": [
         "thin",
@@ -21349,6 +21302,7 @@
         "周期"
       ],
       "aliases": [
+        "auto-renew",
         "recurring",
         "renew"
       ],
@@ -22968,30 +22922,6 @@
         "分区",
         "区段",
         "版块"
-      ],
-      "aliases": [],
-      "weights": [
-        "thin",
-        "light",
-        "regular",
-        "bold",
-        "fill",
-        "duotone"
-      ],
-      "introducedIn": "0.1.0",
-      "deprecated": false
-    },
-    "security-log": {
-      "name": "security-log",
-      "pascalName": "SecurityLog",
-      "categories": [
-        "system-audit-logs"
-      ],
-      "tags": [
-        "security log",
-        "security events",
-        "安全日志",
-        "安全事件"
       ],
       "aliases": [],
       "weights": [
