@@ -802,7 +802,7 @@ module.exports = {
     unlock: ["unlocked"],
     offline: ["offline-status"],
     online: ["online-status"],
-    dvd: ["blu-ray"],
+    dvd: ["blu-ray", "disc"],
     "set-top-box": ["media-box"],
   },
 };

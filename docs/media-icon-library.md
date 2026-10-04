@@ -75,7 +75,7 @@ pause
 pause-circle
 stop
 stop-circle
-record
+recording
 record-circle
 resume
 restart
@@ -436,7 +436,7 @@ speed-ramp
 retime
 sync-clips
 multicam
-proxy
+media-proxy
 proxy-off
 ```
 
@@ -1102,7 +1102,6 @@ preview-monitor
 ## 24. 录制 Recording
 
 ```text
-record
 record-start
 record-stop
 record-pause
@@ -2008,7 +2007,7 @@ studio
 album
 vinyl
 cassette
-cd
+disc
 dvd
 blu-ray
 memory-card
