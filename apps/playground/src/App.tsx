@@ -1,12 +1,20 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
+  AppWindowIcon,
   ArrowCounterClockwiseIcon,
   CheckIcon,
   CopyIcon,
+  DevicesIcon,
+  HouseIcon,
   MagnifyingGlassIcon,
   MoonIcon,
   PaletteIcon,
+  PlayCircleIcon,
+  QuestionIcon,
+  SoccerBallIcon,
+  SquaresFourIcon,
   SunIcon,
+  type Icon as PhosphorIcon,
 } from "@phosphor-icons/react";
 import {
   DEFAULT_STROKE_WIDTH,
@@ -16,6 +24,14 @@ import {
 } from "@hertls/icons-core";
 
 import { Badge } from "@/components/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -58,24 +74,17 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarInset,
-  SidebarProvider,
-  SidebarRail,
-  SidebarTrigger,
-} from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { AppSidebar } from "@/components/app-sidebar";
 import { CategoryManager } from "@/components/category-manager";
-import { CategoryNav, type CategoryNavItem } from "@/components/category-nav";
+import type { NavItem } from "@/components/nav-main";
 import { IconCategoriesField } from "@/components/icon-categories-field";
 import { CAN_EDIT_CATALOG } from "@/lib/catalog-api";
-import { BrandIcon, type BrandName } from "@hertls/icons-react";
+import { BRANDS, BrandIcon, type BrandName } from "@hertls/icons-react";
 import {
   CATALOG_VERSION,
   CATEGORIES,
@@ -126,6 +135,29 @@ const LIBRARY_SECONDARY_OPACITY = 0.2;
 const ALL_CATEGORIES = "all";
 // Category ids are kebab-case, so this can't collide with a real one.
 const UNCATEGORIZED = "__uncategorized";
+// The brand-logo tree; it gets its own sidebar group (sidebar-08's "Projects" slot).
+const LOGOS = "logos";
+
+const CATEGORY_ICONS: Record<string, PhosphorIcon> = {
+  [ALL_CATEGORIES]: SquaresFourIcon,
+  system: AppWindowIcon,
+  sports: SoccerBallIcon,
+  home: HouseIcon,
+  media: PlayCircleIcon,
+  devices: DevicesIcon,
+  [UNCATEGORIZED]: QuestionIcon,
+};
+
+function categoryIcon(id: string) {
+  const Icon = CATEGORY_ICONS[id];
+  return Icon ? <Icon /> : undefined;
+}
+
+/** A brand-logo section is marked by the first of its brands that has a logo. */
+function brandSectionIcon(category: CategoryInfo) {
+  const name = category.members?.find((member) => member in BRANDS);
+  return name ? <BrandIcon name={name as BrandName} mode="monochrome" /> : undefined;
+}
 
 /** One tile: the name the plan doc uses, and the icon drawn for it (if any yet). */
 interface SectionEntry {
@@ -233,27 +265,42 @@ export default function App() {
     return counts;
   }, []);
 
-  const toNavItem = (c: CategoryInfo): CategoryNavItem => ({
+  const toNavItem = (c: CategoryInfo): NavItem => ({
     value: c.id,
     label: c.label,
     count: categoryCounts.get(c.id) ?? 0,
+    icon: c.parent === LOGOS ? brandSectionIcon(c) : categoryIcon(c.id),
+    children: CATEGORY_CHILDREN.get(c.id)?.map((id) => toNavItem(CATEGORY_BY_ID.get(id)!)),
   });
-  const categoryItems: CategoryNavItem[] = [
-    { value: ALL_CATEGORIES, label: "All icons", count: ALL_ENTRIES.length },
-    ...CATEGORIES.filter((c) => !c.parent).map((c) => ({
-      ...toNavItem(c),
-      children: CATEGORY_CHILDREN.get(c.id)?.map((id) => toNavItem(CATEGORY_BY_ID.get(id)!)),
-    })),
+  const topLevel = CATEGORIES.filter((c) => !c.parent);
+  const logoCategory = topLevel.find((c) => c.id === LOGOS);
+  const brandItem = logoCategory ? toNavItem(logoCategory) : undefined;
+  const categoryItems: NavItem[] = [
+    {
+      value: ALL_CATEGORIES,
+      label: "All icons",
+      count: ALL_ENTRIES.length,
+      icon: categoryIcon(ALL_CATEGORIES),
+    },
+    ...topLevel.filter((c) => c.id !== LOGOS).map(toNavItem),
     {
       value: UNCATEGORIZED,
       label: "Uncategorized",
       count: ICONS.filter((icon) => icon.categories.length === 0).length,
+      icon: categoryIcon(UNCATEGORIZED),
     },
   ];
-  const flatCategoryItems = categoryItems.flatMap((item) => [item, ...(item.children ?? [])]);
+  const flatCategoryItems = [...categoryItems, ...(brandItem ? [brandItem] : [])].flatMap(
+    (item) => [item, ...(item.children ?? [])],
+  );
   // If the active category was deleted, fall back to "All icons".
   const activeCategory =
     flatCategoryItems.find((item) => item.value === category) ?? categoryItems[0];
+  // Breadcrumb trail: the top-level category above the active section, if any.
+  const activeParent = CATEGORY_BY_ID.get(activeCategory.value)?.parent;
+  const parentItem = activeParent
+    ? flatCategoryItems.find((item) => item.value === activeParent)
+    : undefined;
 
   const sections = useMemo(() => {
     const matches = ({ name, icon }: SectionEntry) =>
@@ -361,43 +408,51 @@ export default function App() {
 
   return (
     <SidebarProvider>
-      <Sidebar>
-        {/* Same height as the page header, so the two borders line up. */}
-        <SidebarHeader className="h-16 flex-row items-center gap-2 border-b border-sidebar-border px-4">
-          <h1 className="font-heading text-base leading-6 font-semibold">Hertls Icons</h1>
-          <Badge variant="outline">v{CATALOG_VERSION}</Badge>
-        </SidebarHeader>
-        <SidebarContent>
-          <CategoryNav
-            items={categoryItems}
-            value={activeCategory.value}
-            onValueChange={setCategory}
-            onManage={CAN_EDIT_CATALOG ? () => setManaging(true) : undefined}
-          />
-        </SidebarContent>
-        <SidebarRail />
-      </Sidebar>
+      <AppSidebar
+        version={CATALOG_VERSION}
+        iconCount={ALL_ENTRIES.length}
+        items={categoryItems}
+        brands={brandItem}
+        value={activeCategory.value}
+        onValueChange={setCategory}
+        onManage={CAN_EDIT_CATALOG ? () => setManaging(true) : undefined}
+      />
 
+      {/* sidebar-08: the content sits in an inset card; it doesn't scroll on its own. */}
       <SidebarInset className="min-w-0">
-        {/* components.json PageHeader: title + subtitle on the left, actions on the right. */}
-        <header className="flex h-16 items-center gap-4 border-b px-4 sm:px-6 xl:px-12">
-          <SidebarTrigger size="icon" className="-ml-2.5" />
-          <Separator orientation="vertical" className="data-vertical:h-5 data-vertical:self-auto" />
-          <div className="flex min-w-0 items-baseline gap-3">
-            <h2 className="truncate font-heading text-xl leading-7 font-medium sm:text-2xl sm:leading-8">
-              {activeCategory.label}
-            </h2>
-            <p className="shrink-0 text-muted-foreground tabular-nums">
-              {visibleCount} {visibleCount === 1 ? "icon" : "icons"}
-            </p>
-          </div>
+        {/* sidebar-08 header: trigger, divider, breadcrumb; actions on the right. */}
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4 sm:px-6">
+          <SidebarTrigger size="icon" className="-ml-2" />
+          <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-auto" />
+          <Breadcrumb className="min-w-0">
+            <BreadcrumbList className="flex-nowrap">
+              {parentItem && (
+                <>
+                  <BreadcrumbItem className="hidden md:inline-flex">
+                    <BreadcrumbLink
+                      render={<button type="button" onClick={() => setCategory(parentItem.value)} />}
+                    >
+                      {parentItem.label}
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator className="hidden md:block" />
+                </>
+              )}
+              <BreadcrumbItem className="min-w-0">
+                <BreadcrumbPage className="truncate font-medium">{activeCategory.label}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <Badge variant="secondary" className="shrink-0 tabular-nums">
+            {visibleCount} {visibleCount === 1 ? "icon" : "icons"}
+          </Badge>
           <div className="ml-auto flex items-center gap-2">{themeToggle}</div>
         </header>
 
         {/* Container query, not viewport: the open sidebar eats 256px of the viewport. */}
         <div className="@container sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-          <div className="flex w-full flex-wrap items-center gap-2 px-4 py-3 sm:px-6 xl:px-12 @4xl:flex-nowrap @4xl:gap-4">
-            <InputGroup className="basis-full @4xl:min-w-40 @4xl:flex-1 @4xl:basis-auto">
+          <div className="flex w-full flex-wrap items-center gap-2 px-4 py-3 sm:px-6 xl:px-12 @5xl:flex-nowrap @5xl:gap-4">
+            <InputGroup className="basis-full @5xl:min-w-40 @5xl:flex-1 @5xl:basis-auto">
               <InputGroupAddon>
                 <MagnifyingGlassIcon />
               </InputGroupAddon>
@@ -413,7 +468,7 @@ export default function App() {
 
             <ToggleGroup
               variant="segmented"
-              className="shrink-0 @max-4xl:hidden"
+              className="shrink-0 @max-5xl:hidden"
               spacing={0.5}
               aria-label="Weight"
               value={[weight]}
@@ -434,7 +489,7 @@ export default function App() {
               value={weight}
               onValueChange={(value) => value && setWeight(value as IconWeight)}
             >
-              <SelectTrigger aria-label="Weight" className="min-w-0 flex-1 @4xl:hidden">
+              <SelectTrigger aria-label="Weight" className="min-w-0 flex-1 @5xl:hidden">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -448,24 +503,29 @@ export default function App() {
               </SelectContent>
             </Select>
 
-            <Select
-              items={SIZE_ITEMS}
-              value={String(size)}
-              onValueChange={(value) => value && setSize(Number(value))}
-            >
-              <SelectTrigger aria-label="Size" className="w-32 shrink-0 tabular-nums">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {SIZE_ITEMS.map((item) => (
-                    <SelectItem key={item.value} value={item.value} className="tabular-nums">
-                      {item.label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+            <Field orientation="horizontal" className="w-auto shrink-0">
+              <FieldLabel htmlFor="icon-size" className="shrink-0 font-normal text-muted-foreground">
+                Size
+              </FieldLabel>
+              <Select
+                items={SIZE_ITEMS}
+                value={String(size)}
+                onValueChange={(value) => value && setSize(Number(value))}
+              >
+                <SelectTrigger id="icon-size" className="w-32 tabular-nums">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {SIZE_ITEMS.map((item) => (
+                      <SelectItem key={item.value} value={item.value} className="tabular-nums">
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
 
             <Popover>
               <PopoverTrigger render={<Button variant="outline" className="shrink-0" />}>
