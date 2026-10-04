@@ -1,6 +1,18 @@
 {
   "version": "0.1.0",
   "brands": {
+    "acfun": {
+      "name": "acfun",
+      "pascalName": "Acfun",
+      "title": "AcFun",
+      "hex": "#FD4C5D",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/AcFun.svg",
+      "origin": "wikimedia/AcFun.svg",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
+      ]
+    },
     "adobe": {
       "name": "adobe",
       "pascalName": "Adobe",
@@ -66,6 +78,18 @@
         "logos-commerce-payments"
       ]
     },
+    "amap": {
+      "name": "amap",
+      "pascalName": "Amap",
+      "title": "Amap",
+      "hex": "#0085FE",
+      "source": "https://lbs.amap.com/public/img/header/logo_2023.svg",
+      "origin": "official/lbs.amap.com (logo_2023.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "amazon": {
       "name": "amazon",
       "pascalName": "Amazon",
@@ -102,6 +126,18 @@
       "aliases": [],
       "categories": [
         "logos-global-internet-technology"
+      ]
+    },
+    "ant-group": {
+      "name": "ant-group",
+      "pascalName": "AntGroup",
+      "title": "Ant Group",
+      "hex": "#1677FF",
+      "source": "https://at.alicdn.com/t/a/font_3268534_nl3qn79b54d.js",
+      "origin": "official/antgroup.com (iconfont symbol icon-a-mayitouyuanjiaopian)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
       ]
     },
     "anthropic": {
@@ -377,6 +413,18 @@
         "logos-news-publishing"
       ]
     },
+    "bloomberg": {
+      "name": "bloomberg",
+      "pascalName": "Bloomberg",
+      "title": "Bloomberg",
+      "hex": "#000000",
+      "source": "https://commons.wikimedia.org/wiki/File:Bloomberg_logo-2556aaa618.svg",
+      "origin": "wikimedia/Bloomberg_logo-2556aaa618.svg",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
     "bluesky": {
       "name": "bluesky",
       "pascalName": "Bluesky",
@@ -423,6 +471,20 @@
       "source": "https://www.canva.com",
       "origin": "simple-icons@15.22.0/canva",
       "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "capcut": {
+      "name": "capcut",
+      "pascalName": "Capcut",
+      "title": "CapCut",
+      "hex": "#000000",
+      "source": "https://www.capcut.com (header inline <svg> astra-header-logo)",
+      "origin": "official/capcut.com (inline header svg)",
+      "aliases": [
+        "jianying"
+      ],
       "categories": [
         "logos-design-creator-tools"
       ]
@@ -526,6 +588,18 @@
         "logos-video-streaming"
       ]
     },
+    "ctrip": {
+      "name": "ctrip",
+      "pascalName": "Ctrip",
+      "title": "Trip.com Group",
+      "hex": "#047BC1",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Trip.com_Group_logo.svg",
+      "origin": "wikimedia/Trip.com Group logo.svg",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "dailymotion": {
       "name": "dailymotion",
       "pascalName": "Dailymotion",
@@ -600,6 +674,18 @@
         "logos-china-internet-technology"
       ]
     },
+    "didi": {
+      "name": "didi",
+      "pascalName": "Didi",
+      "title": "DiDi",
+      "hex": "#FF6400",
+      "source": "https://website.didiglobal.com/dist/media/footer-logo.7521c19c.svg",
+      "origin": "official/didiglobal.com (dist/media/footer-logo.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "digitalocean": {
       "name": "digitalocean",
       "pascalName": "Digitalocean",
@@ -611,6 +697,19 @@
       "aliases": [],
       "categories": [
         "logos-cloud-dev-technology"
+      ]
+    },
+    "dingtalk": {
+      "name": "dingtalk",
+      "pascalName": "Dingtalk",
+      "title": "DingTalk",
+      "hex": "#007FFF",
+      "source": "https://img.alicdn.com/imgextra/i3/O1CN01WMvMRG1ks3Ixc9x1v_!!6000000004738-55-tps-32-32.svg",
+      "origin": "official/open.dingtalk.com (favicon svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-messaging-community"
       ]
     },
     "discord": {
@@ -627,6 +726,18 @@
         "logos-gaming-entertainment"
       ]
     },
+    "disney-plus": {
+      "name": "disney-plus",
+      "pascalName": "DisneyPlus",
+      "title": "Disney+",
+      "hex": "#136878",
+      "source": "https://www.disneyplus.com",
+      "origin": "official/disneyplus.com (static-assets.bamgrid.com/product/disneyplus/favicons/mask-icon-aurora.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
     "docker": {
       "name": "docker",
       "pascalName": "Docker",
@@ -637,6 +748,18 @@
       "aliases": [],
       "categories": [
         "logos-cloud-dev-technology"
+      ]
+    },
+    "douyu": {
+      "name": "douyu",
+      "pascalName": "Douyu",
+      "title": "Douyu",
+      "hex": "#FF552E",
+      "source": "https://www.douyu.com/",
+      "origin": "official/douyu.com (inline header <svg> logo, viewBox 0 0 694 243)",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
       ]
     },
     "dribbble": {
@@ -737,6 +860,19 @@
       "aliases": [],
       "categories": [
         "logos-global-social-media"
+      ]
+    },
+    "feishu": {
+      "name": "feishu",
+      "pascalName": "Feishu",
+      "title": "Feishu",
+      "hex": "#3370FF",
+      "source": "https://www.npmjs.com/package/@douyinfe/semi-icons (lib/es/icons/IconFeishuLogo.js)",
+      "origin": "semi/IconFeishuLogo",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-messaging-community"
       ]
     },
     "figma": {
@@ -970,6 +1106,18 @@
         "logos-video-streaming"
       ]
     },
+    "huya": {
+      "name": "huya",
+      "pascalName": "Huya",
+      "title": "Huya",
+      "hex": "#FFD732",
+      "source": "https://en.wikipedia.org/wiki/File:Huya_Live_logo.svg",
+      "origin": "wikimedia/Huya Live logo.svg (en.wikipedia)",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
+      ]
+    },
     "ibm": {
       "name": "ibm",
       "pascalName": "Ibm",
@@ -1032,6 +1180,31 @@
       "aliases": [],
       "categories": [
         "logos-global-internet-technology"
+      ]
+    },
+    "iqiyi": {
+      "name": "iqiyi",
+      "pascalName": "Iqiyi",
+      "title": "iQIYI",
+      "hex": "#00DC5A",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/IQIYI_logo_(2022).svg",
+      "origin": "wikimedia/IQIYI logo (2022).svg",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
+      ]
+    },
+    "jd": {
+      "name": "jd",
+      "pascalName": "Jd",
+      "title": "JD.com",
+      "hex": "#D4281E",
+      "source": "https://zh.wikipedia.org/wiki/File:JD.com_logo_(2017_ver.).svg",
+      "origin": "wikimedia/JD.com logo (2017 ver.).svg (zh.wikipedia local file)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-commerce-payments"
       ]
     },
     "kakao-talk": {
@@ -1098,6 +1271,18 @@
         "logos-music-audio-podcast"
       ]
     },
+    "lazada": {
+      "name": "lazada",
+      "pascalName": "Lazada",
+      "title": "Lazada",
+      "hex": "#F624A0",
+      "source": "https://www.lazada.com",
+      "origin": "official/lazada.com (lazada-com.oss-ap-southeast-1.aliyuncs.com/static/image/logo_white.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
     "lenovo": {
       "name": "lenovo",
       "pascalName": "Lenovo",
@@ -1148,6 +1333,18 @@
       "aliases": [],
       "categories": [
         "logos-global-social-media"
+      ]
+    },
+    "mango-tv": {
+      "name": "mango-tv",
+      "pascalName": "MangoTv",
+      "title": "Mango TV",
+      "hex": "#FF5F00",
+      "source": "https://static.hitv.com/pc2/app.e45b398.js",
+      "origin": "official/mgtv.com (app.js sprite symbol icon-logo-white, path logo-mg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
       ]
     },
     "mastercard": {
@@ -1302,6 +1499,18 @@
       "categories": [
         "logos-global-social-media",
         "logos-search-browser-portal"
+      ]
+    },
+    "netease": {
+      "name": "netease",
+      "pascalName": "Netease",
+      "title": "NetEase",
+      "hex": "#DB251D",
+      "source": "https://commons.wikimedia.org/wiki/File:NetEase_logo.svg",
+      "origin": "wikimedia/NetEase_logo.svg",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
       ]
     },
     "netease-cloud-music": {
@@ -1493,6 +1702,18 @@
         "logos-commerce-payments"
       ]
     },
+    "peacock": {
+      "name": "peacock",
+      "pascalName": "Peacock",
+      "title": "Peacock",
+      "hex": "#000000",
+      "source": "https://www.peacocktv.com",
+      "origin": "selfhst/peacock",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
     "perplexity": {
       "name": "perplexity",
       "pascalName": "Perplexity",
@@ -1518,6 +1739,19 @@
         "logos-design-creator-tools"
       ]
     },
+    "pinduoduo": {
+      "name": "pinduoduo",
+      "pascalName": "Pinduoduo",
+      "title": "Pinduoduo",
+      "hex": "#D72E29",
+      "source": "https://en.wikipedia.org/wiki/File:Pinduoduo_logo.svg",
+      "origin": "wikimedia/Pinduoduo logo.svg (en.wikipedia)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-commerce-payments"
+      ]
+    },
     "pinterest": {
       "name": "pinterest",
       "pascalName": "Pinterest",
@@ -1541,6 +1775,18 @@
       "aliases": [],
       "categories": [
         "logos-gaming-entertainment"
+      ]
+    },
+    "pluto-tv": {
+      "name": "pluto-tv",
+      "pascalName": "PlutoTv",
+      "title": "Pluto TV",
+      "hex": "#FFF200",
+      "source": "https://pluto.tv",
+      "origin": "official/pluto.tv (inline header logo svg)",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
       ]
     },
     "premiere-pro": {
@@ -1569,6 +1815,18 @@
         "logos-video-streaming"
       ]
     },
+    "procreate": {
+      "name": "procreate",
+      "pascalName": "Procreate",
+      "title": "Procreate",
+      "hex": "#000000",
+      "source": "https://procreate.com",
+      "origin": "official/procreate.com (inline 'Procreate®' wordmark svg)",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
     "qq": {
       "name": "qq",
       "pascalName": "Qq",
@@ -1581,6 +1839,18 @@
       "categories": [
         "logos-china-internet-technology",
         "logos-messaging-community"
+      ]
+    },
+    "qq-music": {
+      "name": "qq-music",
+      "pascalName": "QqMusic",
+      "title": "QQ Music",
+      "hex": "#FFDC00",
+      "source": "https://y.qq.com/mediastyle/mod/mobile/img/logo.svg",
+      "origin": "official/y.qq.com (mediastyle/mod/mobile/img/logo.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-music-audio"
       ]
     },
     "qq-zone": {
@@ -1643,6 +1913,18 @@
       "aliases": [],
       "categories": [
         "logos-cloud-dev-technology"
+      ]
+    },
+    "reuters": {
+      "name": "reuters",
+      "pascalName": "Reuters",
+      "title": "Reuters",
+      "hex": "#D64000",
+      "source": "https://commons.wikimedia.org/wiki/File:Reuters_logo_2024.svg",
+      "origin": "wikimedia/Reuters_logo_2024.svg",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
       ]
     },
     "riot-games": {
@@ -1733,6 +2015,18 @@
         "logos-music-audio-podcast"
       ]
     },
+    "shein": {
+      "name": "shein",
+      "pascalName": "Shein",
+      "title": "SHEIN",
+      "hex": "#000000",
+      "source": "https://www.shein.com",
+      "origin": "official/shein.com (inline header logo svg)",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
     "shopee": {
       "name": "shopee",
       "pascalName": "Shopee",
@@ -1769,6 +2063,18 @@
       "aliases": [],
       "categories": [
         "logos-messaging-community"
+      ]
+    },
+    "sina": {
+      "name": "sina",
+      "pascalName": "Sina",
+      "title": "Sina",
+      "hex": "#E6162D",
+      "source": "https://www.sina.com.cn/favicon.svg",
+      "origin": "official/sina.com.cn (favicon.svg mask-icon)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
       ]
     },
     "sketch": {
@@ -1820,6 +2126,30 @@
       "aliases": [],
       "categories": [
         "logos-global-social-media"
+      ]
+    },
+    "soda-music": {
+      "name": "soda-music",
+      "pascalName": "SodaMusic",
+      "title": "Soda Music",
+      "hex": "#00E800",
+      "source": "https://lf-luna.qishui.com/obj/music-luna-fe/luna/home/1.0.0.274/assets/logo-0921b993.svg",
+      "origin": "official/qishui.com (logo.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-music-audio"
+      ]
+    },
+    "sohu-video": {
+      "name": "sohu-video",
+      "pascalName": "SohuVideo",
+      "title": "Sohu Video",
+      "hex": "#DC4868",
+      "source": "https://css.tv.itc.cn/channel/playv5/play-nav/logo.svg",
+      "origin": "official/tv.sohu.com (play-nav/logo.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
       ]
     },
     "sony": {
@@ -1963,6 +2293,18 @@
         "logos-messaging-community"
       ]
     },
+    "temu": {
+      "name": "temu",
+      "pascalName": "Temu",
+      "title": "Temu",
+      "hex": "#FB7701",
+      "source": "https://www.temu.com",
+      "origin": "official/temu.com (inline header logo svg, aria-label=temu)",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
     "tencent": {
       "name": "tencent",
       "pascalName": "Tencent",
@@ -2051,6 +2393,19 @@
       "categories": [
         "logos-china-internet-technology",
         "logos-commerce-payments"
+      ]
+    },
+    "toutiao": {
+      "name": "toutiao",
+      "pascalName": "Toutiao",
+      "title": "Toutiao",
+      "hex": "#F04142",
+      "source": "https://www.npmjs.com/package/@douyinfe/semi-icons (lib/es/icons/IconToutiaoLogo.js)",
+      "origin": "semi/IconToutiaoLogo",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-china-video-content"
       ]
     },
     "tubi": {
@@ -2207,6 +2562,19 @@
         "logos-commerce-payments"
       ]
     },
+    "wecom": {
+      "name": "wecom",
+      "pascalName": "Wecom",
+      "title": "WeCom",
+      "hex": "#0082EF",
+      "source": "https://wwcdn.weixin.qq.com/node/wework/images/wecom-logo.a61830413b.svg",
+      "origin": "official/open.work.weixin.qq.com (wecom-logo.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-messaging-community"
+      ]
+    },
     "weibo": {
       "name": "weibo",
       "pascalName": "Weibo",
@@ -2214,9 +2582,12 @@
       "hex": "#E6162D",
       "source": "https://en.wikipedia.org/wiki/Sina_Weibo",
       "origin": "simple-icons/sinaweibo",
-      "aliases": [],
+      "aliases": [
+        "weibo-video"
+      ],
       "categories": [
-        "logos-china-internet-technology"
+        "logos-china-internet-technology",
+        "logos-china-video-content"
       ]
     },
     "whatsapp": {
@@ -2268,6 +2639,18 @@
       "aliases": [],
       "categories": [
         "logos-news-publishing"
+      ]
+    },
+    "wps": {
+      "name": "wps",
+      "pascalName": "Wps",
+      "title": "WPS Office",
+      "hex": "#FF1C1F",
+      "source": "https://qn.cache.wpscdn.cn/kdocs/wpsOfficial/logo/logo-wps-office.svg",
+      "origin": "official/wps.cn (logo-wps-office.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
       ]
     },
     "x": {
@@ -2324,6 +2707,18 @@
         "logos-china-internet-technology"
       ]
     },
+    "xigua-video": {
+      "name": "xigua-video",
+      "pascalName": "XiguaVideo",
+      "title": "Xigua Video",
+      "hex": "#FF0944",
+      "source": "https://lf3-cdn-tos.bdxiguastatic.com/obj/ixigua-static/xigua_fe/xigua_video_web_pc/static/media/xigua-logo.e51a2e03.svg",
+      "origin": "official/ixigua.com (xigua-logo.svg)",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
+      ]
+    },
     "yahoo": {
       "name": "yahoo",
       "pascalName": "Yahoo",
@@ -2331,10 +2726,13 @@
       "hex": "#6001D2",
       "source": "https://yahoo.com",
       "origin": "simple-icons@9.21.0/yahoo",
-      "aliases": [],
+      "aliases": [
+        "yahoo-news"
+      ],
       "categories": [
         "logos-global-internet-technology",
-        "logos-search-browser-portal"
+        "logos-search-browser-portal",
+        "logos-news-publishing"
       ]
     },
     "yandex": {

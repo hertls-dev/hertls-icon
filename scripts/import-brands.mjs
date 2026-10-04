@@ -35,6 +35,9 @@ const ALIASES = {
   "google-g": "google", // the Google logo in simple-icons is the G mark
   douyin: "tiktok", // Douyin and TikTok share the same note mark
   mi: "xiaomi", // Xiaomi's "mi" mark is the Xiaomi logo
+  jianying: "capcut", // 剪映 uses the same glyph as CapCut
+  "weibo-video": "weibo", // weibo.com/tv uses the Weibo logo
+  "yahoo-news": "yahoo", // Yahoo News is the Yahoo wordmark plus "news"
 };
 
 const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
@@ -71,10 +74,13 @@ for (const name of docNames) {
     categories: previous[name]?.categories ?? [],
   };
 }
-for (const [alias, target] of Object.entries(ALIASES)) brands[target]?.aliases.push(alias);
 // Hand-added official SVGs (brands/<name>.svg with an entry already in the catalog) are kept.
 for (const [name, meta] of Object.entries(previous)) {
   if (!brands[name] && !meta.origin?.startsWith("simple-icons/")) brands[name] = meta;
+}
+// After the hand-added logos, so an alias can point at one of them too.
+for (const [alias, target] of Object.entries(ALIASES)) {
+  if (brands[target] && !brands[target].aliases.includes(alias)) brands[target].aliases.push(alias);
 }
 
 const sorted = Object.fromEntries(Object.entries(brands).sort(([a], [b]) => a.localeCompare(b)));
