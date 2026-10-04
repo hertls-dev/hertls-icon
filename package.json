@@ -5,14 +5,15 @@
   "type": "module",
   "description": "Hertls expressive 24x24 multi-weight icon system.",
   "scripts": {
-    "generate": "node scripts/generate-icons.mjs && node scripts/generate-preview.mjs",
-    "validate": "node scripts/validate-icons.mjs && node scripts/sync-taxonomy.mjs --check",
+    "generate": "node scripts/generate-icons.mjs && node scripts/generate-brands.mjs && node scripts/generate-preview.mjs",
+    "validate": "node scripts/validate-icons.mjs && node scripts/generate-brands.mjs --check && node scripts/sync-taxonomy.mjs --check",
     "check": "npm run validate && npm run generate && tsc --noEmit",
     "dev": "npm run generate && vite",
     "build": "npm run validate && npm run generate && tsc --noEmit && vite build",
     "preview": "vite preview",
     "author": "node scripts/author/build.cjs",
-    "taxonomy": "node scripts/sync-taxonomy.mjs"
+    "taxonomy": "node scripts/sync-taxonomy.mjs",
+    "brands": "node scripts/import-brands.mjs && node scripts/sync-taxonomy.mjs && node scripts/generate-brands.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -33,6 +34,7 @@
     "@vitejs/plugin-react": "4.3.4",
     "ajv": "8.20.0",
     "paper": "^0.12.18",
+    "simple-icons": "^16.33.0",
     "tailwindcss": "^4.3.3",
     "typescript": "5.7.3",
     "vite": "5.4.14"

@@ -1,0 +1,1890 @@
+{
+  "version": "0.1.0",
+  "brands": {
+    "alipay": {
+      "name": "alipay",
+      "pascalName": "Alipay",
+      "title": "Alipay",
+      "hex": "#1677FF",
+      "source": "https://global.alipay.com/docs/ac/website_hk/design",
+      "guidelines": "https://global.alipay.com/docs/ac/website_hk/design",
+      "origin": "simple-icons/alipay",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-commerce-payments"
+      ]
+    },
+    "amd": {
+      "name": "amd",
+      "pascalName": "Amd",
+      "title": "AMD",
+      "hex": "#ED1C24",
+      "source": "https://www.amd.com",
+      "origin": "simple-icons/amd",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "anthropic": {
+      "name": "anthropic",
+      "pascalName": "Anthropic",
+      "title": "Anthropic",
+      "hex": "#191919",
+      "source": "https://www.anthropic.com",
+      "origin": "simple-icons/anthropic",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "apple": {
+      "name": "apple",
+      "pascalName": "Apple",
+      "title": "Apple",
+      "hex": "#000000",
+      "source": "https://www.apple.com",
+      "origin": "simple-icons/apple",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "apple-music": {
+      "name": "apple-music",
+      "pascalName": "AppleMusic",
+      "title": "Apple Music",
+      "hex": "#FA243C",
+      "source": "https://www.apple.com/itunes/marketing-on-music/identity-guidelines.html#apple-music-icon",
+      "origin": "simple-icons/applemusic",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "apple-news": {
+      "name": "apple-news",
+      "pascalName": "AppleNews",
+      "title": "Apple News",
+      "hex": "#FD415E",
+      "source": "https://www.apple.com/apple-news",
+      "origin": "simple-icons/applenews",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "apple-pay": {
+      "name": "apple-pay",
+      "pascalName": "ApplePay",
+      "title": "Apple Pay",
+      "hex": "#000000",
+      "source": "https://developer.apple.com/apple-pay/marketing",
+      "origin": "simple-icons/applepay",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "apple-podcasts": {
+      "name": "apple-podcasts",
+      "pascalName": "ApplePodcasts",
+      "title": "Apple Podcasts",
+      "hex": "#9933CC",
+      "source": "https://www.apple.com/itunes/marketing-on-podcasts/identity-guidelines.html#apple-podcasts-icon",
+      "origin": "simple-icons/applepodcasts",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "apple-tv-plus": {
+      "name": "apple-tv-plus",
+      "pascalName": "AppleTvPlus",
+      "title": "Apple TV",
+      "hex": "#000000",
+      "source": "https://en.wikipedia.org/wiki/File:Apple_TV_(logo).svg",
+      "origin": "simple-icons/appletv",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "arc-browser": {
+      "name": "arc-browser",
+      "pascalName": "ArcBrowser",
+      "title": "Arc",
+      "hex": "#FCBFBD",
+      "source": "https://arc.net",
+      "origin": "simple-icons/arc",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
+      ]
+    },
+    "audible": {
+      "name": "audible",
+      "pascalName": "Audible",
+      "title": "Audible",
+      "hex": "#F8991C",
+      "source": "https://commons.wikimedia.org/wiki/File:Audible_logo.svg",
+      "origin": "simple-icons/audible",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "baidu": {
+      "name": "baidu",
+      "pascalName": "Baidu",
+      "title": "Baidu",
+      "hex": "#2932E1",
+      "source": "https://www.baidu.com",
+      "origin": "simple-icons/baidu",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-search-browser-portal"
+      ]
+    },
+    "bandcamp": {
+      "name": "bandcamp",
+      "pascalName": "Bandcamp",
+      "title": "Bandcamp",
+      "hex": "#408294",
+      "source": "https://bandcamp.com/buttons",
+      "origin": "simple-icons/bandcamp",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "battle-net": {
+      "name": "battle-net",
+      "pascalName": "BattleNet",
+      "title": "Battle.net",
+      "hex": "#4381C3",
+      "source": "https://battle.net",
+      "origin": "simple-icons/battledotnet",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
+    "behance": {
+      "name": "behance",
+      "pascalName": "Behance",
+      "title": "Behance",
+      "hex": "#1769FF",
+      "source": "https://www.behance.net",
+      "origin": "simple-icons/behance",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "bilibili": {
+      "name": "bilibili",
+      "pascalName": "Bilibili",
+      "title": "Bilibili",
+      "hex": "#00A1D6",
+      "source": "https://www.bilibili.com",
+      "origin": "simple-icons/bilibili",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-china-video-content"
+      ]
+    },
+    "bitbucket": {
+      "name": "bitbucket",
+      "pascalName": "Bitbucket",
+      "title": "Bitbucket",
+      "hex": "#0052CC",
+      "source": "https://atlassian.design/resources/logo-library",
+      "guidelines": "https://atlassian.design/foundations/logos",
+      "origin": "simple-icons/bitbucket",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "blender": {
+      "name": "blender",
+      "pascalName": "Blender",
+      "title": "Blender",
+      "hex": "#E87D0D",
+      "source": "https://www.blender.org/about/logo",
+      "guidelines": "https://www.blender.org/about/logo",
+      "origin": "simple-icons/blender",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "blogger": {
+      "name": "blogger",
+      "pascalName": "Blogger",
+      "title": "Blogger",
+      "hex": "#FF5722",
+      "source": "https://www.blogger.com",
+      "origin": "simple-icons/blogger",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "bluesky": {
+      "name": "bluesky",
+      "pascalName": "Bluesky",
+      "title": "Bluesky",
+      "hex": "#1185FE",
+      "source": "https://bsky.social/about/blog/press-faq",
+      "guidelines": "https://bsky.social/about/blog/press-faq",
+      "origin": "simple-icons/bluesky",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "brave": {
+      "name": "brave",
+      "pascalName": "Brave",
+      "title": "Brave",
+      "hex": "#FB542B",
+      "source": "https://brave.com/brave-branding-assets",
+      "guidelines": "https://brave.com/brave-branding-assets",
+      "origin": "simple-icons/brave",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
+      ]
+    },
+    "bytedance": {
+      "name": "bytedance",
+      "pascalName": "Bytedance",
+      "title": "ByteDance",
+      "hex": "#3C8CFF",
+      "source": "https://www.bytedance.com",
+      "origin": "simple-icons/bytedance",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "chrome": {
+      "name": "chrome",
+      "pascalName": "Chrome",
+      "title": "Google Chrome",
+      "hex": "#4285F4",
+      "source": "https://www.google.com/chrome",
+      "guidelines": "https://partnermarketinghub.withgoogle.com/brands/chrome",
+      "origin": "simple-icons/googlechrome",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
+      ]
+    },
+    "cinema-4d": {
+      "name": "cinema-4d",
+      "pascalName": "Cinema4d",
+      "title": "Cinema 4D",
+      "hex": "#011A6A",
+      "source": "https://www.maxon.net/en/about-maxon/branding",
+      "origin": "simple-icons/cinema4d",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "cloudflare": {
+      "name": "cloudflare",
+      "pascalName": "Cloudflare",
+      "title": "Cloudflare",
+      "hex": "#F38020",
+      "source": "https://www.cloudflare.com/logo/",
+      "guidelines": "https://www.cloudflare.com/trademark/",
+      "origin": "simple-icons/cloudflare",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology",
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "clubhouse": {
+      "name": "clubhouse",
+      "pascalName": "Clubhouse",
+      "title": "Clubhouse",
+      "hex": "#FFE450",
+      "source": "https://www.clubhouse.com/press",
+      "origin": "simple-icons/clubhouse",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
+    "cnn": {
+      "name": "cnn",
+      "pascalName": "Cnn",
+      "title": "CNN",
+      "hex": "#CC0000",
+      "source": "https://edition.cnn.com",
+      "origin": "simple-icons/cnn",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "codesandbox": {
+      "name": "codesandbox",
+      "pascalName": "Codesandbox",
+      "title": "CodeSandbox",
+      "hex": "#151515",
+      "source": "https://codesandbox.io/CodeSandbox-Press-Kit.zip",
+      "origin": "simple-icons/codesandbox",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "crunchyroll": {
+      "name": "crunchyroll",
+      "pascalName": "Crunchyroll",
+      "title": "Crunchyroll",
+      "hex": "#FF5E00",
+      "source": "https://www.crunchyroll.com",
+      "origin": "simple-icons/crunchyroll",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "dailymotion": {
+      "name": "dailymotion",
+      "pascalName": "Dailymotion",
+      "title": "Dailymotion",
+      "hex": "#0A0A0A",
+      "source": "https://careers.dailymotion.com",
+      "origin": "simple-icons/dailymotion",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "davinci-resolve": {
+      "name": "davinci-resolve",
+      "pascalName": "DavinciResolve",
+      "title": "DaVinci Resolve",
+      "hex": "#233A51",
+      "source": "https://www.blackmagicdesign.com/media/images/davinci-resolve-logo-square",
+      "origin": "simple-icons/davinciresolve",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "deezer": {
+      "name": "deezer",
+      "pascalName": "Deezer",
+      "title": "Deezer",
+      "hex": "#A238FF",
+      "source": "https://deezerbrand.com/document/37#/-/logo",
+      "guidelines": "https://deezerbrand.com/document/37#/-/logo",
+      "origin": "simple-icons/deezer",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "dell": {
+      "name": "dell",
+      "pascalName": "Dell",
+      "title": "Dell",
+      "hex": "#007DB8",
+      "source": "https://www.dell.com",
+      "guidelines": "https://brand.delltechnologies.com/logos/",
+      "origin": "simple-icons/dell",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "deviantart": {
+      "name": "deviantart",
+      "pascalName": "Deviantart",
+      "title": "DeviantArt",
+      "hex": "#05CC47",
+      "source": "https://help.deviantart.com/21",
+      "origin": "simple-icons/deviantart",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "dianping": {
+      "name": "dianping",
+      "pascalName": "Dianping",
+      "title": "Dazhong Dianping",
+      "hex": "#FF6633",
+      "source": "https://www.meituan.com/media",
+      "origin": "simple-icons/dazhongdianping",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "digitalocean": {
+      "name": "digitalocean",
+      "pascalName": "Digitalocean",
+      "title": "DigitalOcean",
+      "hex": "#0080FF",
+      "source": "https://www.digitalocean.com/press/",
+      "guidelines": "https://www.digitalocean.com/press/",
+      "origin": "simple-icons/digitalocean",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "discord": {
+      "name": "discord",
+      "pascalName": "Discord",
+      "title": "Discord",
+      "hex": "#5865F2",
+      "source": "https://discord.com/branding",
+      "guidelines": "https://discord.com/branding",
+      "origin": "simple-icons/discord",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community",
+        "logos-gaming-entertainment"
+      ]
+    },
+    "docker": {
+      "name": "docker",
+      "pascalName": "Docker",
+      "title": "Docker",
+      "hex": "#2496ED",
+      "source": "https://www.docker.com/company/newsroom/media-resources",
+      "origin": "simple-icons/docker",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "dribbble": {
+      "name": "dribbble",
+      "pascalName": "Dribbble",
+      "title": "Dribbble",
+      "hex": "#EA4C89",
+      "source": "https://dribbble.com/branding",
+      "origin": "simple-icons/dribbble",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "duckduckgo": {
+      "name": "duckduckgo",
+      "pascalName": "Duckduckgo",
+      "title": "DuckDuckGo",
+      "hex": "#DE5833",
+      "source": "https://github.com/duckduckgo/duckduckgo-privacy-extension/blob/5c6ac8d6a07421adbfb97ee2ff855dd7655f8d71/shared/img/logo-small-grayscale.svg",
+      "guidelines": "https://duckduckgo.com/press#press-materials",
+      "origin": "simple-icons/duckduckgo",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
+      ]
+    },
+    "ea": {
+      "name": "ea",
+      "pascalName": "Ea",
+      "title": "EA",
+      "hex": "#000000",
+      "source": "https://www.ea.com",
+      "origin": "simple-icons/ea",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
+    "ebay": {
+      "name": "ebay",
+      "pascalName": "Ebay",
+      "title": "eBay",
+      "hex": "#E53238",
+      "source": "https://go.developer.ebay.com/logos",
+      "origin": "simple-icons/ebay",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "epic-games": {
+      "name": "epic-games",
+      "pascalName": "EpicGames",
+      "title": "Epic Games",
+      "hex": "#313131",
+      "source": "https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/DesignGuidelines/index.html#epicgamesbrandguidelines",
+      "guidelines": "https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/DesignGuidelines/index.html#epicgamesbrandguidelines",
+      "origin": "simple-icons/epicgames",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
+    "etsy": {
+      "name": "etsy",
+      "pascalName": "Etsy",
+      "title": "Etsy",
+      "hex": "#F16521",
+      "source": "https://www.etsy.com/uk/press",
+      "origin": "simple-icons/etsy",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "facebook": {
+      "name": "facebook",
+      "pascalName": "Facebook",
+      "title": "Facebook",
+      "hex": "#0866FF",
+      "source": "https://about.meta.com/brand/resources/facebook/logo",
+      "guidelines": "https://about.meta.com/brand/resources/facebook/logo",
+      "origin": "simple-icons/facebook",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "figma": {
+      "name": "figma",
+      "pascalName": "Figma",
+      "title": "Figma",
+      "hex": "#F24E1E",
+      "source": "https://www.figma.com/using-the-figma-brand/",
+      "guidelines": "https://www.figma.com/using-the-figma-brand/",
+      "origin": "simple-icons/figma",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "firebase": {
+      "name": "firebase",
+      "pascalName": "Firebase",
+      "title": "Firebase",
+      "hex": "#DD2C00",
+      "source": "https://firebase.google.com/brand-guidelines",
+      "guidelines": "https://firebase.google.com/brand-guidelines",
+      "origin": "simple-icons/firebase",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "firefox": {
+      "name": "firefox",
+      "pascalName": "Firefox",
+      "title": "Firefox",
+      "hex": "#FF7139",
+      "source": "https://mozilla.design/firefox/logos-usage/",
+      "guidelines": "https://mozilla.design/firefox/logos-usage/",
+      "origin": "simple-icons/firefox",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
+      ]
+    },
+    "flickr": {
+      "name": "flickr",
+      "pascalName": "Flickr",
+      "title": "Flickr",
+      "hex": "#0063DC",
+      "source": "https://www.flickr.com",
+      "origin": "simple-icons/flickr",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "github": {
+      "name": "github",
+      "pascalName": "Github",
+      "title": "GitHub",
+      "hex": "#181717",
+      "source": "https://github.com/logos",
+      "guidelines": "https://github.com/logos",
+      "origin": "simple-icons/github",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "gitlab": {
+      "name": "gitlab",
+      "pascalName": "Gitlab",
+      "title": "GitLab",
+      "hex": "#FC6D26",
+      "source": "https://about.gitlab.com/press/press-kit/",
+      "guidelines": "https://about.gitlab.com/handbook/marketing/corporate-marketing/brand-activation/trademark-guidelines/",
+      "origin": "simple-icons/gitlab",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "google": {
+      "name": "google",
+      "pascalName": "Google",
+      "title": "Google",
+      "hex": "#4285F4",
+      "source": "https://partnermarketinghub.withgoogle.com",
+      "guidelines": "https://about.google/brand-resource-center/brand-elements/",
+      "origin": "simple-icons/google",
+      "aliases": [
+        "google-g"
+      ],
+      "categories": [
+        "logos-global-internet-technology",
+        "logos-search-browser-portal"
+      ]
+    },
+    "google-cloud": {
+      "name": "google-cloud",
+      "pascalName": "GoogleCloud",
+      "title": "Google Cloud",
+      "hex": "#4285F4",
+      "source": "https://cloud.google.com",
+      "origin": "simple-icons/googlecloud",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "google-meet": {
+      "name": "google-meet",
+      "pascalName": "GoogleMeet",
+      "title": "Google Meet",
+      "hex": "#00897B",
+      "source": "https://about.google/brand-resource-center/logos-list/",
+      "origin": "simple-icons/googlemeet",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
+    "google-news": {
+      "name": "google-news",
+      "pascalName": "GoogleNews",
+      "title": "Google News",
+      "hex": "#174EA6",
+      "source": "https://partnermarketinghub.withgoogle.com/brands/google-news/",
+      "guidelines": "https://partnermarketinghub.withgoogle.com/brands/google-news/legal-and-trademarks/legal-requirements/",
+      "origin": "simple-icons/googlenews",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "google-pay": {
+      "name": "google-pay",
+      "pascalName": "GooglePay",
+      "title": "Google Pay",
+      "hex": "#4285F4",
+      "source": "https://pay.google.com/intl/en_us/about/",
+      "origin": "simple-icons/googlepay",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "harmonyos": {
+      "name": "harmonyos",
+      "pascalName": "Harmonyos",
+      "title": "HarmonyOS",
+      "hex": "#000000",
+      "source": "https://www.harmonyos.com",
+      "origin": "simple-icons/harmonyos",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "hbo": {
+      "name": "hbo",
+      "pascalName": "Hbo",
+      "title": "HBO",
+      "hex": "#000000",
+      "source": "https://www.hbo.com",
+      "origin": "simple-icons/hbo",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "honor": {
+      "name": "honor",
+      "pascalName": "Honor",
+      "title": "Honor",
+      "hex": "#000000",
+      "source": "https://www.hihonor.com",
+      "guidelines": "https://www.hihonor.com/global/brand-guideline11/basics/logo",
+      "origin": "simple-icons/honor",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "hp": {
+      "name": "hp",
+      "pascalName": "Hp",
+      "title": "HP",
+      "hex": "#0096D6",
+      "source": "https://brandcentral.hp.com/us/en/elements/hp-logo.html",
+      "guidelines": "https://brandcentral.hp.com/us/en/elements/hp-logo.html",
+      "origin": "simple-icons/hp",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "huawei": {
+      "name": "huawei",
+      "pascalName": "Huawei",
+      "title": "Huawei",
+      "hex": "#FF0000",
+      "source": "https://e.huawei.com/ph/material/partner/0a72728b864949c48b22106454352483",
+      "guidelines": "https://e.huawei.com/ph/material/partner/0a72728b864949c48b22106454352483",
+      "origin": "simple-icons/huawei",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "iheartradio": {
+      "name": "iheartradio",
+      "pascalName": "Iheartradio",
+      "title": "iHeartRadio",
+      "hex": "#C6002B",
+      "source": "https://brand.iheart.com/logo",
+      "guidelines": "https://brand.iheart.com/logo",
+      "origin": "simple-icons/iheartradio",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "instagram": {
+      "name": "instagram",
+      "pascalName": "Instagram",
+      "title": "Instagram",
+      "hex": "#FF0069",
+      "source": "https://about.meta.com/brand/resources/instagram",
+      "guidelines": "https://about.meta.com/brand/resources/instagram",
+      "origin": "simple-icons/instagram",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "intel": {
+      "name": "intel",
+      "pascalName": "Intel",
+      "title": "Intel",
+      "hex": "#0071C5",
+      "source": "https://www.intel.com/content/www/us/en/newsroom/resources/press-kits-intel-overview.html",
+      "origin": "simple-icons/intel",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "kakao-talk": {
+      "name": "kakao-talk",
+      "pascalName": "KakaoTalk",
+      "title": "KakaoTalk",
+      "hex": "#FFCD00",
+      "source": "https://commons.wikimedia.org/wiki/File:KakaoTalk_logo.svg",
+      "origin": "simple-icons/kakaotalk",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media",
+        "logos-messaging-community"
+      ]
+    },
+    "kick": {
+      "name": "kick",
+      "pascalName": "Kick",
+      "title": "Kick",
+      "hex": "#53FC19",
+      "source": "https://kick.com",
+      "origin": "simple-icons/kick",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming",
+        "logos-gaming-entertainment"
+      ]
+    },
+    "kuaishou": {
+      "name": "kuaishou",
+      "pascalName": "Kuaishou",
+      "title": "Kuaishou",
+      "hex": "#FF4906",
+      "source": "https://www.kuaishou.com/official/material-lib",
+      "guidelines": "https://www.kuaishou.com/official/material-lib",
+      "origin": "simple-icons/kuaishou",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-china-video-content"
+      ]
+    },
+    "kubernetes": {
+      "name": "kubernetes",
+      "pascalName": "Kubernetes",
+      "title": "Kubernetes",
+      "hex": "#326CE5",
+      "source": "https://github.com/kubernetes/kubernetes/tree/cac53883f4714452f3084a22e4be20d042a9df33/logo",
+      "origin": "simple-icons/kubernetes",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "lastfm": {
+      "name": "lastfm",
+      "pascalName": "Lastfm",
+      "title": "Last.fm",
+      "hex": "#D51007",
+      "source": "https://commons.wikimedia.org/wiki/File:Lastfm_logo.svg",
+      "origin": "simple-icons/lastdotfm",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "lenovo": {
+      "name": "lenovo",
+      "pascalName": "Lenovo",
+      "title": "Lenovo",
+      "hex": "#E2231A",
+      "source": "https://news.lenovo.com/press-kits/",
+      "origin": "simple-icons/lenovo",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "line": {
+      "name": "line",
+      "pascalName": "Line",
+      "title": "LINE",
+      "hex": "#00C300",
+      "source": "https://line.me/en/logo",
+      "guidelines": "https://line.me/en/logo",
+      "origin": "simple-icons/line",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media",
+        "logos-messaging-community"
+      ]
+    },
+    "mastercard": {
+      "name": "mastercard",
+      "pascalName": "Mastercard",
+      "title": "MasterCard",
+      "hex": "#EB001B",
+      "source": "https://www.mastercard.com/brandcenter/us/en/download-artwork.html",
+      "guidelines": "https://www.mastercard.com/brandcenter/us/en/brand-requirements/mastercard.html",
+      "origin": "simple-icons/mastercard",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "mastodon": {
+      "name": "mastodon",
+      "pascalName": "Mastodon",
+      "title": "Mastodon",
+      "hex": "#6364FF",
+      "source": "https://github.com/mastodon/mastodon/blob/7ccf7a73f1c47a8c03712c39f7c591e837cf6d08/app/javascript/images/logo-symbol-icon.svg",
+      "guidelines": "https://joinmastodon.org/branding",
+      "origin": "simple-icons/mastodon",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "max": {
+      "name": "max",
+      "pascalName": "Max",
+      "title": "Max",
+      "hex": "#525252",
+      "source": "https://cycling74.com",
+      "origin": "simple-icons/max",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "medium": {
+      "name": "medium",
+      "pascalName": "Medium",
+      "title": "Medium",
+      "hex": "#000000",
+      "source": "https://medium.design/logos-and-brand-guidelines-f1a01a733592",
+      "guidelines": "https://medium.design/logos-and-brand-guidelines-f1a01a733592",
+      "origin": "simple-icons/medium",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media",
+        "logos-news-publishing"
+      ]
+    },
+    "meituan": {
+      "name": "meituan",
+      "pascalName": "Meituan",
+      "title": "Meituan",
+      "hex": "#FFD100",
+      "source": "https://www.meituan.com/media",
+      "origin": "simple-icons/meituan",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "messenger": {
+      "name": "messenger",
+      "pascalName": "Messenger",
+      "title": "Messenger",
+      "hex": "#0866FF",
+      "source": "https://about.meta.com/brand/resources/facebook/messenger-icon",
+      "guidelines": "https://about.meta.com/brand/resources/facebook/messenger-icon",
+      "origin": "simple-icons/messenger",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
+    "meta": {
+      "name": "meta",
+      "pascalName": "Meta",
+      "title": "Meta",
+      "hex": "#0467DF",
+      "source": "https://www.meta.com",
+      "guidelines": "https://www.facebook.com/brand/resources/meta/company-brand",
+      "origin": "simple-icons/meta",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "miro": {
+      "name": "miro",
+      "pascalName": "Miro",
+      "title": "Miro",
+      "hex": "#050038",
+      "source": "https://miro.com",
+      "origin": "simple-icons/miro",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "mixcloud": {
+      "name": "mixcloud",
+      "pascalName": "Mixcloud",
+      "title": "Mixcloud",
+      "hex": "#5000FF",
+      "source": "https://www.mixcloud.com/about",
+      "guidelines": "https://www.mixcloud.com/about",
+      "origin": "simple-icons/mixcloud",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "naver": {
+      "name": "naver",
+      "pascalName": "Naver",
+      "title": "Naver",
+      "hex": "#03C75A",
+      "source": "https://developers.naver.com/docs/login/bi/bi.md",
+      "guidelines": "https://developers.naver.com/docs/login/bi/bi.md",
+      "origin": "simple-icons/naver",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media",
+        "logos-search-browser-portal"
+      ]
+    },
+    "netease-cloud-music": {
+      "name": "netease-cloud-music",
+      "pascalName": "NeteaseCloudMusic",
+      "title": "NetEase Cloud Music",
+      "hex": "#D43C33",
+      "source": "https://y.music.163.com/m",
+      "origin": "simple-icons/neteasecloudmusic",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-china-music-audio"
+      ]
+    },
+    "netflix": {
+      "name": "netflix",
+      "pascalName": "Netflix",
+      "title": "Netflix",
+      "hex": "#E50914",
+      "source": "https://brand.netflix.com/en/assets/logos",
+      "guidelines": "https://brand.netflix.com/en/assets/logos",
+      "origin": "simple-icons/netflix",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "netlify": {
+      "name": "netlify",
+      "pascalName": "Netlify",
+      "title": "Netlify",
+      "hex": "#00C7B7",
+      "source": "https://www.netlify.com/press/",
+      "guidelines": "https://www.netlify.com/press/",
+      "origin": "simple-icons/netlify",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "notion": {
+      "name": "notion",
+      "pascalName": "Notion",
+      "title": "Notion",
+      "hex": "#000000",
+      "source": "https://www.notion.so",
+      "origin": "simple-icons/notion",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "npm": {
+      "name": "npm",
+      "pascalName": "Npm",
+      "title": "npm",
+      "hex": "#CB3837",
+      "source": "https://www.npmjs.com",
+      "guidelines": "https://docs.npmjs.com/policies/logos-and-usage",
+      "origin": "simple-icons/npm",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "nvidia": {
+      "name": "nvidia",
+      "pascalName": "Nvidia",
+      "title": "NVIDIA",
+      "hex": "#76B900",
+      "source": "https://www.nvidia.com/en-us",
+      "origin": "simple-icons/nvidia",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "opera": {
+      "name": "opera",
+      "pascalName": "Opera",
+      "title": "Opera",
+      "hex": "#FF1B2D",
+      "source": "https://brand.opera.com/1472-2/opera-logos/",
+      "guidelines": "https://brand.opera.com",
+      "origin": "simple-icons/opera",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
+      ]
+    },
+    "oppo": {
+      "name": "oppo",
+      "pascalName": "Oppo",
+      "title": "OPPO",
+      "hex": "#2D683D",
+      "source": "https://www.figma.com/community/file/832815970641696814/OPPO-Media-Kit",
+      "guidelines": "https://www.oppo.com/en/terms/",
+      "origin": "simple-icons/oppo",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "pandora": {
+      "name": "pandora",
+      "pascalName": "Pandora",
+      "title": "Pandora",
+      "hex": "#224099",
+      "source": "https://www.pandoraforbrands.com",
+      "origin": "simple-icons/pandora",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "paramount-plus": {
+      "name": "paramount-plus",
+      "pascalName": "ParamountPlus",
+      "title": "Paramount+",
+      "hex": "#0064FF",
+      "source": "https://www.paramount.com/brand/paramount-plus",
+      "origin": "simple-icons/paramountplus",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "paypal": {
+      "name": "paypal",
+      "pascalName": "Paypal",
+      "title": "PayPal",
+      "hex": "#002991",
+      "source": "https://www.paypal.com/us",
+      "guidelines": "https://newsroom.paypal-corp.com/media-resources",
+      "origin": "simple-icons/paypal",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "perplexity": {
+      "name": "perplexity",
+      "pascalName": "Perplexity",
+      "title": "Perplexity",
+      "hex": "#1FB8CD",
+      "source": "https://www.perplexity.ai",
+      "origin": "simple-icons/perplexity",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "pinterest": {
+      "name": "pinterest",
+      "pascalName": "Pinterest",
+      "title": "Pinterest",
+      "hex": "#BD081C",
+      "source": "https://business.pinterest.com/en/brand-guidelines",
+      "guidelines": "https://business.pinterest.com/en/brand-guidelines",
+      "origin": "simple-icons/pinterest",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "playstation": {
+      "name": "playstation",
+      "pascalName": "Playstation",
+      "title": "PlayStation",
+      "hex": "#0070D1",
+      "source": "https://www.playstation.com/en-us/",
+      "origin": "simple-icons/playstation",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
+    "qq": {
+      "name": "qq",
+      "pascalName": "Qq",
+      "title": "QQ",
+      "hex": "#1EBAFC",
+      "source": "https://en.wikipedia.org/wiki/File:Tencent_QQ.svg",
+      "guidelines": "https://qq.design/brand/BrandDesign/Logo",
+      "origin": "simple-icons/qq",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-messaging-community"
+      ]
+    },
+    "qq-zone": {
+      "name": "qq-zone",
+      "pascalName": "QqZone",
+      "title": "Qzone",
+      "hex": "#FECE00",
+      "source": "https://qzone.qq.com",
+      "origin": "simple-icons/qzone",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "quora": {
+      "name": "quora",
+      "pascalName": "Quora",
+      "title": "Quora",
+      "hex": "#B92B27",
+      "source": "https://www.quora.com",
+      "origin": "simple-icons/quora",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "rakuten": {
+      "name": "rakuten",
+      "pascalName": "Rakuten",
+      "title": "Rakuten",
+      "hex": "#BF0000",
+      "source": "https://global.rakuten.com/corp/news/media",
+      "guidelines": "https://global.rakuten.com/corp/news/media",
+      "origin": "simple-icons/rakuten",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "reddit": {
+      "name": "reddit",
+      "pascalName": "Reddit",
+      "title": "Reddit",
+      "hex": "#FF4500",
+      "source": "https://www.redditinc.com/brand",
+      "guidelines": "https://www.redditinc.com/brand",
+      "origin": "simple-icons/reddit",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "replit": {
+      "name": "replit",
+      "pascalName": "Replit",
+      "title": "Replit",
+      "hex": "#F26207",
+      "source": "https://repl.it",
+      "origin": "simple-icons/replit",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "riot-games": {
+      "name": "riot-games",
+      "pascalName": "RiotGames",
+      "title": "Riot Games",
+      "hex": "#EB0029",
+      "source": "https://www.riotgames.com/en/press",
+      "origin": "simple-icons/riotgames",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
+    "roblox": {
+      "name": "roblox",
+      "pascalName": "Roblox",
+      "title": "Roblox",
+      "hex": "#000000",
+      "source": "https://www.roblox.com",
+      "guidelines": "https://en.help.roblox.com/hc/en-us/articles/115001708126-Roblox-Name-and-Logo-Community-Usage-Guidelines",
+      "origin": "simple-icons/roblox",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
+    "roku": {
+      "name": "roku",
+      "pascalName": "Roku",
+      "title": "Roku",
+      "hex": "#662D91",
+      "source": "https://www.roku.com",
+      "guidelines": "https://docs.roku.com/published/trademarkguidelines/en/ca",
+      "origin": "simple-icons/roku",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "safari": {
+      "name": "safari",
+      "pascalName": "Safari",
+      "title": "Safari",
+      "hex": "#006CFF",
+      "source": "https://apps.apple.com/us/app/safari/id1146562112",
+      "origin": "simple-icons/safari",
+      "aliases": [],
+      "categories": [
+        "logos-search-browser-portal"
+      ]
+    },
+    "samsung": {
+      "name": "samsung",
+      "pascalName": "Samsung",
+      "title": "Samsung",
+      "hex": "#1428A0",
+      "source": "https://www.samsung.com/us/about-us/brand-identity/logo/",
+      "guidelines": "https://www.samsung.com/us/about-us/brand-identity/logo/",
+      "origin": "simple-icons/samsung",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "shazam": {
+      "name": "shazam",
+      "pascalName": "Shazam",
+      "title": "Shazam",
+      "hex": "#0088FF",
+      "source": "https://shazam.com",
+      "origin": "simple-icons/shazam",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "shopee": {
+      "name": "shopee",
+      "pascalName": "Shopee",
+      "title": "Shopee",
+      "hex": "#EE4D2D",
+      "source": "https://shopee.com",
+      "origin": "simple-icons/shopee",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "shopify": {
+      "name": "shopify",
+      "pascalName": "Shopify",
+      "title": "Shopify",
+      "hex": "#7AB55C",
+      "source": "https://www.shopify.com/brand-assets",
+      "guidelines": "https://www.shopify.com/brand-assets",
+      "origin": "simple-icons/shopify",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "signal": {
+      "name": "signal",
+      "pascalName": "Signal",
+      "title": "Signal",
+      "hex": "#3B45FD",
+      "source": "https://signal.org/brand",
+      "guidelines": "https://signal.org/brand",
+      "origin": "simple-icons/signal",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
+    "sketch": {
+      "name": "sketch",
+      "pascalName": "Sketch",
+      "title": "Sketch",
+      "hex": "#F7B500",
+      "source": "https://www.sketch.com/about-us/#press",
+      "guidelines": "https://www.sketch.com/about-us/#press",
+      "origin": "simple-icons/sketch",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "snapchat": {
+      "name": "snapchat",
+      "pascalName": "Snapchat",
+      "title": "Snapchat",
+      "hex": "#FFFC00",
+      "source": "https://www.snapchat.com/brand-guidelines",
+      "guidelines": "https://www.snapchat.com/brand-guidelines",
+      "origin": "simple-icons/snapchat",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "sony": {
+      "name": "sony",
+      "pascalName": "Sony",
+      "title": "Sony",
+      "hex": "#FFFFFF",
+      "source": "https://www.sony.com",
+      "origin": "simple-icons/sony",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology"
+      ]
+    },
+    "soundcloud": {
+      "name": "soundcloud",
+      "pascalName": "Soundcloud",
+      "title": "SoundCloud",
+      "hex": "#FF5500",
+      "source": "https://press.soundcloud.com",
+      "origin": "simple-icons/soundcloud",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "spotify": {
+      "name": "spotify",
+      "pascalName": "Spotify",
+      "title": "Spotify",
+      "hex": "#1ED760",
+      "source": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo",
+      "guidelines": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo",
+      "origin": "simple-icons/spotify",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "stack-overflow": {
+      "name": "stack-overflow",
+      "pascalName": "StackOverflow",
+      "title": "Stack Overflow",
+      "hex": "#F58025",
+      "source": "https://stackoverflow.design/brand/logo/",
+      "guidelines": "https://stackoverflow.com/legal/trademark-guidance",
+      "origin": "simple-icons/stackoverflow",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "steam": {
+      "name": "steam",
+      "pascalName": "Steam",
+      "title": "Steam",
+      "hex": "#000000",
+      "source": "https://partner.steamgames.com/doc/marketing/branding",
+      "guidelines": "https://partner.steamgames.com/doc/marketing/branding",
+      "origin": "simple-icons/steam",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
+    "stripe": {
+      "name": "stripe",
+      "pascalName": "Stripe",
+      "title": "Stripe",
+      "hex": "#635BFF",
+      "source": "https://stripe.com/newsroom/information",
+      "origin": "simple-icons/stripe",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "substack": {
+      "name": "substack",
+      "pascalName": "Substack",
+      "title": "Substack",
+      "hex": "#FF6719",
+      "source": "https://on.substack.com",
+      "origin": "simple-icons/substack",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "supabase": {
+      "name": "supabase",
+      "pascalName": "Supabase",
+      "title": "Supabase",
+      "hex": "#3FCF8E",
+      "source": "https://github.com/supabase/supabase/blob/4031a7549f5d46da7bc79c01d56be4177dc7c114/packages/common/assets/images/supabase-logo-wordmark--light.svg",
+      "origin": "simple-icons/supabase",
+      "aliases": [],
+      "categories": [
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "taobao": {
+      "name": "taobao",
+      "pascalName": "Taobao",
+      "title": "Taobao",
+      "hex": "#E94F20",
+      "source": "https://www.alibabagroup.com/en/ir/reports",
+      "origin": "simple-icons/taobao",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-commerce-payments"
+      ]
+    },
+    "telegram": {
+      "name": "telegram",
+      "pascalName": "Telegram",
+      "title": "Telegram",
+      "hex": "#26A5E4",
+      "source": "https://telegram.org/tour/screenshots",
+      "origin": "simple-icons/telegram",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
+    "the-guardian": {
+      "name": "the-guardian",
+      "pascalName": "TheGuardian",
+      "title": "The Guardian",
+      "hex": "#052962",
+      "source": "https://www.theguardian.com/international",
+      "origin": "simple-icons/theguardian",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "threads": {
+      "name": "threads",
+      "pascalName": "Threads",
+      "title": "Threads",
+      "hex": "#000000",
+      "source": "https://www.meta.com/brand/resources/instagram/threads",
+      "guidelines": "https://www.meta.com/brand/resources/instagram/threads",
+      "origin": "simple-icons/threads",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "tidal": {
+      "name": "tidal",
+      "pascalName": "Tidal",
+      "title": "TIDAL",
+      "hex": "#000000",
+      "source": "https://tidal.com/press",
+      "origin": "simple-icons/tidal",
+      "aliases": [],
+      "categories": [
+        "logos-music-audio-podcast"
+      ]
+    },
+    "tiktok": {
+      "name": "tiktok",
+      "pascalName": "Tiktok",
+      "title": "TikTok",
+      "hex": "#000000",
+      "source": "https://tiktok.com",
+      "origin": "simple-icons/tiktok",
+      "aliases": [
+        "douyin"
+      ],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-china-video-content",
+        "logos-global-social-media"
+      ]
+    },
+    "tubi": {
+      "name": "tubi",
+      "pascalName": "Tubi",
+      "title": "Tubi",
+      "hex": "#7408FF",
+      "source": "https://gdpr.tubi.tv",
+      "origin": "simple-icons/tubi",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "tumblr": {
+      "name": "tumblr",
+      "pascalName": "Tumblr",
+      "title": "Tumblr",
+      "hex": "#36465D",
+      "source": "https://www.tumblr.com/logo",
+      "guidelines": "https://www.tumblr.com/logo",
+      "origin": "simple-icons/tumblr",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "twitch": {
+      "name": "twitch",
+      "pascalName": "Twitch",
+      "title": "Twitch",
+      "hex": "#9146FF",
+      "source": "https://brand.twitch.tv",
+      "guidelines": "https://brand.twitch.tv",
+      "origin": "simple-icons/twitch",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming",
+        "logos-gaming-entertainment"
+      ]
+    },
+    "ubisoft": {
+      "name": "ubisoft",
+      "pascalName": "Ubisoft",
+      "title": "Ubisoft",
+      "hex": "#000000",
+      "source": "https://www.ubisoft.com/en-US/company/overview.aspx",
+      "origin": "simple-icons/ubisoft",
+      "aliases": [],
+      "categories": [
+        "logos-gaming-entertainment"
+      ]
+    },
+    "vercel": {
+      "name": "vercel",
+      "pascalName": "Vercel",
+      "title": "Vercel",
+      "hex": "#000000",
+      "source": "https://vercel.com/geist/brands",
+      "guidelines": "https://vercel.com/geist/brands",
+      "origin": "simple-icons/vercel",
+      "aliases": [],
+      "categories": [
+        "logos-global-internet-technology",
+        "logos-cloud-dev-technology"
+      ]
+    },
+    "viber": {
+      "name": "viber",
+      "pascalName": "Viber",
+      "title": "Viber",
+      "hex": "#7360F2",
+      "source": "https://www.viber.com/brand-center",
+      "guidelines": "https://www.viber.com/brand-center",
+      "origin": "simple-icons/viber",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
+    "vimeo": {
+      "name": "vimeo",
+      "pascalName": "Vimeo",
+      "title": "Vimeo",
+      "hex": "#1AB7EA",
+      "source": "https://press.vimeo.com/brand-guidelines",
+      "guidelines": "https://press.vimeo.com/brand-guidelines",
+      "origin": "simple-icons/vimeo",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "visa": {
+      "name": "visa",
+      "pascalName": "Visa",
+      "title": "Visa",
+      "hex": "#1A1F71",
+      "source": "https://merchantsignageeu.visa.com/product.asp?dptID=696",
+      "origin": "simple-icons/visa",
+      "aliases": [],
+      "categories": [
+        "logos-commerce-payments"
+      ]
+    },
+    "vivo": {
+      "name": "vivo",
+      "pascalName": "Vivo",
+      "title": "vivo",
+      "hex": "#415FFF",
+      "source": "https://www.vivo.com",
+      "origin": "simple-icons/vivo",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "vk": {
+      "name": "vk",
+      "pascalName": "Vk",
+      "title": "VK",
+      "hex": "#0077FF",
+      "source": "https://vk.com/brand",
+      "guidelines": "https://vk.com/brand",
+      "origin": "simple-icons/vk",
+      "aliases": [],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "wechat": {
+      "name": "wechat",
+      "pascalName": "Wechat",
+      "title": "WeChat",
+      "hex": "#07C160",
+      "source": "https://wechat.design/tool/brand",
+      "guidelines": "https://wechat.design/brand/main-brand",
+      "origin": "simple-icons/wechat",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-messaging-community"
+      ]
+    },
+    "weibo": {
+      "name": "weibo",
+      "pascalName": "Weibo",
+      "title": "Sina Weibo",
+      "hex": "#E6162D",
+      "source": "https://en.wikipedia.org/wiki/Sina_Weibo",
+      "origin": "simple-icons/sinaweibo",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "whatsapp": {
+      "name": "whatsapp",
+      "pascalName": "Whatsapp",
+      "title": "WhatsApp",
+      "hex": "#25D366",
+      "source": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand",
+      "guidelines": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand",
+      "origin": "simple-icons/whatsapp",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    },
+    "wikipedia": {
+      "name": "wikipedia",
+      "pascalName": "Wikipedia",
+      "title": "Wikipedia",
+      "hex": "#000000",
+      "source": "https://commons.wikimedia.org/wiki/File:Wikipedia-logo-v2.svg",
+      "origin": "simple-icons/wikipedia",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "wordpress": {
+      "name": "wordpress",
+      "pascalName": "Wordpress",
+      "title": "WordPress",
+      "hex": "#21759B",
+      "source": "https://wordpress.org/about/logos",
+      "guidelines": "https://wordpressfoundation.org/trademark-policy",
+      "origin": "simple-icons/wordpress",
+      "aliases": [],
+      "categories": [
+        "logos-news-publishing"
+      ]
+    },
+    "x": {
+      "name": "x",
+      "pascalName": "X",
+      "title": "X",
+      "hex": "#000000",
+      "source": "https://x.com",
+      "guidelines": "https://about.x.com/en/who-we-are/brand-toolkit",
+      "origin": "simple-icons/x",
+      "aliases": [
+        "twitter"
+      ],
+      "categories": [
+        "logos-global-social-media"
+      ]
+    },
+    "xiaohongshu": {
+      "name": "xiaohongshu",
+      "pascalName": "Xiaohongshu",
+      "title": "Xiaohongshu",
+      "hex": "#FF2442",
+      "source": "https://pro.xiaohongshu.com",
+      "origin": "simple-icons/xiaohongshu",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-china-video-content"
+      ]
+    },
+    "xiaomi": {
+      "name": "xiaomi",
+      "pascalName": "Xiaomi",
+      "title": "Xiaomi",
+      "hex": "#FF6900",
+      "source": "https://www.mi.com/global",
+      "origin": "simple-icons/xiaomi",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "youtube": {
+      "name": "youtube",
+      "pascalName": "Youtube",
+      "title": "YouTube",
+      "hex": "#FF0000",
+      "source": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors",
+      "guidelines": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors",
+      "origin": "simple-icons/youtube",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "youtube-music": {
+      "name": "youtube-music",
+      "pascalName": "YoutubeMusic",
+      "title": "YouTube Music",
+      "hex": "#FF0000",
+      "source": "https://partnermarketinghub.withgoogle.com/#/brands",
+      "origin": "simple-icons/youtubemusic",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming",
+        "logos-music-audio-podcast"
+      ]
+    },
+    "youtube-shorts": {
+      "name": "youtube-shorts",
+      "pascalName": "YoutubeShorts",
+      "title": "YouTube Shorts",
+      "hex": "#FF0000",
+      "source": "https://www.youtube.com/shorts",
+      "origin": "simple-icons/youtubeshorts",
+      "aliases": [],
+      "categories": [
+        "logos-video-streaming"
+      ]
+    },
+    "zhihu": {
+      "name": "zhihu",
+      "pascalName": "Zhihu",
+      "title": "Zhihu",
+      "hex": "#0084FF",
+      "source": "https://www.zhihu.com",
+      "origin": "simple-icons/zhihu",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-china-video-content"
+      ]
+    },
+    "zoom": {
+      "name": "zoom",
+      "pascalName": "Zoom",
+      "title": "Zoom",
+      "hex": "#0B5CFF",
+      "source": "https://brand.zoom.us/media-library/",
+      "guidelines": "https://brand.zoom.us/usage-legal/",
+      "origin": "simple-icons/zoom",
+      "aliases": [],
+      "categories": [
+        "logos-messaging-community"
+      ]
+    }
+  }
+}
