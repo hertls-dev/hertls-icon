@@ -8,6 +8,8 @@
 // Doc names with no simple-icons entry (removed at the brand's request, or never added)
 // stay as planned placeholders until official SVGs are added to brands/ by hand. Logos taken
 // from an older simple-icons release count as hand-added (origin "simple-icons@<version>/<slug>").
+// Where a brand only publishes raster logos, its official PNG is machine-traced (potrace) into the
+// 24x24 path, never redrawn; such origins end in ", traced".
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -38,6 +40,8 @@ const ALIASES = {
   jianying: "capcut", // 剪映 uses the same glyph as CapCut
   "weibo-video": "weibo", // weibo.com/tv uses the Weibo logo
   "yahoo-news": "yahoo", // Yahoo News is the Yahoo wordmark plus "news"
+  "baidu-tieba": "tieba", // the doc lists 百度贴吧 under both names
+  "dragonfly-fm": "qingting-fm", // Dragonfly FM is 蜻蜓FM's English name
 };
 
 const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");

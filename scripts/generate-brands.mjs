@@ -10,13 +10,14 @@ import process from "node:process";
 const root = process.cwd();
 const catalogPath = path.join(root, "catalog", "brands.json");
 const outPath = path.join(root, "packages", "react", "src", "brands", "generated.ts");
-const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+// Brands are looked up by string key only, so names may start with a digit (360, 1688).
+const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const { brands } = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 const errors = [];
 const keys = new Map();
 const claim = (key, owner) => {
-  if (!NAME.test(key)) errors.push(`${owner}: "${key}" must be kebab-case starting with a letter`);
+  if (!NAME.test(key)) errors.push(`${owner}: "${key}" must be kebab-case`);
   if (keys.has(key)) errors.push(`${owner}: "${key}" is already used by ${keys.get(key)}`);
   keys.set(key, owner);
 };

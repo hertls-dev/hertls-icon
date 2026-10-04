@@ -1,6 +1,30 @@
 {
   "version": "0.1.0",
   "brands": {
+    "360": {
+      "name": "360",
+      "pascalName": "Qihoo360",
+      "title": "360",
+      "hex": "#00AB48",
+      "source": "https://www.360.cn/",
+      "origin": "official/360.cn (header logo png t110b9a9301e120c09383c1be76.png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "1688": {
+      "name": "1688",
+      "pascalName": "Alibaba1688",
+      "title": "1688",
+      "hex": "#FF5B00",
+      "source": "https://www.1688.com/",
+      "origin": "official/1688.com (alicdn O1CN01sOFnwY1GoS6wKJ8Ap svg, '1688' paths)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "acfun": {
       "name": "acfun",
       "pascalName": "Acfun",
@@ -299,6 +323,18 @@
         "logos-search-browser-portal"
       ]
     },
+    "baidu-maps": {
+      "name": "baidu-maps",
+      "pascalName": "BaiduMaps",
+      "title": "Baidu Maps",
+      "hex": "#DD0011",
+      "source": "https://map.baidu.com/",
+      "origin": "official/map.baidu.com (newlogo-new_3c175be.png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "bandcamp": {
       "name": "bandcamp",
       "pascalName": "Bandcamp",
@@ -487,6 +523,18 @@
       ],
       "categories": [
         "logos-design-creator-tools"
+      ]
+    },
+    "changba": {
+      "name": "changba",
+      "pascalName": "Changba",
+      "title": "Changba",
+      "hex": "#FF192A",
+      "source": "https://changba.com/",
+      "origin": "official/changba.com (res.cdn.changbaimg.com logo.png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-music-audio"
       ]
     },
     "chrome": {
@@ -824,6 +872,18 @@
         "logos-search-browser-portal"
       ]
     },
+    "eleme": {
+      "name": "eleme",
+      "pascalName": "Eleme",
+      "title": "Ele.me",
+      "hex": "#02B6FD",
+      "source": "https://en.wikipedia.org/wiki/File:Ele.me_logo.svg",
+      "origin": "wikimedia/Ele.me logo.svg (en.wikipedia, e mark)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "epic-games": {
       "name": "epic-games",
       "pascalName": "EpicGames",
@@ -883,6 +943,18 @@
       "source": "https://www.figma.com/using-the-figma-brand/",
       "guidelines": "https://www.figma.com/using-the-figma-brand/",
       "origin": "simple-icons/figma",
+      "aliases": [],
+      "categories": [
+        "logos-design-creator-tools"
+      ]
+    },
+    "final-cut-pro": {
+      "name": "final-cut-pro",
+      "pascalName": "FinalCutPro",
+      "title": "Final Cut Pro",
+      "hex": "#AA77FF",
+      "source": "https://www.apple.com/final-cut-pro/",
+      "origin": "official/apple.com (final-cut-pro icon_final_cut large_2x.png, traced)",
       "aliases": [],
       "categories": [
         "logos-design-creator-tools"
@@ -1259,6 +1331,30 @@
         "logos-cloud-dev-technology"
       ]
     },
+    "kugou": {
+      "name": "kugou",
+      "pascalName": "Kugou",
+      "title": "Kugou",
+      "hex": "#3282FB",
+      "source": "https://www.kugou.com/",
+      "origin": "official/kugou.com (common/images/icon_logo_v20.png app icon, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-music-audio"
+      ]
+    },
+    "kuwo": {
+      "name": "kuwo",
+      "pascalName": "Kuwo",
+      "title": "Kuwo",
+      "hex": "#FF6600",
+      "source": "https://www.kuwo.cn/",
+      "origin": "official/kuwo.cn (h5s.kuwo.cn logo.ce08bf7.png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-music-audio"
+      ]
+    },
     "lastfm": {
       "name": "lastfm",
       "pascalName": "Lastfm",
@@ -1333,6 +1429,18 @@
       "aliases": [],
       "categories": [
         "logos-global-social-media"
+      ]
+    },
+    "lizhi": {
+      "name": "lizhi",
+      "pascalName": "Lizhi",
+      "title": "Lizhi",
+      "hex": "#DD0055",
+      "source": "https://www.lizhi.fm/",
+      "origin": "official/lizhi.fm (assets/nav_lizhi.png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-music-audio"
       ]
     },
     "mango-tv": {
@@ -1448,6 +1556,42 @@
       "aliases": [],
       "categories": [
         "logos-global-internet-technology"
+      ]
+    },
+    "migu-music": {
+      "name": "migu-music",
+      "pascalName": "MiguMusic",
+      "title": "Migu Music",
+      "hex": "#FF0066",
+      "source": "https://music.migu.cn/",
+      "origin": "official/music.migu.cn (v5/static/png/logo-517fd150.png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-music-audio"
+      ]
+    },
+    "migu-video": {
+      "name": "migu-video",
+      "pascalName": "MiguVideo",
+      "title": "Migu Video",
+      "hex": "#DD0011",
+      "source": "https://www.miguvideo.com/",
+      "origin": "official/miguvideo.com (img.cmvideo.cn header logo png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
+      ]
+    },
+    "mijia": {
+      "name": "mijia",
+      "pascalName": "Mijia",
+      "title": "Mijia",
+      "hex": "#19C886",
+      "source": "https://home.mi.com/",
+      "origin": "official/home.mi.com (header logo png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
       ]
     },
     "minecraft": {
@@ -1789,6 +1933,18 @@
         "logos-video-streaming"
       ]
     },
+    "pptv": {
+      "name": "pptv",
+      "pascalName": "Pptv",
+      "title": "PPTV",
+      "hex": "#0A4A6D",
+      "source": "https://commons.wikimedia.org/wiki/File:PPTV_logo_2026.svg",
+      "origin": "wikimedia/PPTV logo 2026.svg",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
+      ]
+    },
     "premiere-pro": {
       "name": "premiere-pro",
       "pascalName": "PremierePro",
@@ -1827,6 +1983,20 @@
         "logos-design-creator-tools"
       ]
     },
+    "qingting-fm": {
+      "name": "qingting-fm",
+      "pascalName": "QingtingFm",
+      "title": "Qingting FM",
+      "hex": "#FF3333",
+      "source": "https://www.qingting.fm/",
+      "origin": "official/qingting.fm (pic.qtfm.cn qt-msite/logo@2x.png, traced)",
+      "aliases": [
+        "dragonfly-fm"
+      ],
+      "categories": [
+        "logos-china-music-audio"
+      ]
+    },
     "qq": {
       "name": "qq",
       "pascalName": "Qq",
@@ -1860,6 +2030,18 @@
       "hex": "#FECE00",
       "source": "https://qzone.qq.com",
       "origin": "simple-icons/qzone",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
+    "qunar": {
+      "name": "qunar",
+      "pascalName": "Qunar",
+      "title": "Qunar",
+      "hex": "#00C4F6",
+      "source": "https://www.qunar.com/",
+      "origin": "official/qunar.com (qimgs.qunarzz.com header logo png, traced)",
       "aliases": [],
       "categories": [
         "logos-china-internet-technology"
@@ -2140,6 +2322,18 @@
         "logos-china-music-audio"
       ]
     },
+    "sohu": {
+      "name": "sohu",
+      "pascalName": "Sohu",
+      "title": "Sohu",
+      "hex": "#FDD000",
+      "source": "https://www.sohu.com/",
+      "origin": "official/sohu.com (sohu-logo/logo-144.png app icon, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "sohu-video": {
       "name": "sohu-video",
       "pascalName": "SohuVideo",
@@ -2366,6 +2560,21 @@
         "logos-music-audio-podcast"
       ]
     },
+    "tieba": {
+      "name": "tieba",
+      "pascalName": "Tieba",
+      "title": "Baidu Tieba",
+      "hex": "#402E99",
+      "source": "https://www.baidu.com/",
+      "origin": "official/baidu.com (psstatic.cdn.bcebos.com superman/tieba_1788235284000.png app icon, traced)",
+      "aliases": [
+        "baidu-tieba"
+      ],
+      "categories": [
+        "logos-china-internet-technology",
+        "logos-china-video-content"
+      ]
+    },
     "tiktok": {
       "name": "tiktok",
       "pascalName": "Tiktok",
@@ -2550,6 +2759,18 @@
         "logos-messaging-community"
       ]
     },
+    "wechat-channels": {
+      "name": "wechat-channels",
+      "pascalName": "WechatChannels",
+      "title": "WeChat Channels",
+      "hex": "#FA9D3B",
+      "source": "https://channels.weixin.qq.com/",
+      "origin": "official/channels.weixin.qq.com (svg-sprite symbol icon-logo)",
+      "aliases": [],
+      "categories": [
+        "logos-china-video-content"
+      ]
+    },
     "wechat-pay": {
       "name": "wechat-pay",
       "pascalName": "WechatPay",
@@ -2680,6 +2901,18 @@
         "logos-gaming-entertainment"
       ]
     },
+    "xianyu": {
+      "name": "xianyu",
+      "pascalName": "Xianyu",
+      "title": "Xianyu",
+      "hex": "#FFE60F",
+      "source": "https://www.goofish.com/",
+      "origin": "official/goofish.com (apple-touch-icon TB19WObTNv1gK0jSZFFXXb0sXXa-144-144.png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
+      ]
+    },
     "xiaohongshu": {
       "name": "xiaohongshu",
       "pascalName": "Xiaohongshu",
@@ -2719,6 +2952,18 @@
         "logos-china-video-content"
       ]
     },
+    "ximalaya": {
+      "name": "ximalaya",
+      "pascalName": "Ximalaya",
+      "title": "Ximalaya",
+      "hex": "#FA2800",
+      "source": "https://m.ximalaya.com/",
+      "origin": "official/m.ximalaya.com (svg-sprite symbol icon-loto_top)",
+      "aliases": [],
+      "categories": [
+        "logos-china-music-audio"
+      ]
+    },
     "yahoo": {
       "name": "yahoo",
       "pascalName": "Yahoo",
@@ -2745,6 +2990,18 @@
       "aliases": [],
       "categories": [
         "logos-search-browser-portal"
+      ]
+    },
+    "youdao": {
+      "name": "youdao",
+      "pascalName": "Youdao",
+      "title": "Youdao",
+      "hex": "#FF0011",
+      "source": "https://www.youdao.com/",
+      "origin": "official/youdao.com (ydlunacommon-cdn header logo png, traced)",
+      "aliases": [],
+      "categories": [
+        "logos-china-internet-technology"
       ]
     },
     "youku": {
