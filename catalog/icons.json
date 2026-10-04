@@ -17673,32 +17673,6 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
-    "offboarding": {
-      "name": "offboarding",
-      "pascalName": "Offboarding",
-      "categories": [
-        "system-hr"
-      ],
-      "tags": [
-        "offboarding",
-        "resign",
-        "leave company",
-        "离职",
-        "离职办理",
-        "辞职"
-      ],
-      "aliases": [],
-      "weights": [
-        "thin",
-        "light",
-        "regular",
-        "bold",
-        "fill",
-        "duotone"
-      ],
-      "introducedIn": "0.1.0",
-      "deprecated": false
-    },
     "offer": {
       "name": "offer",
       "pascalName": "Offer",
@@ -17768,7 +17742,9 @@
         "新员工",
         "入职办理"
       ],
-      "aliases": [],
+      "aliases": [
+        "offboarding"
+      ],
       "weights": [
         "thin",
         "light",

@@ -582,10 +582,9 @@ export { NotificationDot, NotificationDot as NotificationDotIcon } from "./Notif
 export { NotificationError, NotificationError as NotificationErrorIcon } from "./NotificationError";
 export { NotificationWarning, NotificationWarning as NotificationWarningIcon } from "./NotificationWarning";
 export { NumberCard, NumberCard as NumberCardIcon, NumberCard as Stat, NumberCard as StatIcon } from "./NumberCard";
-export { Offboarding, Offboarding as OffboardingIcon } from "./Offboarding";
 export { Offer, Offer as OfferIcon } from "./Offer";
 export { Offline, Offline as OfflineIcon, Offline as WifiOff, Offline as WifiOffIcon } from "./Offline";
-export { Onboarding, Onboarding as OnboardingIcon } from "./Onboarding";
+export { Onboarding, Onboarding as OnboardingIcon, Onboarding as Offboarding, Onboarding as OffboardingIcon } from "./Onboarding";
 export { Online, Online as OnlineIcon, Online as Wifi, Online as WifiIcon } from "./Online";
 export { Opacity, Opacity as OpacityIcon } from "./Opacity";
 export { OperationLog, OperationLog as OperationLogIcon } from "./OperationLog";

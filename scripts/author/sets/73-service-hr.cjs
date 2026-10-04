@@ -155,7 +155,6 @@ const calendar = base("calendar");
 
 add(withBadge(base("mail"), "check", { name: "offer", tags: ["offer", "offer letter", "job offer", "录用通知", "发放offer", "录用"] }));
 add(withGlyph(user, IN, { name: "onboarding", tags: ["onboarding", "new hire", "join", "入职", "新员工", "入职办理"] }, 7));
-add(withGlyph(user, OUT, { name: "offboarding", tags: ["offboarding", "resign", "leave company", "离职", "离职办理", "辞职"] }, 7));
 // attendance: id card + clock (punch card); user + clock is already `guest`.
 add(withBadge(from(userSet, "id-card"), "clock", { name: "attendance", tags: ["attendance", "time tracking", "shift", "考勤", "出勤", "打卡记录"] }));
 add(withGlyph(clock, IN, { name: "clock-in", tags: ["clock in", "check in", "punch in", "上班打卡", "签到"] }, 7));
@@ -308,5 +307,6 @@ module.exports = {
     "user-search": ["recruitment"],
     // In / out differed only by a tiny arrow; one punch-clock icon covers both.
     "clock-in": ["clock-out"],
+    onboarding: ["offboarding"],
   },
 };
