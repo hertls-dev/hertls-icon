@@ -62,17 +62,8 @@ function customBadge(baseDef, { cx = 18, cy = 18, clip = 6.25, fillClip = 6, sec
   });
 }
 
-// ---------- opportunity (gem) ----------
-const GEM = rpolyD([[7, 4], [17, 4], [21, 9], [12, 20.5], [3, 9]], 1);
-const gemLines = [P.line(3.5, 9, 20.5, 9), P.poly([[8.75, 9], [12, 4.25], [15.25, 9]])];
-const gem = add({
-  name: "opportunity",
-  tags: ["opportunity", "gem", "value", "diamond", "商机", "机会", "钻石"],
-  stroke: [P.d(GEM), ...gemLines],
-  fill: (h) => h.sub(h.scaled(h.areaD(GEM), 1.08, h.pt(12, 11)), h.band(P.line(2, 9, 22, 9), 1.6), h.band(P.poly([[8.75, 9], [12, 3.75], [15.25, 9]]), 1.6)),
-  secondary: (h) => h.areaD(GEM),
-});
-add(withBadge(gem, "plus", { name: "opportunity-add", tags: ["add opportunity", "new opportunity", "新建商机", "添加商机"] }));
+// ---------- opportunity-add: the commerce brand gem (opportunity is an alias of brand) ----------
+add(withBadge(require("./70-commerce.cjs").defs.find((d) => d.name === "brand"), "plus", { name: "opportunity-add", tags: ["add opportunity", "new opportunity", "新建商机", "添加商机"] }));
 
 // ---------- deal (handshake) ----------
 {
@@ -430,6 +421,8 @@ const aliases = {
   "user-star": ["influencer"],
   // Same bolt as the workflow trigger.
   trigger: ["activation"],
+  // Same gem as brand.
+  brand: ["opportunity"],
 };
 
 module.exports = { defs, aliases };

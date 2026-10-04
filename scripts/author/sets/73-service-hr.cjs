@@ -159,7 +159,6 @@ add(withGlyph(user, OUT, { name: "offboarding", tags: ["offboarding", "resign", 
 // attendance: id card + clock (punch card); user + clock is already `guest`.
 add(withBadge(from(userSet, "id-card"), "clock", { name: "attendance", tags: ["attendance", "time tracking", "shift", "考勤", "出勤", "打卡记录"] }));
 add(withGlyph(clock, IN, { name: "clock-in", tags: ["clock in", "check in", "punch in", "上班打卡", "签到"] }, 7));
-add(withGlyph(clock, OUT, { name: "clock-out", tags: ["clock out", "check out", "punch out", "下班打卡", "签退"] }, 7));
 add(withGlyph(clock, MOON, { name: "overtime", tags: ["overtime", "extra hours", "night shift", "加班", "加班时长", "夜班"] }));
 add(withGlyph(calendar, OUT, { name: "leave", tags: ["leave", "time off", "absence", "请假", "休假", "缺勤"] }, 7));
 
@@ -307,5 +306,7 @@ module.exports = {
     agent: ["human-service"],
     "user-add": ["employee-add"],
     "user-search": ["recruitment"],
+    // In / out differed only by a tiny arrow; one punch-clock icon covers both.
+    "clock-in": ["clock-out"],
   },
 };

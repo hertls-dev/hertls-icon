@@ -327,17 +327,6 @@ const shedDef = (name, tags, inner, innerFill) =>
 // Promotion
 // ======================================================================
 {
-  const ticket = "M5 5h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5V7a2 2 0 0 1 2-2Z";
-  const dashes = [P.dot(15, 8), P.dot(15, 12), P.dot(15, 16)];
-  add({
-    name: "coupon",
-    tags: ["coupon", "voucher", "ticket", "优惠券", "代金券", "券"],
-    stroke: [P.d(ticket), ...dashes],
-    fill: (h) => h.sub(h.scaled(h.areaD(ticket), 1.08), [8, 12, 16].map((y) => h.disc(15, y, 1.15))),
-    secondary: (h) => h.areaD(ticket),
-  });
-}
-{
   const pts = [];
   for (let i = 0; i < 16; i++) {
     const r = i % 2 === 0 ? 9.75 : 7.9;
@@ -385,7 +374,8 @@ module.exports = {
     inventory: ["stock"],
     store: ["storefront", "shop"],
     "shopping-bag": ["shopping"],
-    coupon: ["voucher"],
+    // Same stub as the service ticket.
+    ticket: ["coupon", "voucher"],
     discount: ["promotion"],
     swap: ["exchange"],
   },

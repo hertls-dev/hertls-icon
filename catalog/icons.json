@@ -4833,6 +4833,7 @@
       "pascalName": "Brand",
       "categories": [
         "system-commerce",
+        "system-crm",
         "system-common-objects"
       ],
       "tags": [
@@ -4844,7 +4845,8 @@
         "精品"
       ],
       "aliases": [
-        "diamond"
+        "diamond",
+        "opportunity"
       ],
       "weights": [
         "thin",
@@ -6899,32 +6901,9 @@
         "上班打卡",
         "签到"
       ],
-      "aliases": [],
-      "weights": [
-        "thin",
-        "light",
-        "regular",
-        "bold",
-        "fill",
-        "duotone"
+      "aliases": [
+        "clock-out"
       ],
-      "introducedIn": "0.1.0",
-      "deprecated": false
-    },
-    "clock-out": {
-      "name": "clock-out",
-      "pascalName": "ClockOut",
-      "categories": [
-        "system-hr"
-      ],
-      "tags": [
-        "clock out",
-        "check out",
-        "punch out",
-        "下班打卡",
-        "签退"
-      ],
-      "aliases": [],
       "weights": [
         "thin",
         "light",
@@ -8506,36 +8485,6 @@
         "首都"
       ],
       "aliases": [],
-      "weights": [
-        "thin",
-        "light",
-        "regular",
-        "bold",
-        "fill",
-        "duotone"
-      ],
-      "introducedIn": "0.1.0",
-      "deprecated": false
-    },
-    "coupon": {
-      "name": "coupon",
-      "pascalName": "Coupon",
-      "categories": [
-        "system-commerce",
-        "system-marketing",
-        "system-billing-saas"
-      ],
-      "tags": [
-        "coupon",
-        "voucher",
-        "ticket",
-        "优惠券",
-        "代金券",
-        "券"
-      ],
-      "aliases": [
-        "voucher"
-      ],
       "weights": [
         "thin",
         "light",
@@ -17912,33 +17861,6 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
-    "opportunity": {
-      "name": "opportunity",
-      "pascalName": "Opportunity",
-      "categories": [
-        "system-crm"
-      ],
-      "tags": [
-        "opportunity",
-        "gem",
-        "value",
-        "diamond",
-        "商机",
-        "机会",
-        "钻石"
-      ],
-      "aliases": [],
-      "weights": [
-        "thin",
-        "light",
-        "regular",
-        "bold",
-        "fill",
-        "duotone"
-      ],
-      "introducedIn": "0.1.0",
-      "deprecated": false
-    },
     "opportunity-add": {
       "name": "opportunity-add",
       "pascalName": "OpportunityAdd",
@@ -26161,9 +26083,12 @@
       "name": "ticket",
       "pascalName": "Ticket",
       "categories": [
+        "system-commerce",
+        "system-marketing",
         "system-customer-service",
         "system-developer",
         "system-risk",
+        "system-billing-saas",
         "system-common-objects"
       ],
       "tags": [
@@ -26177,7 +26102,9 @@
       ],
       "aliases": [
         "case",
-        "issue"
+        "coupon",
+        "issue",
+        "voucher"
       ],
       "weights": [
         "thin",
