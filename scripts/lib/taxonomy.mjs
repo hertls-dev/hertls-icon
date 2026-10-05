@@ -11,7 +11,8 @@ export function parseSections(markdown, parent, heading = "## ", textBlocks = fa
     const title = block.split("\n", 1)[0].trim();
     const match = /^(\d+)\.\s+(.+)$/.exec(title);
     if (!match) continue;
-    const bullets = [...block.matchAll(/^- ([a-z0-9-]+)\s*$/gm)].map((m) => m[1]);
+    // "- home", or bilingual "- 主页 / `home`".
+    const bullets = [...block.matchAll(/^- (?:.* \/ `([a-z0-9-]+)`|([a-z0-9-]+))\s*$/gm)].map((m) => m[1] ?? m[2]);
     const listed = !textBlocks ? [] : [...block.matchAll(/```text\n([\s\S]*?)```/g)].flatMap((m) =>
       m[1].split("\n").map((s) => s.trim()).filter((s) => /^[a-z0-9][a-z0-9-]*$/.test(s)),
     );
@@ -22,11 +23,14 @@ export function parseSections(markdown, parent, heading = "## ", textBlocks = fa
     const text = match[2].trim();
     const cjk = [...text.matchAll(/[^\x00-\x7f]/g)].map((m) => m.index);
     const last = cjk.at(-1) ?? -1;
-    const [chinese, english] = !cjk.length
-      ? ["", text]
-      : text.slice(last + 1).trim()
-        ? [text.slice(0, last + 1).trim(), text.slice(last + 1).trim()]
-        : [text.slice(cjk[0]).trim(), text.slice(0, cjk[0]).trim()];
+    // "通用体育 / General Sports": the slash only separates the two halves.
+    const [chinese, english] = (
+      !cjk.length
+        ? ["", text]
+        : text.slice(last + 1).trim()
+          ? [text.slice(0, last + 1), text.slice(last + 1)]
+          : [text.slice(cjk[0]), text.slice(0, cjk[0])]
+    ).map((part) => part.trim().replace(/^\/\s*|\s*\/$/g, ""));
     const label = chinese ? `${english} ${chinese}` : english;
     // Ids are namespaced under the parent: "search-query" -> "system-search-query".
     const slug = english.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

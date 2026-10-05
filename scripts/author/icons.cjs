@@ -536,7 +536,7 @@ add({
 }
 
 // ======================================================================
-// System infrastructure (admin-icon-library §30 System)
+// System infrastructure (system-icon-library §30 System)
 // ======================================================================
 const HW = ["system", "devices"];
 /** Rounded polygon grown by `g` for fill silhouettes. */

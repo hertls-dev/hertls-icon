@@ -1,7 +1,8 @@
 // Derives top-level categories' sections from the plan docs and files each entry under the
 // sections that list it:
-//   system <- docs/admin-icon-library.md  ("## N. Title" sections + the series chapter), icons
+//   system <- docs/system-icon-library.md ("## N. Title" sections + the series chapter), icons
 //   media  <- docs/media-icon-library.md  ("## N. Title" sections listing ```text blocks), icons
+//   sports <- docs/sports-icon-library.md ("# N. Title" sections listing ```text blocks), icons
 //   logos  <- docs/brand-icon-library.md  ("### N. Title" sections), brands in catalog/brands.json
 // The section registry lives in catalog/icons.json for both.
 //
@@ -26,8 +27,9 @@ const brandCatalog = brandsRaw ? JSON.parse(brandsRaw) : { brands: {} };
 // Brand logos live apart from UI icons (x, signal and docker exist in both), so each tree only
 // files its own entries.
 const TREES = [
-  { parent: "system", doc: "docs/admin-icon-library.md", heading: "## ", series: true, entries: catalog.icons },
+  { parent: "system", doc: "docs/system-icon-library.md", heading: "## ", series: true, entries: catalog.icons },
   { parent: "media", doc: "docs/media-icon-library.md", heading: "## ", textBlocks: true, entries: catalog.icons },
+  { parent: "sports", doc: "docs/sports-icon-library.md", heading: "# ", textBlocks: true, entries: catalog.icons },
   { parent: "logos", doc: "docs/brand-icon-library.md", heading: "### ", entries: brandCatalog.brands },
 ];
 
