@@ -14,6 +14,7 @@ import {
   SoccerBallIcon,
   SquaresFourIcon,
   SunIcon,
+  TranslateIcon,
   type Icon as PhosphorIcon,
 } from "@phosphor-icons/react";
 import {
@@ -84,6 +85,7 @@ import { CategoryManager } from "@/components/category-manager";
 import type { NavItem } from "@/components/nav-main";
 import { IconCategoriesField } from "@/components/icon-categories-field";
 import { CAN_EDIT_CATALOG } from "@/lib/catalog-api";
+import { useI18n, type MessageKey } from "@/lib/i18n";
 import { BRANDS, BrandIcon, type BrandName } from "@hertls/icons-react";
 import {
   CATALOG_VERSION,
@@ -91,19 +93,21 @@ import {
   ALL_ENTRIES,
   CATEGORY_CHILDREN,
   ICONS,
+  isBrandSection,
   lookupFor,
+  zhName,
   type CategoryInfo,
   type IconEntry,
 } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
-const WEIGHT_KIND: Record<IconWeight, string> = {
-  thin: "stroke",
-  light: "stroke",
-  regular: "stroke",
-  bold: "stroke",
-  fill: "surface",
-  duotone: "two-tone",
+const WEIGHT_KIND: Record<IconWeight, MessageKey> = {
+  thin: "kind.stroke",
+  light: "kind.stroke",
+  regular: "kind.stroke",
+  bold: "kind.stroke",
+  fill: "kind.surface",
+  duotone: "kind.two-tone",
 };
 
 const STROKE_MIN = 0.5;
@@ -117,11 +121,6 @@ function isStrokeWeight(weight: IconWeight): weight is StrokeIconWeight {
 function clampStroke(value: number) {
   return Math.min(STROKE_MAX, Math.max(STROKE_MIN, Math.round(value * 100) / 100));
 }
-
-const WEIGHT_ITEMS = ICON_WEIGHTS.map((weight) => ({
-  value: weight,
-  label: weight[0].toUpperCase() + weight.slice(1),
-}));
 
 // 24 is the design grid; the rest are common UI sizes.
 const SIZE_ITEMS = [16, 20, 24, 32, 40, 48].map((px) => ({
@@ -172,6 +171,8 @@ interface IconSection {
   entries: SectionEntry[];
   /** Planned entries in the section (drawn or not), when it follows the plan doc. */
   planned?: number;
+  /** A brand-logo section: its names are logo keys. */
+  brand: boolean;
 }
 
 const CATEGORY_BY_ID = new Map(CATEGORIES.map((c) => [c.id, c]));
@@ -192,15 +193,20 @@ function sectionIdsFor(filter: string): string[] {
   return category && !category.parent ? expand(category) : [filter];
 }
 
-function sectionInfo(id: string): Omit<IconSection, "entries"> {
-  if (id === UNCATEGORIZED) return { id, label: "Uncategorized" };
+function sectionInfo(id: string, i18n: ReturnType<typeof useI18n>): Omit<IconSection, "entries" | "brand"> {
+  const { t, categoryLabel, categoryDescription } = i18n;
+  if (id === UNCATEGORIZED) return { id, label: t("category.uncategorized") };
   const category = CATEGORY_BY_ID.get(id);
   if (!category) return { id, label: id };
   // Icons filed on a parent itself (not in any of its sections).
   if (CATEGORY_CHILDREN.has(id)) {
-    return { id, label: `${category.label} · 其他`, description: "Not listed in any section" };
+    return {
+      id,
+      label: t("category.other", { label: categoryLabel(category) }),
+      description: t("category.otherDesc"),
+    };
   }
-  return { id, label: category.label, description: category.description };
+  return { id, label: categoryLabel(category), description: categoryDescription(category) };
 }
 
 // content.primary from the Figma bundle, per theme.
@@ -230,6 +236,8 @@ function useCopy() {
 }
 
 export default function App() {
+  const i18n = useI18n();
+  const { lang, setLang, t, categoryLabel } = i18n;
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(ALL_CATEGORIES);
@@ -267,7 +275,7 @@ export default function App() {
 
   const toNavItem = (c: CategoryInfo): NavItem => ({
     value: c.id,
-    label: c.label,
+    label: categoryLabel(c),
     count: categoryCounts.get(c.id) ?? 0,
     icon: c.parent === LOGOS ? brandSectionIcon(c) : categoryIcon(c.id),
     children: CATEGORY_CHILDREN.get(c.id)?.map((id) => toNavItem(CATEGORY_BY_ID.get(id)!)),
@@ -278,14 +286,14 @@ export default function App() {
   const categoryItems: NavItem[] = [
     {
       value: ALL_CATEGORIES,
-      label: "All icons",
+      label: t("category.all"),
       count: ALL_ENTRIES.length,
       icon: categoryIcon(ALL_CATEGORIES),
     },
     ...topLevel.filter((c) => c.id !== LOGOS).map(toNavItem),
     {
       value: UNCATEGORIZED,
-      label: "Uncategorized",
+      label: t("category.uncategorized"),
       count: ICONS.filter((icon) => icon.categories.length === 0).length,
       icon: categoryIcon(UNCATEGORIZED),
     },
@@ -303,10 +311,15 @@ export default function App() {
     : undefined;
 
   const sections = useMemo(() => {
-    const matches = ({ name, icon }: SectionEntry) =>
-      !deferredQuery || name.includes(deferredQuery) || Boolean(icon?.keywords.includes(deferredQuery));
     return sectionIdsFor(activeCategory.value)
       .map((id): IconSection => {
+        const brand = isBrandSection(id);
+        // Chinese names match in either language, so 搜索 finds search with the UI in English.
+        const matches = ({ name, icon }: SectionEntry) =>
+          !deferredQuery ||
+          name.includes(deferredQuery) ||
+          Boolean(zhName(name, brand)?.includes(deferredQuery)) ||
+          Boolean(icon?.keywords.includes(deferredQuery));
         const members = CATEGORY_BY_ID.get(id)?.members;
         // Plan-doc sections list their doc names in doc order; synonyms share one drawing.
         const entries: SectionEntry[] = members
@@ -315,17 +328,22 @@ export default function App() {
               id === UNCATEGORIZED ? icon.categories.length === 0 : icon.categories.includes(id),
             ).map((icon) => ({ name: icon.name, icon }));
         return {
-          ...sectionInfo(id),
+          ...sectionInfo(id, i18n),
           planned: members?.length,
+          brand,
           entries: entries.filter((entry) => entry.icon && matches(entry)),
         };
       })
       .filter((section) => section.entries.length > 0);
-  }, [activeCategory.value, deferredQuery]);
+  }, [activeCategory.value, deferredQuery, i18n]);
   const visibleCount = new Set(
     sections.flatMap((s) => s.entries.flatMap((entry) => entry.icon?.name ?? [])),
   ).size;
-  const categoryLabels = new Map(CATEGORIES.map((c) => [c.id, c.label]));
+  const selectedLabel =
+    (selected && lang === "zh"
+      ? zhName(selected.brand?.name ?? selected.name, Boolean(selected.brand))
+      : undefined) ?? selected?.pascalName;
+  const weightItems = ICON_WEIGHTS.map((option) => ({ value: option, label: t(`weight.${option}`) }));
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -396,13 +414,32 @@ export default function App() {
             variant="ghost"
             size="icon"
             onClick={toggleTheme}
-            aria-label="Toggle dark mode"
+            aria-label={t("theme.toggle")}
           />
         }
       >
         {theme === "dark" ? <SunIcon /> : <MoonIcon />}
       </TooltipTrigger>
-      <TooltipContent>{theme === "dark" ? "Light mode" : "Dark mode"}</TooltipContent>
+      <TooltipContent>{theme === "dark" ? t("theme.light") : t("theme.dark")}</TooltipContent>
+    </Tooltip>
+  );
+
+  // Shows the language it switches to; the tooltip spells it out in that language.
+  const languageToggle = (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="ghost"
+            onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+            aria-label={t("lang.toggle")}
+          />
+        }
+      >
+        <TranslateIcon data-icon="inline-start" />
+        <span className="min-w-5 text-center">{t("lang.short")}</span>
+      </TooltipTrigger>
+      <TooltipContent>{t("lang.switchTo")}</TooltipContent>
     </Tooltip>
   );
 
@@ -444,23 +481,26 @@ export default function App() {
             </BreadcrumbList>
           </Breadcrumb>
           <Badge variant="secondary" className="shrink-0 tabular-nums">
-            {visibleCount} {visibleCount === 1 ? "icon" : "icons"}
+            {t(visibleCount === 1 ? "count.icon" : "count.icons", { n: visibleCount })}
           </Badge>
-          <div className="ml-auto flex items-center gap-2">{themeToggle}</div>
+          <div className="ml-auto flex items-center gap-1">
+            {languageToggle}
+            {themeToggle}
+          </div>
         </header>
 
         {/* Container query, not viewport: the open sidebar eats 256px of the viewport. */}
         <div className="@container sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
           <div className="flex w-full flex-wrap items-center gap-2 px-4 py-3 sm:px-6 xl:px-12 @5xl:flex-nowrap @5xl:gap-4">
-            <InputGroup className="basis-full @5xl:min-w-40 @5xl:flex-1 @5xl:basis-auto">
+            <InputGroup className="basis-full @5xl:max-w-md @5xl:min-w-40 @5xl:flex-1 @5xl:basis-auto">
               <InputGroupAddon>
                 <MagnifyingGlassIcon />
               </InputGroupAddon>
               <InputGroupInput
                 ref={searchRef}
                 type="search"
-                placeholder="Search icons  ( / )"
-                aria-label="Search icons"
+                placeholder={t("search.placeholder")}
+                aria-label={t("search.label")}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
@@ -468,9 +508,9 @@ export default function App() {
 
             <ToggleGroup
               variant="segmented"
-              className="shrink-0 @max-5xl:hidden"
+              className="shrink-0 @max-5xl:hidden @5xl:ml-auto"
               spacing={0.5}
-              aria-label="Weight"
+              aria-label={t("weight.label")}
               value={[weight]}
               onValueChange={(value) => {
                 // Always keep one weight selected.
@@ -478,23 +518,23 @@ export default function App() {
               }}
             >
               {ICON_WEIGHTS.map((option) => (
-                <ToggleGroupItem key={option} value={option} className="capitalize">
-                  {option}
+                <ToggleGroupItem key={option} value={option}>
+                  {t(`weight.${option}`)}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
             {/* Six segments don't fit a narrow toolbar; the same choice as a select. */}
             <Select
-              items={WEIGHT_ITEMS}
+              items={weightItems}
               value={weight}
               onValueChange={(value) => value && setWeight(value as IconWeight)}
             >
-              <SelectTrigger aria-label="Weight" className="min-w-0 flex-1 @5xl:hidden">
+              <SelectTrigger aria-label={t("weight.label")} className="min-w-0 flex-1 @5xl:hidden">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  {WEIGHT_ITEMS.map((item) => (
+                  {weightItems.map((item) => (
                     <SelectItem key={item.value} value={item.value}>
                       {item.label}
                     </SelectItem>
@@ -505,7 +545,7 @@ export default function App() {
 
             <Field orientation="horizontal" className="w-auto shrink-0">
               <FieldLabel htmlFor="icon-size" className="shrink-0 font-normal text-muted-foreground">
-                Size
+                {t("size.label")}
               </FieldLabel>
               <Select
                 items={SIZE_ITEMS}
@@ -530,19 +570,19 @@ export default function App() {
             <Popover>
               <PopoverTrigger render={<Button variant="outline" className="shrink-0" />}>
                 <PaletteIcon data-icon="inline-start" />
-                <span className="max-sm:sr-only">Style</span>
+                <span className="max-sm:sr-only">{t("style.label")}</span>
               </PopoverTrigger>
               <PopoverContent align="end" className="w-72">
                 <PopoverHeader>
-                  <PopoverTitle>Style</PopoverTitle>
-                  <PopoverDescription>Applied to every icon in the grid.</PopoverDescription>
+                  <PopoverTitle>{t("style.label")}</PopoverTitle>
+                  <PopoverDescription>{t("style.description")}</PopoverDescription>
                 </PopoverHeader>
                 <FieldGroup className="gap-4">
                   <Field data-disabled={!strokeEnabled || undefined}>
-                    <FieldLabel htmlFor="stroke-width-input">Stroke width</FieldLabel>
+                    <FieldLabel htmlFor="stroke-width-input">{t("style.stroke")}</FieldLabel>
                     <div className="flex items-center gap-3">
                       <Slider
-                        aria-label="Stroke width"
+                        aria-label={t("style.stroke")}
                         min={STROKE_MIN}
                         max={STROKE_MAX}
                         step={STROKE_STEP}
@@ -579,7 +619,7 @@ export default function App() {
                           {strokeOverride !== null && strokeEnabled ? (
                             <InputGroupButton
                               size="icon-xs"
-                              aria-label="Reset to weight default"
+                              aria-label={t("style.strokeReset")}
                               onClick={() => {
                                 setStrokeDraft(null);
                                 setStrokeOverride(null);
@@ -596,14 +636,14 @@ export default function App() {
                     <FieldDescription>
                       {strokeEnabled
                         ? strokeOverride === null
-                          ? `${weight} default: ${DEFAULT_STROKE_WIDTH[weight]}px`
-                          : `Overrides ${weight} default (${DEFAULT_STROKE_WIDTH[weight]}px)`
-                        : "Fill and duotone are surface geometries; stroke width doesn't apply."}
+                          ? t("style.strokeDefault", { weight: t(`weight.${weight}`), px: DEFAULT_STROKE_WIDTH[weight] })
+                          : t("style.strokeOverride", { weight: t(`weight.${weight}`), px: DEFAULT_STROKE_WIDTH[weight] })
+                        : t("style.strokeNA")}
                     </FieldDescription>
                   </Field>
                   <Separator />
                   <Field orientation="horizontal">
-                    <FieldLabel htmlFor="icon-color">Primary</FieldLabel>
+                    <FieldLabel htmlFor="icon-color">{t("style.primary")}</FieldLabel>
                     <Input
                       id="icon-color"
                       type="color"
@@ -613,7 +653,7 @@ export default function App() {
                     />
                   </Field>
                   <Field orientation="horizontal">
-                    <FieldLabel htmlFor="icon-secondary">Secondary</FieldLabel>
+                    <FieldLabel htmlFor="icon-secondary">{t("style.secondary")}</FieldLabel>
                     <Input
                       id="icon-secondary"
                       type="color"
@@ -624,7 +664,7 @@ export default function App() {
                   </Field>
                   <Field orientation="horizontal">
                     <FieldLabel htmlFor="icon-secondary-opacity" className="shrink-0">
-                      Secondary opacity
+                      {t("style.secondaryOpacity")}
                     </FieldLabel>
                     <Slider
                       id="icon-secondary-opacity"
@@ -644,7 +684,7 @@ export default function App() {
                     </output>
                   </Field>
                   <Field orientation="horizontal">
-                    <FieldLabel htmlFor="icon-mirrored">Mirror</FieldLabel>
+                    <FieldLabel htmlFor="icon-mirrored">{t("style.mirror")}</FieldLabel>
                     <Switch id="icon-mirrored" checked={mirrored} onCheckedChange={setMirrored} />
                   </Field>
                 </FieldGroup>
@@ -661,8 +701,8 @@ export default function App() {
                 <EmptyMedia variant="icon">
                   <MagnifyingGlassIcon />
                 </EmptyMedia>
-                <EmptyTitle>No icons found</EmptyTitle>
-                <EmptyDescription>Try another keyword or category.</EmptyDescription>
+                <EmptyTitle>{t("empty.title")}</EmptyTitle>
+                <EmptyDescription>{t("empty.description")}</EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : (
@@ -693,7 +733,11 @@ export default function App() {
                   </div>
                   <Separator />
                   <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-3">
-                    {section.entries.map(({ name, icon }) => (
+                    {section.entries.map(({ name, icon }) => {
+                      const label = lang === "zh" ? (zhName(name, section.brand) ?? name) : name;
+                      const target = icon?.brand?.name ?? icon?.name;
+                      return (
+
                       // content-visibility skips layout/paint for off-screen tiles, so 1000+ icons stay cheap.
                       <li
                         key={name}
@@ -703,8 +747,9 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => setSelectedName(icon.name)}
-                            aria-label={name}
-                            title={name === (icon.brand?.name ?? icon.name) ? name : `${name} → ${icon.brand?.name ?? icon.name}`}
+                            aria-label={label}
+                            // The code name, and what it renders when the doc name is a synonym.
+                            title={name === target ? name : `${name} → ${target}`}
                             className={cn(
                               "flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-xl border bg-card p-2 text-card-foreground shadow-raised transition-colors outline-none hover:border-ring/40 hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
                               selected?.name === icon.name && "border-ring bg-selection",
@@ -714,12 +759,13 @@ export default function App() {
                               <icon.Component size={size} weight={weight} {...iconProps} />
                             </span>
                             <span className="w-full truncate text-center text-xs text-muted-foreground">
-                              {name}
+                              {label}
                             </span>
                           </button>
                         )}
                       </li>
-                    ))}
+                      );
+                    })}
                   </ul>
                 </section>
               ))}
@@ -734,10 +780,21 @@ export default function App() {
             <>
               {/* components.json Drawer: bordered header and footer, only the body scrolls. */}
               <SheetHeader className="border-b pr-14">
-                <SheetTitle className="truncate">{selected.pascalName}</SheetTitle>
+                <SheetTitle className="flex min-w-0 items-baseline gap-2">
+                  <span className="truncate">{selectedLabel}</span>
+                  {selectedLabel !== selected.pascalName && (
+                    <span className="truncate text-sm font-normal text-muted-foreground">
+                      {selected.pascalName}
+                    </span>
+                  )}
+                </SheetTitle>
                 <SheetDescription>
-                  {selected.categories.map((id) => categoryLabels.get(id) ?? id).join(" · ") ||
-                    "Uncategorized"}
+                  {selected.categories
+                    .map((id) => {
+                      const category = CATEGORY_BY_ID.get(id);
+                      return category ? categoryLabel(category) : id;
+                    })
+                    .join(" · ") || t("category.uncategorized")}
                 </SheetDescription>
               </SheetHeader>
 
@@ -752,7 +809,7 @@ export default function App() {
                       {(["original", "monochrome"] as const).map((mode) => (
                         <div key={mode} className="flex flex-col items-center gap-1 rounded-lg border py-3">
                           <BrandIcon name={selected.brand!.name as BrandName} mode={mode} size={32} />
-                          <span className="text-xs capitalize">{mode}</span>
+                          <span className="text-xs">{t(`brand.${mode}`)}</span>
                           <span className="text-xs text-muted-foreground">
                             {mode === "original" ? selected.brand!.hex : "currentColor"}
                           </span>
@@ -760,26 +817,26 @@ export default function App() {
                       ))}
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      Official mark from{" "}
+                      {t("brand.from")}
                       <a className="underline" href={selected.brand.source} target="_blank" rel="noreferrer">
-                        brand source
+                        {t("brand.source")}
                       </a>
                       {selected.brand.guidelines && (
                         <>
                           {" · "}
                           <a className="underline" href={selected.brand.guidelines} target="_blank" rel="noreferrer">
-                            usage guidelines
+                            {t("brand.guidelines")}
                           </a>
                         </>
                       )}
-                      . Don't recolour or reshape it; monochrome only where the brand allows.
+                      {t("brand.rules")}
                     </p>
                   </div>
                 ) : (
                   <ToggleGroup
                     variant="outline"
                     spacing={2}
-                    aria-label="Weight"
+                    aria-label={t("weight.label")}
                     className="grid w-full grid-cols-3"
                     value={[weight]}
                     onValueChange={(value) => {
@@ -790,7 +847,7 @@ export default function App() {
                       <ToggleGroupItem
                         key={option}
                         value={option}
-                        aria-label={option}
+                        aria-label={t(`weight.${option}`)}
                         className="h-auto flex-col gap-1 py-3"
                       >
                         {/* Toggle forces nested SVGs to size-4; this is a preview, so size it explicitly. */}
@@ -800,9 +857,9 @@ export default function App() {
                           className="size-8"
                           {...iconProps}
                         />
-                        <span className="text-xs capitalize">{option}</span>
+                        <span className="text-xs">{t(`weight.${option}`)}</span>
                         <span className="text-xs text-muted-foreground">
-                          {WEIGHT_KIND[option]}
+                          {t(WEIGHT_KIND[option])}
                         </span>
                       </ToggleGroupItem>
                     ))}
@@ -819,7 +876,7 @@ export default function App() {
 
                 {selected.aliases.length > 0 && (
                   <div className="flex flex-col gap-2">
-                    <span className="text-sm font-medium">Also exported as</span>
+                    <span className="text-sm font-medium">{t("detail.aliases")}</span>
                     <div className="flex flex-wrap gap-1.5">
                       {selected.aliases.map((alias) => (
                         <Badge key={alias} variant="outline" className="font-mono">
@@ -853,7 +910,7 @@ export default function App() {
                   ) : (
                     <CopyIcon data-icon="inline-start" />
                   )}
-                  Name
+                  {t("detail.copyName")}
                 </Button>
                 <Button className="flex-1" onClick={() => copy("jsx", snippet)}>
                   {copiedKey === "jsx" ? (
@@ -861,7 +918,7 @@ export default function App() {
                   ) : (
                     <CopyIcon data-icon="inline-start" />
                   )}
-                  Copy JSX
+                  {t("detail.copyJsx")}
                 </Button>
               </SheetFooter>
             </>

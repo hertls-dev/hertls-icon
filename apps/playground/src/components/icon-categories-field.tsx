@@ -11,6 +11,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { CAN_EDIT_CATALOG, saveCategories } from "@/lib/catalog-api";
+import { useI18n } from "@/lib/i18n";
 import type { CategoryInfo, IconEntry } from "@/lib/icons";
 
 /** Category assignment for one icon: checkboxes in dev, read-only badges in the static build. */
@@ -25,9 +26,10 @@ export function IconCategoriesField({
 }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { t, categoryLabel } = useI18n();
 
   if (!CAN_EDIT_CATALOG) {
-    const labels = new Map(categories.map((category) => [category.id, category.label]));
+    const labels = new Map(categories.map((category) => [category.id, categoryLabel(category)]));
     return (
       <div className="flex flex-wrap gap-1.5">
         {icon.categories.map((id) => (
@@ -68,7 +70,7 @@ export function IconCategoriesField({
           onCheckedChange={(checked) => void toggle(category.id, checked)}
         />
         <FieldLabel htmlFor={id} className="font-normal">
-          {category.label}
+          {categoryLabel(category)}
         </FieldLabel>
       </Field>
     );
@@ -77,7 +79,7 @@ export function IconCategoriesField({
   const topLevel = categories.filter((category) => !category.parent);
   return (
     <FieldSet>
-      <FieldLegend variant="label">Categories</FieldLegend>
+      <FieldLegend variant="label">{t("field.categories")}</FieldLegend>
       <FieldGroup data-slot="checkbox-group" className="grid grid-cols-2 gap-3">
         {topLevel.map(renderCheckbox)}
       </FieldGroup>
@@ -86,7 +88,7 @@ export function IconCategoriesField({
         if (!sections.length) return null;
         return (
           <FieldSet key={parent.id}>
-            <FieldLegend variant="label">{parent.label} · Sections</FieldLegend>
+            <FieldLegend variant="label">{t("field.sections", { label: categoryLabel(parent) })}</FieldLegend>
             <FieldGroup data-slot="checkbox-group" className="grid grid-cols-2 gap-3">
               {sections.map(renderCheckbox)}
             </FieldGroup>

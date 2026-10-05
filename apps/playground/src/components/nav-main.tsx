@@ -14,6 +14,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
+import { useI18n } from "@/lib/i18n";
 
 export interface NavItem {
   value: string;
@@ -39,6 +40,7 @@ export function NavMain({
   value: string;
   onSelect: (value: string) => void;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(
     () => new Set(items.filter((item) => containsValue(item, value)).map((item) => item.value)),
   );
@@ -95,7 +97,7 @@ export function NavMain({
                     render={<SidebarMenuAction className="aria-expanded:rotate-90" />}
                   >
                     <CaretRightIcon />
-                    <span className="sr-only">Toggle {item.label}</span>
+                    <span className="sr-only">{t("nav.toggle", { label: item.label })}</span>
                   </CollapsibleTrigger>
                   <CollapsibleContent>
                     <SidebarMenuSub>

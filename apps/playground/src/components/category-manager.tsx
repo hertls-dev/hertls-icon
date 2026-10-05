@@ -33,6 +33,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import { CATEGORY_ID_PATTERN, saveCategories } from "@/lib/catalog-api";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { CategoryInfo, IconEntry } from "@/lib/icons";
 
@@ -59,6 +60,7 @@ export function CategoryManager({
   const [editDraft, setEditDraft] = useState<Draft>({ label: "", description: "" });
   const [newDraft, setNewDraft] = useState(EMPTY_NEW);
   const [deleteTarget, setDeleteTarget] = useState<CategoryInfo | null>(null);
+  const { t } = useI18n();
 
   async function save(nextCategories: CategoryInfo[], nextIcons = icons) {
     setPending(true);
@@ -107,9 +109,9 @@ export function CategoryManager({
   const idError = !newId
     ? null
     : !CATEGORY_ID_PATTERN.test(newId)
-      ? "Use lowercase letters, numbers and single hyphens, e.g. outdoor-sports."
+      ? t("manager.idInvalid")
       : categories.some((category) => category.id === newId)
-        ? `"${newId}" already exists.`
+        ? t("manager.idTaken", { id: newId })
         : null;
   const canAdd = Boolean(newId && newDraft.label.trim() && !idError && !pending);
 
@@ -132,25 +134,25 @@ export function CategoryManager({
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Manage categories</DialogTitle>
+            <DialogTitle>{t("manager.title")}</DialogTitle>
             <DialogDescription>
-              Changes are validated and saved to{" "}
-              <code className="font-mono">catalog/icons.json</code>. Order here is the order in the
-              sidebar.
+              {t("manager.descBefore")}
+              <code className="font-mono">catalog/icons.json</code>
+              {t("manager.descAfter")}
             </DialogDescription>
           </DialogHeader>
 
           {error && (
             <Alert variant="destructive">
               <WarningCircleIcon />
-              <AlertTitle>Couldn't save</AlertTitle>
+              <AlertTitle>{t("manager.saveError")}</AlertTitle>
               <AlertDescription className="whitespace-pre-line">{error}</AlertDescription>
             </Alert>
           )}
 
           <ul
             className="-mx-1 flex max-h-[45svh] flex-col gap-2 overflow-y-auto px-1"
-            aria-label="Categories"
+            aria-label={t("field.categories")}
           >
             {categories.map((category, index) =>
               editingId === category.id ? (
@@ -164,7 +166,7 @@ export function CategoryManager({
                   >
                     <FieldGroup className="grid gap-3 sm:grid-cols-2">
                       <Field data-invalid={!editDraft.label.trim() || undefined}>
-                        <FieldLabel htmlFor={`edit-label-${category.id}`}>Label</FieldLabel>
+                        <FieldLabel htmlFor={`edit-label-${category.id}`}>{t("manager.label")}</FieldLabel>
                         <Input
                           id={`edit-label-${category.id}`}
                           autoFocus
@@ -176,7 +178,7 @@ export function CategoryManager({
                         />
                       </Field>
                       <Field>
-                        <FieldLabel htmlFor={`edit-desc-${category.id}`}>Description</FieldLabel>
+                        <FieldLabel htmlFor={`edit-desc-${category.id}`}>{t("manager.description")}</FieldLabel>
                         <Input
                           id={`edit-desc-${category.id}`}
                           value={editDraft.description}
@@ -195,11 +197,11 @@ export function CategoryManager({
                         variant="ghost"
                         onClick={() => setEditingId(null)}
                       >
-                        Cancel
+                        {t("manager.cancel")}
                       </Button>
                       <Button type="submit" disabled={pending || !editDraft.label.trim()}>
                         {pending && <Spinner data-icon="inline-start" />}
-                        Save
+                        {t("manager.save")}
                       </Button>
                     </div>
                   </form>
@@ -216,7 +218,7 @@ export function CategoryManager({
                     <Button
                       variant="ghost"
                       size="icon-xs"
-                      aria-label={`Move ${category.label} up`}
+                      aria-label={t("manager.moveUp", { label: category.label })}
                       disabled={pending || index === 0}
                       onClick={() => move(index, -1)}
                     >
@@ -225,7 +227,7 @@ export function CategoryManager({
                     <Button
                       variant="ghost"
                       size="icon-xs"
-                      aria-label={`Move ${category.label} down`}
+                      aria-label={t("manager.moveDown", { label: category.label })}
                       disabled={pending || index === categories.length - 1}
                       onClick={() => move(index, 1)}
                     >
@@ -249,7 +251,7 @@ export function CategoryManager({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={`Edit ${category.label}`}
+                    aria-label={t("manager.edit", { label: category.label })}
                     disabled={pending}
                     onClick={() => {
                       setEditingId(category.id);
@@ -264,7 +266,7 @@ export function CategoryManager({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={`Delete ${category.label}`}
+                    aria-label={t("manager.delete", { label: category.label })}
                     disabled={pending}
                     onClick={() => setDeleteTarget(category)}
                   >
@@ -292,7 +294,7 @@ export function CategoryManager({
                 {idError && <FieldError>{idError}</FieldError>}
               </Field>
               <Field>
-                <FieldLabel htmlFor="new-category-label">Label</FieldLabel>
+                <FieldLabel htmlFor="new-category-label">{t("manager.label")}</FieldLabel>
                 <Input
                   id="new-category-label"
                   placeholder="天气"
@@ -301,10 +303,10 @@ export function CategoryManager({
                 />
               </Field>
               <Field className="sm:col-span-2">
-                <FieldLabel htmlFor="new-category-desc">Description</FieldLabel>
+                <FieldLabel htmlFor="new-category-desc">{t("manager.description")}</FieldLabel>
                 <Input
                   id="new-category-desc"
-                  placeholder="Optional"
+                  placeholder={t("manager.optional")}
                   value={newDraft.description}
                   onChange={(event) =>
                     setNewDraft({ ...newDraft, description: event.target.value })
@@ -318,7 +320,7 @@ export function CategoryManager({
               ) : (
                 <PlusIcon data-icon="inline-start" />
               )}
-              Add category
+              {t("manager.add")}
             </Button>
           </form>
         </DialogContent>
@@ -330,22 +332,22 @@ export function CategoryManager({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete “{deleteTarget?.label}”?</AlertDialogTitle>
+            <AlertDialogTitle>{t("manager.deleteTitle", { label: deleteTarget?.label ?? "" })}</AlertDialogTitle>
             <AlertDialogDescription>
               {deleteTarget && (counts.get(deleteTarget.id) ?? 0) > 0
-                ? `${counts.get(deleteTarget.id)} icon(s) will be removed from this category. The icons themselves are kept.`
-                : "No icons use this category."}
+                ? t("manager.deleteUsed", { n: counts.get(deleteTarget.id) ?? 0 })
+                : t("manager.deleteUnused")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={pending}>{t("manager.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               disabled={pending}
               onClick={() => void confirmDelete()}
             >
               {pending && <Spinner data-icon="inline-start" />}
-              Delete
+              {t("manager.deleteConfirm")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

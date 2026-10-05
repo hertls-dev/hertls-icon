@@ -15,6 +15,7 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { useI18n } from "@/lib/i18n";
 
 /** sidebar-08 shell: brand header, collapsible categories, brand logos, secondary actions. */
 export function AppSidebar({
@@ -38,6 +39,7 @@ export function AppSidebar({
   onManage?: () => void;
 } & ComponentProps<typeof Sidebar>) {
   const { isMobile, setOpenMobile } = useSidebar();
+  const { t } = useI18n();
 
   function select(next: string) {
     onValueChange(next);
@@ -57,7 +59,7 @@ export function AppSidebar({
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-heading font-semibold">Hertls Icons</span>
                 <span className="truncate text-xs text-muted-foreground tabular-nums">
-                  v{version} · {iconCount} icons
+                  {t("header.meta", { version, n: iconCount })}
                 </span>
               </div>
             </SidebarMenuButton>
@@ -65,7 +67,7 @@ export function AppSidebar({
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain label="Icons" items={items} value={value} onSelect={select} />
+        <NavMain label={t("nav.icons")} items={items} value={value} onSelect={select} />
         {brands?.children?.length ? (
           <NavBrands
             label={brands.label}
@@ -78,7 +80,7 @@ export function AppSidebar({
         {onManage && (
           <NavSecondary
             className="mt-auto"
-            items={[{ title: "Manage categories", icon: <GearSixIcon />, onClick: onManage }]}
+            items={[{ title: t("nav.manage"), icon: <GearSixIcon />, onClick: onManage }]}
           />
         )}
       </SidebarContent>

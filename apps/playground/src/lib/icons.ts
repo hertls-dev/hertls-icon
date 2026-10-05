@@ -5,6 +5,15 @@ import { BrandIcon, type BrandName, type IconProps } from "@hertls/icons-react";
 
 import brandCatalog from "../../../../catalog/brands.json";
 import catalog from "../../../../catalog/icons.json";
+import zhNames from "../../../../catalog/names.zh.json";
+
+const ZH_ICONS = zhNames.icons as Record<string, string | undefined>;
+const ZH_BRANDS = zhNames.brands as Record<string, string | undefined>;
+
+/** Chinese display name of a tile; brand sections look names up as logos (x is both). */
+export function zhName(name: string, brand: boolean): string | undefined {
+  return (brand ? ZH_BRANDS : ZH_ICONS)[name];
+}
 
 export interface CategoryInfo {
   id: string;
@@ -79,6 +88,7 @@ export const ICONS: IconEntry[] = Object.values(catalog.icons)
           meta.name,
           ...meta.tags,
           ...meta.aliases,
+          ...[meta.name, ...meta.aliases].flatMap((key) => ZH_ICONS[key] ?? []),
           ...categories,
           ...categories.map((id) => registry[id]?.label ?? ""),
           ...parents.map((id) => registry[id]?.label ?? ""),
@@ -125,7 +135,7 @@ export const BRAND_ICONS: IconEntry[] = Object.values(brandCatalog.brands as Rec
       weights: [],
       deprecated: false,
       Component,
-      keywords: [meta.name, meta.title, ...meta.aliases, ...categories.map((id) => registry[id]?.label ?? "")]
+      keywords: [meta.name, meta.title, ...meta.aliases, ...[meta.name, ...meta.aliases].flatMap((key) => ZH_BRANDS[key] ?? []), ...categories.map((id) => registry[id]?.label ?? "")]
         .join(" ")
         .toLowerCase(),
       brand: { name: meta.name, title: meta.title, hex: meta.hex, source: meta.source, guidelines: meta.guidelines },
@@ -143,10 +153,13 @@ for (const entry of BRAND_ICONS) {
 /** UI icons and brand logos together (what "All icons" and the counts cover). */
 export const ALL_ENTRIES: IconEntry[] = [...ICONS, ...BRAND_ICONS];
 
+export function isBrandSection(sectionId: string) {
+  return (registry[sectionId]?.parent ?? sectionId) === "logos";
+}
+
 /** Brand sections resolve names against logos, everything else against UI icons. */
 export function lookupFor(sectionId: string) {
-  const root = registry[sectionId]?.parent ?? sectionId;
-  return root === "logos" ? BRAND_BY_KEY : ICON_BY_KEY;
+  return isBrandSection(sectionId) ? BRAND_BY_KEY : ICON_BY_KEY;
 }
 
 export const CATALOG_VERSION = catalog.version;
