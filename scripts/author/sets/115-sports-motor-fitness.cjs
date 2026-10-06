@@ -481,7 +481,7 @@ car("safety-car", ["safety car", "pace car", "yellow flag", "安全车", "领跑
     fill: (h) => h.sub(h.disc(12, 12, 10), h.band(P.circle(12, 12, 5), 1.75), lugs.map((d) => h.disc(d.x, d.y, 0.9))),
     secondary: (h) => h.sub(h.disc(12, 12, 9), h.disc(12, 12, 5)),
   });
-  const wrench = P.d("M13.75 10.25l4.4-4.4a2.75 2.75 0 0 1 3.35-3.35l-1.8 1.8.3 1.5 1.5.3 1.8-1.8a2.75 2.75 0 0 1-3.35 3.35l-4.4 4.4");
+  const wrench = tfPrim(P.d("M13.75 10.25l4.4-4.4a2.75 2.75 0 0 1 3.35-3.35l-1.8 1.8.3 1.5 1.5.3 1.8-1.8a2.75 2.75 0 0 1-3.35 3.35l-4.4 4.4"), matrix({ dx: -1, dy: 0.5 }));
   add({
     name: "pit-stop",
     tags: ["pit stop", "tire change", "pit crew", "进站", "换胎", "维修站"],

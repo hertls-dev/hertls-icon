@@ -730,7 +730,7 @@ make({
 
 // gear: chainring + rear cog wrapped by the chain
 {
-  const chain = "M11.55 4.6L20.52 8.3A4 4 0 0 1 20.52 15.7L11.55 19.4A8 8 0 1 1 11.55 4.6Z";
+  const chain = "M11.5 5L19.5 9A3 3 0 0 1 19.5 15L11.5 19A7.5 7.5 0 1 1 11.5 5Z";
   make({
     name: "bike-gear",
     tags: ["bike gear", "chainring", "sprocket", "cog", "drivetrain", "变速", "齿盘", "飞轮"],

@@ -488,7 +488,7 @@ make({
   tags: ["wireless mic", "handheld mic", "radio microphone", "无线麦克风", "手持话筒"],
   body: [P.circle(9.5, 8, 4.5), P.d(rpolyD([[7, 13.25], [12, 13.25], [10.75, 21.5], [8.25, 21.5]], 1))],
   inner: [P.line(5.5, 8, 13.5, 8)],
-  extra: [arc(9.5, 8, 8, -70, -20), arc(9.5, 8, 11.5, -60, -25)],
+  extra: [arc(9.5, 8, 6.5, -70, -20), arc(9.5, 8, 8.75, -50, -20)],
 });
 
 // Lights.
@@ -579,8 +579,8 @@ make({
 make({
   name: "cinema-screen",
   tags: ["cinema screen", "movie theater", "big screen", "影院银幕", "大银幕"],
-  body: [P.d("M3 4.5q9 2.5 18 0v10q-9-2.5-18 0Z")],
-  extra: [P.d("M4 20.5a2 2 0 0 1 4 0"), P.d("M10 20.5a2 2 0 0 1 4 0"), P.d("M16 20.5a2 2 0 0 1 4 0")],
+  body: [P.d("M3.5 4.5q8.5 2.5 17 0v10q-8.5-2.5-17 0Z")],
+  extra: [P.d("M4.5 20.5a1.75 1.75 0 0 1 3.5 0"), P.d("M10.25 20.5a1.75 1.75 0 0 1 3.5 0"), P.d("M16.5 20.5a1.75 1.75 0 0 1 3.5 0")],
 });
 make({
   name: "cast-screen",
@@ -632,7 +632,7 @@ make({
   name: "rotate-screen",
   tags: ["rotate screen", "auto rotate", "screen rotation", "旋转屏幕", "自动旋转"],
   body: [P.d(rrD(9, 5.5, 6, 13, 1.5, 45, 12, 12))],
-  extra: [arc(12, 12, 9.5, -80, -10), arrowHead(12, 12, 9.5, -10, 1, 2), arc(12, 12, 9.5, 100, 170), arrowHead(12, 12, 9.5, 170, 1, 2)],
+  extra: [arc(12, 12, 9, -80, -10), arrowHead(12, 12, 9, -10, 1, 1.8), arc(12, 12, 9, 100, 170), arrowHead(12, 12, 9, 170, 1, 1.8)],
 });
 {
   const rays = (r0, r1) => Array.from({ length: 8 }, (_, i) => {

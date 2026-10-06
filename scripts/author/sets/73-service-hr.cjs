@@ -166,6 +166,7 @@ add(withGlyph(calendar, OUT, { name: "leave", tags: ["leave", "time off", "absen
   const tilt = (d) => {
     const p = new H.paper.Path(d);
     p.rotate(-16, H.pt(12, 21));
+    p.translate(H.pt(0.25, 0));
     const out = p.getPathData(null, 2);
     p.remove();
     return out;

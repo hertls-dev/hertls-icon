@@ -2,8 +2,6 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   AppWindowIcon,
   ArrowCounterClockwiseIcon,
-  CheckIcon,
-  CopyIcon,
   DevicesIcon,
   HouseIcon,
   MagnifyingGlassIcon,
@@ -13,6 +11,7 @@ import {
   QuestionIcon,
   SoccerBallIcon,
   SquaresFourIcon,
+  StethoscopeIcon,
   SunIcon,
   TranslateIcon,
   type Icon as PhosphorIcon,
@@ -83,6 +82,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { AppSidebar } from "@/components/app-sidebar";
 import { CategoryManager } from "@/components/category-manager";
 import type { NavItem } from "@/components/nav-main";
+import { IconExportActions } from "@/components/icon-export-actions";
 import { IconCategoriesField } from "@/components/icon-categories-field";
 import { CAN_EDIT_CATALOG } from "@/lib/catalog-api";
 import { useI18n, type MessageKey } from "@/lib/i18n";
@@ -123,6 +123,9 @@ function clampStroke(value: number) {
 }
 
 // 24 is the design grid; the rest are common UI sizes.
+type Linecap = "butt" | "round" | "square";
+const LINECAPS: Linecap[] = ["butt", "round", "square"];
+
 const SIZE_ITEMS = [16, 20, 24, 32, 40, 48].map((px) => ({
   value: String(px),
   label: px === 24 ? "24px (1:1)" : `${px}px`,
@@ -144,6 +147,7 @@ const CATEGORY_ICONS: Record<string, PhosphorIcon> = {
   home: HouseIcon,
   media: PlayCircleIcon,
   devices: DevicesIcon,
+  medical: StethoscopeIcon,
   [UNCATEGORIZED]: QuestionIcon,
 };
 
@@ -176,6 +180,20 @@ interface IconSection {
 }
 
 const CATEGORY_BY_ID = new Map(CATEGORIES.map((c) => [c.id, c]));
+
+// Doc-driven taxonomies keep aliases as separately named public entries. Count only manifest
+// keys that currently resolve to a drawing, so an in-progress domain never advertises planned
+// icons as already available while complete domains still retain alias-aware counts.
+function availableManifestKeyCount(categoryId: string) {
+  const category = CATEGORY_BY_ID.get(categoryId);
+  const sectionIds = CATEGORY_CHILDREN.get(categoryId) ?? (category?.members ? [categoryId] : []);
+  if (!sectionIds.length) return undefined;
+  const names = sectionIds.flatMap((id) => {
+    const lookup = lookupFor(id);
+    return (CATEGORY_BY_ID.get(id)?.members ?? []).filter((name) => lookup.has(name));
+  });
+  return new Set(names).size;
+}
 
 /**
  * The content area is split into titled sections: a category with sections shows each of
@@ -223,18 +241,6 @@ function getInitialTheme(): Theme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function useCopy() {
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-  async function copy(key: string, text: string) {
-    await navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey((current) => (current === key ? null : current)), 1500);
-  }
-
-  return { copiedKey, copy };
-}
-
 export default function App() {
   const i18n = useI18n();
   const { lang, setLang, t, categoryLabel } = i18n;
@@ -244,6 +250,9 @@ export default function App() {
   const [weight, setWeight] = useState<IconWeight>("regular");
   // Icons are drawn on a 24x24 grid, so preview at 1:1 by default.
   const [size, setSize] = useState(24);
+  // The icons are drawn with round caps and joins; "butt" is shown as "none", and "square"
+  // also squares the corners (miter joins).
+  const [linecap, setLinecap] = useState<Linecap>("round");
   // null = use the weight's designed stroke width.
   const [strokeOverride, setStrokeOverride] = useState<number | null>(null);
   const [strokeDraft, setStrokeDraft] = useState<string | null>(null);
@@ -257,7 +266,6 @@ export default function App() {
   const [selectedName, setSelectedName] = useState<string | null>(null);
   const [managing, setManaging] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
-  const { copiedKey, copy } = useCopy();
 
   // Keep typing responsive while a large grid re-filters.
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
@@ -276,7 +284,7 @@ export default function App() {
   const toNavItem = (c: CategoryInfo): NavItem => ({
     value: c.id,
     label: categoryLabel(c),
-    count: categoryCounts.get(c.id) ?? 0,
+    count: availableManifestKeyCount(c.id) ?? categoryCounts.get(c.id) ?? 0,
     icon: c.parent === LOGOS ? brandSectionIcon(c) : categoryIcon(c.id),
     children: CATEGORY_CHILDREN.get(c.id)?.map((id) => toNavItem(CATEGORY_BY_ID.get(id)!)),
   });
@@ -318,7 +326,7 @@ export default function App() {
         const matches = ({ name, icon }: SectionEntry) =>
           !deferredQuery ||
           name.includes(deferredQuery) ||
-          Boolean(zhName(name, brand)?.includes(deferredQuery)) ||
+          Boolean(zhName(name, brand, id)?.includes(deferredQuery)) ||
           Boolean(icon?.keywords.includes(deferredQuery));
         const members = CATEGORY_BY_ID.get(id)?.members;
         // Plan-doc sections list their doc names in doc order; synonyms share one drawing.
@@ -336,14 +344,24 @@ export default function App() {
       })
       .filter((section) => section.entries.length > 0);
   }, [activeCategory.value, deferredQuery, i18n]);
+  const activeTree = activeParent ?? activeCategory.value;
+  const countManifestKeys = CATEGORY_CHILDREN.has(activeTree);
   const visibleCount = new Set(
-    sections.flatMap((s) => s.entries.flatMap((entry) => entry.icon?.name ?? [])),
+    sections.flatMap((section) =>
+      section.entries.flatMap((entry) =>
+        countManifestKeys ? entry.name : (entry.icon?.name ?? []),
+      ),
+    ),
   ).size;
+  const selectedSection = selected?.categories.find(
+    (id) => id.startsWith("devices-") || id.startsWith("medical-"),
+  );
   const selectedLabel =
     (selected && lang === "zh"
-      ? zhName(selected.brand?.name ?? selected.name, Boolean(selected.brand))
+      ? zhName(selected.brand?.name ?? selected.name, Boolean(selected.brand), selectedSection)
       : undefined) ?? selected?.pascalName;
   const weightItems = ICON_WEIGHTS.map((option) => ({ value: option, label: t(`weight.${option}`) }));
+  const linecapItems = LINECAPS.map((option) => ({ value: option, label: t(`cap.${option}`) }));
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -386,11 +404,17 @@ export default function App() {
     secondaryOpacity,
     mirrored,
     strokeWidth: strokeOverride ?? undefined,
+    strokeLinecap: linecap === "round" ? undefined : linecap,
+    strokeLinejoin: linecap === "square" ? ("miter" as const) : undefined,
   };
   const snippetProps = [
     `weight="${weight}"`,
     `size={${size}}`,
+    `color="${color}"`,
+    ...(mirrored ? ["mirrored"] : []),
     ...(strokeEnabled && strokeOverride !== null ? [`strokeWidth={${strokeOverride}}`] : []),
+    ...(weight !== "fill" && linecap !== "round" ? [`strokeLinecap="${linecap}"`] : []),
+    ...(weight !== "fill" && linecap === "square" ? [`strokeLinejoin="miter"`] : []),
     ...(weight === "duotone"
       ? [
           `secondaryColor="${secondaryColor}"`,
@@ -400,10 +424,13 @@ export default function App() {
         ]
       : []),
   ].join(" ");
+  const brandMonochrome = selected?.brand && [1, 3, 5].every(
+    (i) => parseInt(selected.brand!.hex.slice(i, i + 2), 16) < 0x30,
+  );
   const snippet = !selected
     ? ""
     : selected.brand
-      ? `import { BrandIcon } from "@hertls/icons-react";\n\n<BrandIcon name="${selected.brand.name}" size={${size}} />`
+      ? `import { BrandIcon } from "@hertls/icons-react";\n\n<BrandIcon name="${selected.brand.name}" size={${size}}${brandMonochrome ? ` mode="monochrome" color="${color}"` : ""} />`
       : `import { ${selected.pascalName} } from "@hertls/icons-react";\n\n<${selected.pascalName} ${snippetProps} />`;
 
   const themeToggle = (
@@ -457,8 +484,10 @@ export default function App() {
 
       {/* sidebar-08: the content sits in an inset card; it doesn't scroll on its own. */}
       <SidebarInset className="min-w-0">
-        {/* sidebar-08 header: trigger, divider, breadcrumb; actions on the right. */}
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4 sm:px-6">
+        {/* sidebar-08 header: trigger, divider, breadcrumb, the toolbar, actions on the right.
+            Container query, not viewport: the open sidebar eats 256px of the viewport. Below
+            88rem the toolbar drops to its own row under the breadcrumb. */}
+        <header className="@container sticky top-0 z-10 flex min-h-16 shrink-0 flex-wrap items-center gap-x-2 gap-y-3 border-b bg-background/95 px-4 py-3 backdrop-blur sm:px-6">
           <SidebarTrigger size="icon" className="-ml-2" />
           <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-auto" />
           <Breadcrumb className="min-w-0">
@@ -483,15 +512,7 @@ export default function App() {
           <Badge variant="secondary" className="shrink-0 tabular-nums">
             {t(visibleCount === 1 ? "count.icon" : "count.icons", { n: visibleCount })}
           </Badge>
-          <div className="ml-auto flex items-center gap-1">
-            {languageToggle}
-            {themeToggle}
-          </div>
-        </header>
-
-        {/* Container query, not viewport: the open sidebar eats 256px of the viewport. */}
-        <div className="@container sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-          <div className="flex w-full flex-wrap items-center gap-2 px-4 py-3 sm:px-6 xl:px-12 @5xl:flex-nowrap @5xl:gap-4">
+          <div className="order-last flex basis-full flex-wrap items-center gap-2 @5xl:flex-nowrap @5xl:gap-4 @[88rem]:order-none @[88rem]:ml-4 @[88rem]:flex-1 @[88rem]:basis-auto">
             <InputGroup className="basis-full @5xl:max-w-md @5xl:min-w-40 @5xl:flex-1 @5xl:basis-auto">
               <InputGroupAddon>
                 <MagnifyingGlassIcon />
@@ -559,6 +580,31 @@ export default function App() {
                   <SelectGroup>
                     {SIZE_ITEMS.map((item) => (
                       <SelectItem key={item.value} value={item.value} className="tabular-nums">
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+
+            <Field orientation="horizontal" className="w-auto shrink-0" data-disabled={weight === "fill" || undefined}>
+              <FieldLabel htmlFor="icon-linecap" className="shrink-0 font-normal text-muted-foreground">
+                {t("cap.label")}
+              </FieldLabel>
+              <Select
+                items={linecapItems}
+                value={linecap}
+                disabled={weight === "fill"}
+                onValueChange={(value) => value && setLinecap(value as Linecap)}
+              >
+                <SelectTrigger id="icon-linecap" className="w-24">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {linecapItems.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
                         {item.label}
                       </SelectItem>
                     ))}
@@ -691,7 +737,11 @@ export default function App() {
               </PopoverContent>
             </Popover>
           </div>
-        </div>
+          <div className="ml-auto flex items-center gap-1">
+            {languageToggle}
+            {themeToggle}
+          </div>
+        </header>
 
         {/* styles.json page grid offsets: 16 / 24 / 48. */}
         <div className="w-full flex-1 px-4 py-8 sm:px-6 xl:px-12">
@@ -734,7 +784,8 @@ export default function App() {
                   <Separator />
                   <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-3">
                     {section.entries.map(({ name, icon }) => {
-                      const label = lang === "zh" ? (zhName(name, section.brand) ?? name) : name;
+                      const label =
+                        lang === "zh" ? (zhName(name, section.brand, section.id) ?? name) : name;
                       const target = icon?.brand?.name ?? icon?.name;
                       return (
 
@@ -788,13 +839,18 @@ export default function App() {
                     </span>
                   )}
                 </SheetTitle>
-                <SheetDescription>
-                  {selected.categories
-                    .map((id) => {
-                      const category = CATEGORY_BY_ID.get(id);
-                      return category ? categoryLabel(category) : id;
-                    })
-                    .join(" · ") || t("category.uncategorized")}
+                <SheetDescription className="flex flex-col gap-1">
+                  <span className="font-mono text-xs text-foreground">
+                    {selected.brand?.name ?? selected.name}
+                  </span>
+                  <span>
+                    {selected.categories
+                      .map((id) => {
+                        const category = CATEGORY_BY_ID.get(id);
+                        return category ? categoryLabel(category) : id;
+                      })
+                      .join(" · ") || t("category.uncategorized")}
+                  </span>
                 </SheetDescription>
               </SheetHeader>
 
@@ -899,27 +955,13 @@ export default function App() {
 
               </div>
 
-              <SheetFooter className="flex-row border-t">
-                <Button
-                  variant="outline"
-                  className="flex-1"
-                  onClick={() => copy("name", selected.brand?.name ?? selected.pascalName)}
-                >
-                  {copiedKey === "name" ? (
-                    <CheckIcon data-icon="inline-start" />
-                  ) : (
-                    <CopyIcon data-icon="inline-start" />
-                  )}
-                  {t("detail.copyName")}
-                </Button>
-                <Button className="flex-1" onClick={() => copy("jsx", snippet)}>
-                  {copiedKey === "jsx" ? (
-                    <CheckIcon data-icon="inline-start" />
-                  ) : (
-                    <CopyIcon data-icon="inline-start" />
-                  )}
-                  {t("detail.copyJsx")}
-                </Button>
+              <SheetFooter className="border-t">
+                <IconExportActions
+                  key={selected.name}
+                  icon={selected}
+                  iconProps={{ ...iconProps, size, weight }}
+                  snippet={snippet}
+                />
               </SheetFooter>
             </>
           )}

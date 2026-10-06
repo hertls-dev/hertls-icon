@@ -276,11 +276,11 @@ const shellParts = () => {
   });
 }
 {
-  const parts = shellParts().map((p) => T(primD(p), { s: 0.62 }));
-  const lanes = [];
-  for (let x = 3; x <= 21; x += 4.5) lanes.push(P.dot(x, 3.5, 0.5), P.dot(x, 20.5, 0.5));
-  mk("rowing-race", ["rowing race", "regatta lane", "rowing regatta", "赛艇比赛", "划船比赛", "赛艇竞速"], [...parts, ...lanes], {
-    solid: [parts[0]],
+  const shell = shellParts();
+  const selected = [shell[0], shell[1], shell[2], shell[7], shell[8]].map((p) => T(primD(p), { s: 0.8 }));
+  const lanes = [4, 12, 20].flatMap((x) => [P.dot(x, 3.5, 0.5), P.dot(x, 20.5, 0.5)]);
+  mk("rowing-race", ["rowing race", "regatta lane", "rowing regatta", "赛艇比赛", "划船比赛", "赛艇竞速"], [...selected, ...lanes], {
+    solid: [selected[0]],
   });
 }
 {

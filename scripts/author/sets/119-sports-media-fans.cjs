@@ -645,7 +645,7 @@ add(
 {
   const podium = P.d(rpolyD([[3, 21], [3, 15], [9, 15], [9, 11], [15, 11], [15, 17], [21, 17], [21, 21]], 0.75));
   const dividers = [P.line(9, 15, 9, 21), P.line(15, 17, 15, 21)];
-  const heart = P.d(heartD(12, 4.6, 1));
+  const heart = P.d(heartD(12, 5.6, 0.9));
   add(
     mk("fan-ranking", ["fan ranking", "top fans", "fan leaderboard", "粉丝排行", "粉丝榜", "球迷排名"], {
       solid: [podium, heart],
@@ -878,15 +878,15 @@ add(
 );
 {
   const home = P.d(rpolyD([[3, 21], [3, 16.5], [6.5, 13.5], [10, 16.5], [10, 21]], 0.6));
-  const pin = P.d("M17.5 12.25s-4.25-3.85-4.25-7a4.25 4.25 0 0 1 8.5 0c0 3.15-4.25 7-4.25 7Z");
+  const pin = P.d("M17.5 12.75s-4.25-3.85-4.25-7a4.25 4.25 0 0 1 8.5 0c0 3.15-4.25 7-4.25 7Z");
   const trail = [P.dot(12.75, 19, 0.1), P.dot(15.25, 17.75, 0.1), P.dot(16.9, 15.5, 0.1)];
   add(
     mk("away-trip", ["away trip", "away game", "away match", "road trip", "客场之旅", "客场出行", "客场"], {
       solid: [home, pin],
-      knock: [P.circle(17.5, 5.25, 1.25)],
+      knock: [P.circle(17.5, 5.75, 1.25)],
       lines: trail,
       knockW: 1.3,
-      cut: (h) => h.disc(17.5, 5.25, 0.6),
+      cut: (h) => h.disc(17.5, 5.75, 0.6),
       sec: (h) => h.union(h.area(home), h.area(pin)),
     }),
   );

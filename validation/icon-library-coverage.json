@@ -1,0 +1,2259 @@
+{
+  "schema": "hertls/icon-library-coverage/v1",
+  "generated_at": "2026-10-06T04:46:09.793Z",
+  "catalog": {
+    "functional_icons": 5091,
+    "brand_logos": 244
+  },
+  "summary": {
+    "domains_total": 17,
+    "domains_complete": 6,
+    "active_complete": 6,
+    "planned_absent": 10,
+    "exact_regular_geometry_duplicate_groups": 16
+  },
+  "domains": [
+    {
+      "id": "system",
+      "label": "System & Product UI",
+      "priority": "ACTIVE",
+      "document": "docs/library-admin-icon.md",
+      "registered": true,
+      "section_count": 50,
+      "document_rows": 1671,
+      "unique_desired_keys": 1385,
+      "duplicate_rows": 286,
+      "implemented_direct": 994,
+      "implemented_alias": 391,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 994,
+      "react_components": 994,
+      "react_exports": 994,
+      "website_visible_keys": 1385,
+      "invalid_input": 0,
+      "website_visible_sections": 50,
+      "status": "COMPLETE",
+      "next_action": "none",
+      "problem_keys": [],
+      "coverage_percent": 100
+    },
+    {
+      "id": "media",
+      "label": "Media & Creative",
+      "priority": "ACTIVE",
+      "document": "docs/library-media-icon.md",
+      "registered": true,
+      "section_count": 50,
+      "document_rows": 1917,
+      "unique_desired_keys": 1815,
+      "duplicate_rows": 102,
+      "implemented_direct": 1397,
+      "implemented_alias": 418,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 1397,
+      "react_components": 1397,
+      "react_exports": 1397,
+      "website_visible_keys": 1815,
+      "invalid_input": 0,
+      "website_visible_sections": 50,
+      "status": "COMPLETE",
+      "next_action": "none",
+      "problem_keys": [],
+      "coverage_percent": 100
+    },
+    {
+      "id": "sports",
+      "label": "Sports & Fitness",
+      "priority": "ACTIVE",
+      "document": "docs/library-sports-icon.md",
+      "registered": true,
+      "section_count": 90,
+      "document_rows": 1688,
+      "unique_desired_keys": 1577,
+      "duplicate_rows": 111,
+      "implemented_direct": 1278,
+      "implemented_alias": 299,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 1278,
+      "react_components": 1278,
+      "react_exports": 1278,
+      "website_visible_keys": 1577,
+      "invalid_input": 0,
+      "website_visible_sections": 90,
+      "status": "COMPLETE",
+      "next_action": "none",
+      "problem_keys": [],
+      "coverage_percent": 100
+    },
+    {
+      "id": "home",
+      "label": "Home & Living",
+      "priority": "ACTIVE",
+      "document": "docs/library-home-icon.md",
+      "registered": true,
+      "section_count": 60,
+      "document_rows": 1780,
+      "unique_desired_keys": 1637,
+      "duplicate_rows": 143,
+      "implemented_direct": 1397,
+      "implemented_alias": 240,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 1397,
+      "react_components": 1397,
+      "react_exports": 1397,
+      "website_visible_keys": 1637,
+      "invalid_input": 0,
+      "website_visible_sections": 60,
+      "status": "COMPLETE",
+      "next_action": "none",
+      "problem_keys": [],
+      "coverage_percent": 100
+    },
+    {
+      "id": "industrial",
+      "label": "Industrial & Manufacturing",
+      "priority": "ACTIVE",
+      "document": "docs/library-industrial-equipment-icon.md",
+      "registered": true,
+      "section_count": 20,
+      "document_rows": 270,
+      "unique_desired_keys": 270,
+      "duplicate_rows": 0,
+      "implemented_direct": 256,
+      "implemented_alias": 14,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 256,
+      "react_components": 256,
+      "react_exports": 256,
+      "website_visible_keys": 270,
+      "invalid_input": 0,
+      "website_visible_sections": 20,
+      "status": "COMPLETE",
+      "next_action": "none",
+      "problem_keys": [],
+      "coverage_percent": 100
+    },
+    {
+      "id": "brands",
+      "label": "Brand Logos",
+      "priority": "ACTIVE",
+      "document": "docs/library-brand-icon.md",
+      "registered": true,
+      "section_count": 14,
+      "document_rows": 286,
+      "unique_desired_keys": 253,
+      "duplicate_rows": 33,
+      "implemented_direct": 244,
+      "implemented_alias": 9,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 253,
+      "invalid_input": 0,
+      "website_visible_sections": 14,
+      "status": "COMPLETE",
+      "next_action": "none",
+      "problem_keys": [],
+      "coverage_percent": 100
+    },
+    {
+      "id": "medical",
+      "label": "Medical & Healthcare",
+      "priority": "P0",
+      "document": "docs/library-medical-healthcare-icon.md",
+      "registered": true,
+      "section_count": 42,
+      "document_rows": 665,
+      "unique_desired_keys": 620,
+      "duplicate_rows": 45,
+      "implemented_direct": 196,
+      "implemented_alias": 17,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 407,
+      "naming_conflicts": 0,
+      "six_weight_complete": 196,
+      "react_components": 196,
+      "react_exports": 196,
+      "website_visible_keys": 213,
+      "invalid_input": 0,
+      "website_visible_sections": 31,
+      "status": "IMPLEMENTATION_PARTIAL",
+      "next_action": "author_missing",
+      "problem_keys": [
+        {
+          "key": "cardiology",
+          "status": "MISSING"
+        },
+        {
+          "key": "neurology",
+          "status": "MISSING"
+        },
+        {
+          "key": "oncology",
+          "status": "MISSING"
+        },
+        {
+          "key": "orthopedics",
+          "status": "MISSING"
+        },
+        {
+          "key": "pediatrics",
+          "status": "MISSING"
+        },
+        {
+          "key": "obstetrics",
+          "status": "MISSING"
+        },
+        {
+          "key": "gynecology",
+          "status": "MISSING"
+        },
+        {
+          "key": "dermatology",
+          "status": "MISSING"
+        },
+        {
+          "key": "ophthalmology",
+          "status": "MISSING"
+        },
+        {
+          "key": "ent-department",
+          "status": "MISSING"
+        },
+        {
+          "key": "dentistry",
+          "status": "MISSING"
+        },
+        {
+          "key": "psychiatry",
+          "status": "MISSING"
+        },
+        {
+          "key": "radiology-department",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgery-department",
+          "status": "MISSING"
+        },
+        {
+          "key": "emergency-department",
+          "status": "MISSING"
+        },
+        {
+          "key": "internal-medicine",
+          "status": "MISSING"
+        },
+        {
+          "key": "hospital-building",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-center",
+          "status": "MISSING"
+        },
+        {
+          "key": "emergency-room",
+          "status": "MISSING"
+        },
+        {
+          "key": "operating-room",
+          "status": "MISSING"
+        },
+        {
+          "key": "intensive-care-unit",
+          "status": "MISSING"
+        },
+        {
+          "key": "hospital-ward",
+          "status": "MISSING"
+        },
+        {
+          "key": "hospital-pharmacy",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-laboratory",
+          "status": "MISSING"
+        },
+        {
+          "key": "radiology-room",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-reception",
+          "status": "MISSING"
+        },
+        {
+          "key": "nurse-station",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-waiting-room",
+          "status": "MISSING"
+        },
+        {
+          "key": "isolation-room",
+          "status": "MISSING"
+        },
+        {
+          "key": "outpatient-clinic",
+          "status": "MISSING"
+        },
+        {
+          "key": "inpatient-department",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgeon",
+          "status": "MISSING"
+        },
+        {
+          "key": "dentist",
+          "status": "MISSING"
+        },
+        {
+          "key": "pharmacist",
+          "status": "MISSING"
+        },
+        {
+          "key": "paramedic",
+          "status": "MISSING"
+        },
+        {
+          "key": "therapist",
+          "status": "MISSING"
+        },
+        {
+          "key": "radiologist",
+          "status": "MISSING"
+        },
+        {
+          "key": "lab-technician",
+          "status": "MISSING"
+        },
+        {
+          "key": "midwife",
+          "status": "MISSING"
+        },
+        {
+          "key": "nutritionist",
+          "status": "MISSING"
+        },
+        {
+          "key": "psychologist",
+          "status": "MISSING"
+        },
+        {
+          "key": "veterinarian",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-assistant",
+          "status": "MISSING"
+        },
+        {
+          "key": "inpatient",
+          "status": "MISSING"
+        },
+        {
+          "key": "outpatient",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-bed",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-id",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-monitoring",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-transfer",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "care-plan",
+          "status": "MISSING"
+        },
+        {
+          "key": "bedside-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-discharge",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-admission",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-safety",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-education",
+          "status": "MISSING"
+        },
+        {
+          "key": "family-consultation",
+          "status": "MISSING"
+        },
+        {
+          "key": "cpr",
+          "status": "MISSING"
+        },
+        {
+          "key": "defibrillator",
+          "status": "MISSING"
+        },
+        {
+          "key": "rescue-breathing",
+          "status": "MISSING"
+        },
+        {
+          "key": "tourniquet",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-splint",
+          "status": "MISSING"
+        },
+        {
+          "key": "stretcher",
+          "status": "MISSING"
+        },
+        {
+          "key": "emergency-blanket",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-triage",
+          "status": "MISSING"
+        },
+        {
+          "key": "trauma-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "poison-control",
+          "status": "MISSING"
+        },
+        {
+          "key": "trauma-shears",
+          "status": "MISSING"
+        },
+        {
+          "key": "emergency-response-medical",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgery",
+          "status": "MISSING"
+        },
+        {
+          "key": "scalpel",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgical-scissors",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgical-forceps",
+          "status": "MISSING"
+        },
+        {
+          "key": "anesthesia",
+          "status": "MISSING"
+        },
+        {
+          "key": "anesthesia-mask",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgical-light",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgical-table",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgical-incision",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgical-sutures",
+          "status": "MISSING"
+        },
+        {
+          "key": "sterile-gloves",
+          "status": "MISSING"
+        },
+        {
+          "key": "surgical-drill",
+          "status": "MISSING"
+        },
+        {
+          "key": "laparoscopy",
+          "status": "MISSING"
+        },
+        {
+          "key": "organ-transplant",
+          "status": "MISSING"
+        },
+        {
+          "key": "postoperative-recovery",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-treatment",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "infusion",
+          "status": "MISSING"
+        },
+        {
+          "key": "injection",
+          "status": "MISSING"
+        },
+        {
+          "key": "intravenous-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "dialysis",
+          "status": "MISSING"
+        },
+        {
+          "key": "radiation-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "chemotherapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "oxygen-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "wound-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "physical-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "occupational-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "speech-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "respiratory-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "heat-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "cold-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "medication",
+          "status": "MISSING"
+        },
+        {
+          "key": "pill",
+          "status": "MISSING"
+        },
+        {
+          "key": "capsule",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-tablet",
+          "status": "MISSING"
+        },
+        {
+          "key": "prescription",
+          "status": "MISSING"
+        },
+        {
+          "key": "medicine-bottle",
+          "status": "MISSING"
+        },
+        {
+          "key": "blister-pack",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-dose",
+          "status": "MISSING"
+        },
+        {
+          "key": "dosage-schedule",
+          "status": "MISSING"
+        },
+        {
+          "key": "prescription-refill",
+          "status": "MISSING"
+        },
+        {
+          "key": "vaccine",
+          "status": "MISSING"
+        },
+        {
+          "key": "insulin",
+          "status": "MISSING"
+        },
+        {
+          "key": "inhaler",
+          "status": "MISSING"
+        },
+        {
+          "key": "eye-drops",
+          "status": "MISSING"
+        },
+        {
+          "key": "ointment",
+          "status": "MISSING"
+        },
+        {
+          "key": "antibiotic",
+          "status": "MISSING"
+        },
+        {
+          "key": "painkiller",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-thermometer",
+          "status": "MISSING"
+        },
+        {
+          "key": "sphygmomanometer",
+          "status": "MISSING"
+        },
+        {
+          "key": "pulse-oximeter",
+          "status": "MISSING"
+        },
+        {
+          "key": "glucometer",
+          "status": "MISSING"
+        },
+        {
+          "key": "ecg-monitor",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-monitor",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-ventilator",
+          "status": "MISSING"
+        },
+        {
+          "key": "infusion-pump",
+          "status": "MISSING"
+        },
+        {
+          "key": "syringe-pump",
+          "status": "MISSING"
+        },
+        {
+          "key": "dialysis-machine",
+          "status": "MISSING"
+        },
+        {
+          "key": "ultrasound-machine",
+          "status": "MISSING"
+        },
+        {
+          "key": "x-ray-machine",
+          "status": "MISSING"
+        },
+        {
+          "key": "mri-machine",
+          "status": "MISSING"
+        },
+        {
+          "key": "ct-scanner",
+          "status": "MISSING"
+        },
+        {
+          "key": "nebulizer",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-suction",
+          "status": "MISSING"
+        },
+        {
+          "key": "hospital-bed",
+          "status": "MISSING"
+        },
+        {
+          "key": "icu-bed",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-bedside-table",
+          "status": "MISSING"
+        },
+        {
+          "key": "nurse-call",
+          "status": "MISSING"
+        },
+        {
+          "key": "bed-rail",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-gown",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-meal-tray",
+          "status": "MISSING"
+        },
+        {
+          "key": "ward-round",
+          "status": "MISSING"
+        },
+        {
+          "key": "ward-number",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-isolation",
+          "status": "MISSING"
+        },
+        {
+          "key": "hospital-visitor",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-discharge",
+          "status": "MISSING"
+        },
+        {
+          "key": "bed-occupancy",
+          "status": "MISSING"
+        },
+        {
+          "key": "inpatient-chart",
+          "status": "MISSING"
+        },
+        {
+          "key": "ward-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-schedule",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-check-in",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-referral",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-follow-up",
+          "status": "MISSING"
+        },
+        {
+          "key": "teleconsultation",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-queue",
+          "status": "MISSING"
+        },
+        {
+          "key": "appointment-reminder-medical",
+          "status": "MISSING"
+        },
+        {
+          "key": "appointment-cancelled-medical",
+          "status": "MISSING"
+        },
+        {
+          "key": "prescription-renewal",
+          "status": "MISSING"
+        },
+        {
+          "key": "outpatient-record",
+          "status": "MISSING"
+        },
+        {
+          "key": "outpatient-payment",
+          "status": "MISSING"
+        },
+        {
+          "key": "outpatient-test",
+          "status": "MISSING"
+        },
+        {
+          "key": "pregnancy",
+          "status": "MISSING"
+        },
+        {
+          "key": "pregnant-person",
+          "status": "MISSING"
+        },
+        {
+          "key": "fetus",
+          "status": "MISSING"
+        },
+        {
+          "key": "prenatal-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "pregnancy-ultrasound",
+          "status": "MISSING"
+        },
+        {
+          "key": "childbirth",
+          "status": "MISSING"
+        },
+        {
+          "key": "labor-delivery",
+          "status": "MISSING"
+        },
+        {
+          "key": "maternity-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "breastfeeding",
+          "status": "MISSING"
+        },
+        {
+          "key": "fertility",
+          "status": "MISSING"
+        },
+        {
+          "key": "contraception",
+          "status": "MISSING"
+        },
+        {
+          "key": "menstrual-cycle",
+          "status": "MISSING"
+        },
+        {
+          "key": "sperm",
+          "status": "MISSING"
+        },
+        {
+          "key": "embryo",
+          "status": "MISSING"
+        },
+        {
+          "key": "newborn",
+          "status": "MISSING"
+        },
+        {
+          "key": "postpartum-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "pediatrician",
+          "status": "MISSING"
+        },
+        {
+          "key": "pediatric-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "child-vaccine",
+          "status": "MISSING"
+        },
+        {
+          "key": "growth-chart",
+          "status": "MISSING"
+        },
+        {
+          "key": "baby-weight",
+          "status": "MISSING"
+        },
+        {
+          "key": "baby-temperature",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-incubator",
+          "status": "MISSING"
+        },
+        {
+          "key": "neonatal-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "child-development",
+          "status": "MISSING"
+        },
+        {
+          "key": "pediatric-medication",
+          "status": "MISSING"
+        },
+        {
+          "key": "pediatric-bed",
+          "status": "MISSING"
+        },
+        {
+          "key": "senior-person",
+          "status": "MISSING"
+        },
+        {
+          "key": "geriatric-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "walking-cane",
+          "status": "MISSING"
+        },
+        {
+          "key": "hearing-aid",
+          "status": "MISSING"
+        },
+        {
+          "key": "dentures",
+          "status": "MISSING"
+        },
+        {
+          "key": "memory-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "fall-risk",
+          "status": "MISSING"
+        },
+        {
+          "key": "home-medical-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "medication-reminder",
+          "status": "MISSING"
+        },
+        {
+          "key": "mobility-aid",
+          "status": "MISSING"
+        },
+        {
+          "key": "senior-checkup",
+          "status": "MISSING"
+        },
+        {
+          "key": "long-term-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "nursing-home",
+          "status": "MISSING"
+        },
+        {
+          "key": "tooth",
+          "status": "MISSING"
+        },
+        {
+          "key": "teeth",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-check",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-cleaning",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-drill",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-mirror",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-chair",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-x-ray",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-braces",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-implant",
+          "status": "MISSING"
+        },
+        {
+          "key": "tooth-extraction",
+          "status": "MISSING"
+        },
+        {
+          "key": "root-canal",
+          "status": "MISSING"
+        },
+        {
+          "key": "dental-cavity",
+          "status": "MISSING"
+        },
+        {
+          "key": "gum",
+          "status": "MISSING"
+        },
+        {
+          "key": "mouth",
+          "status": "MISSING"
+        },
+        {
+          "key": "eye-test",
+          "status": "MISSING"
+        },
+        {
+          "key": "eyeglasses",
+          "status": "MISSING"
+        },
+        {
+          "key": "contact-lens",
+          "status": "MISSING"
+        },
+        {
+          "key": "retina",
+          "status": "MISSING"
+        },
+        {
+          "key": "cataract",
+          "status": "MISSING"
+        },
+        {
+          "key": "glaucoma",
+          "status": "MISSING"
+        },
+        {
+          "key": "blindness",
+          "status": "MISSING"
+        },
+        {
+          "key": "low-vision",
+          "status": "MISSING"
+        },
+        {
+          "key": "color-blindness",
+          "status": "MISSING"
+        },
+        {
+          "key": "visual-field-test",
+          "status": "MISSING"
+        },
+        {
+          "key": "slit-lamp",
+          "status": "MISSING"
+        },
+        {
+          "key": "eye-pressure",
+          "status": "MISSING"
+        },
+        {
+          "key": "ear",
+          "status": "MISSING"
+        },
+        {
+          "key": "hearing",
+          "status": "MISSING"
+        },
+        {
+          "key": "hearing-test",
+          "status": "MISSING"
+        },
+        {
+          "key": "cochlear-implant",
+          "status": "MISSING"
+        },
+        {
+          "key": "otoscope",
+          "status": "MISSING"
+        },
+        {
+          "key": "human-nose",
+          "status": "MISSING"
+        },
+        {
+          "key": "sinus",
+          "status": "MISSING"
+        },
+        {
+          "key": "throat",
+          "status": "MISSING"
+        },
+        {
+          "key": "tonsils",
+          "status": "MISSING"
+        },
+        {
+          "key": "voice-health",
+          "status": "MISSING"
+        },
+        {
+          "key": "sense-of-smell",
+          "status": "MISSING"
+        },
+        {
+          "key": "ear-infection",
+          "status": "MISSING"
+        },
+        {
+          "key": "tinnitus",
+          "status": "MISSING"
+        },
+        {
+          "key": "vertigo",
+          "status": "MISSING"
+        },
+        {
+          "key": "nasal-congestion",
+          "status": "MISSING"
+        },
+        {
+          "key": "mental-health",
+          "status": "MISSING"
+        },
+        {
+          "key": "psychology",
+          "status": "MISSING"
+        },
+        {
+          "key": "therapy-session",
+          "status": "MISSING"
+        },
+        {
+          "key": "counseling",
+          "status": "MISSING"
+        },
+        {
+          "key": "panic-attack",
+          "status": "MISSING"
+        },
+        {
+          "key": "mood",
+          "status": "MISSING"
+        },
+        {
+          "key": "sleep-disorder",
+          "status": "MISSING"
+        },
+        {
+          "key": "addiction",
+          "status": "MISSING"
+        },
+        {
+          "key": "crisis-support",
+          "status": "MISSING"
+        },
+        {
+          "key": "mental-health-hotline",
+          "status": "MISSING"
+        },
+        {
+          "key": "exercise-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "prosthetic-limb",
+          "status": "MISSING"
+        },
+        {
+          "key": "orthotic",
+          "status": "MISSING"
+        },
+        {
+          "key": "crutches",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-parallel-bars",
+          "status": "MISSING"
+        },
+        {
+          "key": "gait-training",
+          "status": "MISSING"
+        },
+        {
+          "key": "balance-training",
+          "status": "MISSING"
+        },
+        {
+          "key": "range-of-motion",
+          "status": "MISSING"
+        },
+        {
+          "key": "rehabilitation-plan",
+          "status": "MISSING"
+        },
+        {
+          "key": "functional-assessment",
+          "status": "MISSING"
+        },
+        {
+          "key": "wheelchair-user",
+          "status": "MISSING"
+        },
+        {
+          "key": "braille",
+          "status": "MISSING"
+        },
+        {
+          "key": "prosthetic-arm",
+          "status": "MISSING"
+        },
+        {
+          "key": "prosthetic-leg",
+          "status": "MISSING"
+        },
+        {
+          "key": "service-dog",
+          "status": "MISSING"
+        },
+        {
+          "key": "communication-board",
+          "status": "MISSING"
+        },
+        {
+          "key": "accessible-healthcare",
+          "status": "MISSING"
+        },
+        {
+          "key": "diet",
+          "status": "MISSING"
+        },
+        {
+          "key": "vitamin",
+          "status": "MISSING"
+        },
+        {
+          "key": "mineral",
+          "status": "MISSING"
+        },
+        {
+          "key": "dietary-fiber",
+          "status": "MISSING"
+        },
+        {
+          "key": "dietary-restriction",
+          "status": "MISSING"
+        },
+        {
+          "key": "feeding-tube",
+          "status": "MISSING"
+        },
+        {
+          "key": "clinical-nutrition",
+          "status": "MISSING"
+        },
+        {
+          "key": "wellness",
+          "status": "MISSING"
+        },
+        {
+          "key": "preventive-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "vaccination",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-screening",
+          "status": "MISSING"
+        },
+        {
+          "key": "stress-management",
+          "status": "MISSING"
+        },
+        {
+          "key": "smoking-cessation",
+          "status": "MISSING"
+        },
+        {
+          "key": "healthy-diet",
+          "status": "MISSING"
+        },
+        {
+          "key": "sun-protection",
+          "status": "MISSING"
+        },
+        {
+          "key": "handwashing",
+          "status": "MISSING"
+        },
+        {
+          "key": "annual-checkup",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-goal",
+          "status": "MISSING"
+        },
+        {
+          "key": "wellness-reminder",
+          "status": "MISSING"
+        },
+        {
+          "key": "infection-control",
+          "status": "MISSING"
+        },
+        {
+          "key": "hand-sanitizer",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-mask",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-gloves",
+          "status": "MISSING"
+        },
+        {
+          "key": "quarantine",
+          "status": "MISSING"
+        },
+        {
+          "key": "disinfection",
+          "status": "MISSING"
+        },
+        {
+          "key": "sterilization",
+          "status": "MISSING"
+        },
+        {
+          "key": "biohazard",
+          "status": "MISSING"
+        },
+        {
+          "key": "sharps-container",
+          "status": "MISSING"
+        },
+        {
+          "key": "contact-precautions",
+          "status": "MISSING"
+        },
+        {
+          "key": "droplet-precautions",
+          "status": "MISSING"
+        },
+        {
+          "key": "airborne-precautions",
+          "status": "MISSING"
+        },
+        {
+          "key": "infection-protection",
+          "status": "MISSING"
+        },
+        {
+          "key": "public-health",
+          "status": "MISSING"
+        },
+        {
+          "key": "epidemiology",
+          "status": "MISSING"
+        },
+        {
+          "key": "disease-outbreak",
+          "status": "MISSING"
+        },
+        {
+          "key": "disease-surveillance",
+          "status": "MISSING"
+        },
+        {
+          "key": "vaccination-campaign",
+          "status": "MISSING"
+        },
+        {
+          "key": "community-health",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-education",
+          "status": "MISSING"
+        },
+        {
+          "key": "sanitation",
+          "status": "MISSING"
+        },
+        {
+          "key": "clean-water-health",
+          "status": "MISSING"
+        },
+        {
+          "key": "maternal-child-health",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-emergency-preparedness",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-statistics",
+          "status": "MISSING"
+        },
+        {
+          "key": "contact-tracing",
+          "status": "MISSING"
+        },
+        {
+          "key": "population-screening",
+          "status": "MISSING"
+        },
+        {
+          "key": "public-health-supplies",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-policy",
+          "status": "MISSING"
+        },
+        {
+          "key": "telemedicine",
+          "status": "MISSING"
+        },
+        {
+          "key": "video-consultation",
+          "status": "MISSING"
+        },
+        {
+          "key": "remote-patient-monitoring",
+          "status": "MISSING"
+        },
+        {
+          "key": "digital-health",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-app",
+          "status": "MISSING"
+        },
+        {
+          "key": "online-pharmacy",
+          "status": "MISSING"
+        },
+        {
+          "key": "e-prescription",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-wearable",
+          "status": "MISSING"
+        },
+        {
+          "key": "connected-medical-device",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-chat",
+          "status": "MISSING"
+        },
+        {
+          "key": "tele-icu",
+          "status": "MISSING"
+        },
+        {
+          "key": "remote-diagnosis",
+          "status": "MISSING"
+        },
+        {
+          "key": "home-health-monitoring",
+          "status": "MISSING"
+        },
+        {
+          "key": "remote-follow-up",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-data-sync",
+          "status": "MISSING"
+        },
+        {
+          "key": "remote-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "electronic-health-record",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-chart",
+          "status": "MISSING"
+        },
+        {
+          "key": "clinical-note",
+          "status": "MISSING"
+        },
+        {
+          "key": "prescription-record",
+          "status": "MISSING"
+        },
+        {
+          "key": "lab-report",
+          "status": "MISSING"
+        },
+        {
+          "key": "imaging-report",
+          "status": "MISSING"
+        },
+        {
+          "key": "discharge-summary",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-consent",
+          "status": "MISSING"
+        },
+        {
+          "key": "allergy-record",
+          "status": "MISSING"
+        },
+        {
+          "key": "medication-list",
+          "status": "MISSING"
+        },
+        {
+          "key": "diagnosis-code",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-data",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-record-share",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-privacy",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-insurance",
+          "status": "MISSING"
+        },
+        {
+          "key": "insurance-card",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-claim",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-bill",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-invoice",
+          "status": "MISSING"
+        },
+        {
+          "key": "copay",
+          "status": "MISSING"
+        },
+        {
+          "key": "deductible",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-reimbursement",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-preauthorization",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-coverage",
+          "status": "MISSING"
+        },
+        {
+          "key": "health-benefit",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-billing-code",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-payment",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-cost-estimate",
+          "status": "MISSING"
+        },
+        {
+          "key": "claim-denied",
+          "status": "MISSING"
+        },
+        {
+          "key": "claim-approved",
+          "status": "MISSING"
+        },
+        {
+          "key": "dna",
+          "status": "MISSING"
+        },
+        {
+          "key": "gene",
+          "status": "MISSING"
+        },
+        {
+          "key": "genome",
+          "status": "MISSING"
+        },
+        {
+          "key": "chromosome",
+          "status": "MISSING"
+        },
+        {
+          "key": "genetic-test",
+          "status": "MISSING"
+        },
+        {
+          "key": "gene-sequencing",
+          "status": "MISSING"
+        },
+        {
+          "key": "stem-cell",
+          "status": "MISSING"
+        },
+        {
+          "key": "molecule",
+          "status": "MISSING"
+        },
+        {
+          "key": "biotechnology",
+          "status": "MISSING"
+        },
+        {
+          "key": "gene-therapy",
+          "status": "MISSING"
+        },
+        {
+          "key": "crispr",
+          "status": "MISSING"
+        },
+        {
+          "key": "biomarker",
+          "status": "MISSING"
+        },
+        {
+          "key": "bioinformatics",
+          "status": "MISSING"
+        },
+        {
+          "key": "cell-culture",
+          "status": "MISSING"
+        },
+        {
+          "key": "veterinary-care",
+          "status": "MISSING"
+        },
+        {
+          "key": "animal-hospital",
+          "status": "MISSING"
+        },
+        {
+          "key": "pet-vaccine",
+          "status": "MISSING"
+        },
+        {
+          "key": "pet-medication",
+          "status": "MISSING"
+        },
+        {
+          "key": "animal-x-ray",
+          "status": "MISSING"
+        },
+        {
+          "key": "animal-surgery",
+          "status": "MISSING"
+        },
+        {
+          "key": "livestock-health",
+          "status": "MISSING"
+        },
+        {
+          "key": "pet-checkup",
+          "status": "MISSING"
+        },
+        {
+          "key": "animal-laboratory",
+          "status": "MISSING"
+        },
+        {
+          "key": "veterinary-record",
+          "status": "MISSING"
+        },
+        {
+          "key": "animal-emergency",
+          "status": "MISSING"
+        },
+        {
+          "key": "animal-stethoscope",
+          "status": "MISSING"
+        },
+        {
+          "key": "animal-care-medical",
+          "status": "MISSING"
+        },
+        {
+          "key": "veterinary-pharmacy",
+          "status": "MISSING"
+        },
+        {
+          "key": "animal-rehabilitation",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-alert",
+          "status": "MISSING"
+        },
+        {
+          "key": "critical-patient",
+          "status": "MISSING"
+        },
+        {
+          "key": "stable-patient",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-improving",
+          "status": "MISSING"
+        },
+        {
+          "key": "patient-deteriorating",
+          "status": "MISSING"
+        },
+        {
+          "key": "critical-lab-result",
+          "status": "MISSING"
+        },
+        {
+          "key": "medication-due",
+          "status": "MISSING"
+        },
+        {
+          "key": "medication-missed",
+          "status": "MISSING"
+        },
+        {
+          "key": "allergy-alert",
+          "status": "MISSING"
+        },
+        {
+          "key": "infection-alert",
+          "status": "MISSING"
+        },
+        {
+          "key": "code-blue",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-code-red",
+          "status": "MISSING"
+        },
+        {
+          "key": "isolation-required",
+          "status": "MISSING"
+        },
+        {
+          "key": "discharge-ready",
+          "status": "MISSING"
+        },
+        {
+          "key": "medical-device-alert",
+          "status": "MISSING"
+        }
+      ],
+      "coverage_percent": 34.35
+    },
+    {
+      "id": "transport",
+      "label": "Transportation, Maps & Travel",
+      "priority": "P0",
+      "document": "docs/library-transport-travel-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "education",
+      "label": "Education, Knowledge & Science",
+      "priority": "P0",
+      "document": "docs/library-education-science-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "nature",
+      "label": "Nature, Animals & Environment",
+      "priority": "P0",
+      "document": "docs/library-nature-environment-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "food",
+      "label": "Food, Beverage & Hospitality",
+      "priority": "P1",
+      "document": "docs/library-food-hospitality-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "city",
+      "label": "City, Architecture & Public Services",
+      "priority": "P1",
+      "document": "docs/library-city-public-service-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "people",
+      "label": "People, Occupations & Society",
+      "priority": "P1",
+      "document": "docs/library-people-society-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "commerce",
+      "label": "Commerce, Finance & Logistics",
+      "priority": "P1",
+      "document": "docs/library-commerce-finance-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "agriculture",
+      "label": "Agriculture, Forestry & Fisheries",
+      "priority": "P2",
+      "document": "docs/library-agriculture-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "fashion",
+      "label": "Fashion, Beauty & Personal Care",
+      "priority": "P2",
+      "document": "docs/library-fashion-beauty-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    },
+    {
+      "id": "culture",
+      "label": "Culture, Arts & Events",
+      "priority": "P2",
+      "document": "docs/library-culture-events-icon.md",
+      "registered": false,
+      "section_count": 0,
+      "document_rows": 0,
+      "unique_desired_keys": 0,
+      "duplicate_rows": 0,
+      "implemented_direct": 0,
+      "implemented_alias": 0,
+      "defined_not_built": 0,
+      "asset_incomplete": 0,
+      "package_missing": 0,
+      "site_missing": 0,
+      "missing": 0,
+      "invalid_input": 0,
+      "naming_conflicts": 0,
+      "six_weight_complete": 0,
+      "react_components": 0,
+      "react_exports": 0,
+      "website_visible_keys": 0,
+      "website_visible_sections": 0,
+      "status": "ABSENT",
+      "next_action": "create_manifest",
+      "problem_keys": [],
+      "coverage_percent": 0
+    }
+  ],
+  "quality": {
+    "exact_regular_geometry_groups": [
+      {
+        "hash": "0641799d209d35e0826634eb6980640d245fd9d21efc59f34b551ec18d95afc7",
+        "names": [
+          "away",
+          "away-home",
+          "away-match"
+        ]
+      },
+      {
+        "hash": "989d1275f6fd1ba54453e5c2a194669e1d935999e45d6f1195407f53126292eb",
+        "names": [
+          "personal-best",
+          "personal-record",
+          "sports-record"
+        ]
+      },
+      {
+        "hash": "8c7a3faf9fed39604d5aa30dbfcbd704eb2b044c222b46c836af78290805e206",
+        "names": [
+          "building-management",
+          "building-settings"
+        ]
+      },
+      {
+        "hash": "a16f1c74dfcc57abc979837b9ff9b81ce2e9a06841a6aae72aa86bb27e238dc7",
+        "names": [
+          "check-in",
+          "kyc"
+        ]
+      },
+      {
+        "hash": "42b2e3f2190f7b1611535df9026ca1fb4c0e02d052d51816040b574077d72a55",
+        "names": [
+          "deadline",
+          "expiration-date"
+        ]
+      },
+      {
+        "hash": "109a49f516a282e31758af24428b3944d18b6055fe9a3ff15fa0fd4607cb6219",
+        "names": [
+          "delayed",
+          "overdue"
+        ]
+      },
+      {
+        "hash": "16dbac0dbcd0905fc95104470e0926aa8880a0dddca1509e3755b41987603123",
+        "names": [
+          "do-not-disturb",
+          "restricted"
+        ]
+      },
+      {
+        "hash": "682dfdd4a8f809386d7fd69ac098d346d44760767c9c977afcba9efd09ae40f1",
+        "names": [
+          "family-home",
+          "health-home"
+        ]
+      },
+      {
+        "hash": "9aa50c63ef0aa0fa42dabe96cdb30008fee3c0a683325dd810bdacd25fee83c7",
+        "names": [
+          "football-foul",
+          "foul"
+        ]
+      },
+      {
+        "hash": "09135a1c7376f85f50eaea0c323bb9d1163f19d1d32c6ee19f918f04379eaaa0",
+        "names": [
+          "heating-mode",
+          "sunny"
+        ]
+      },
+      {
+        "hash": "8823f0c7839e8f8d7ff63b98cc2bbba31a40f428af3c3432bd1b70da6abcb94c",
+        "names": [
+          "host",
+          "monitor-home"
+        ]
+      },
+      {
+        "hash": "f246fb5196680ac3aa3fa9c3599152ba890fb2f43b21fa1f6bf47b4f6087cf4b",
+        "names": [
+          "image-check",
+          "imaging-result"
+        ]
+      },
+      {
+        "hash": "42e83f4b91ad3e3bb8e18140e437a8c58df79e73eb537443a5915a0bf8b77966",
+        "names": [
+          "item-remove",
+          "uninstall"
+        ]
+      },
+      {
+        "hash": "de5fc717b0932f2e145bdf35061b23d1a700f00d0a1b3b5f29eb3c1a234d8247",
+        "names": [
+          "medical-history",
+          "version-history"
+        ]
+      },
+      {
+        "hash": "48cf524c2da1f2557c50e571dfdea0d3c3b0117d58764269d5c9f9bc9d93446d",
+        "names": [
+          "old-home",
+          "schedule-home"
+        ]
+      },
+      {
+        "hash": "7f9f0cdeedb803c178c9d745c986cf191d600584808f0c542d5dd7610923b5d5",
+        "names": [
+          "postpone",
+          "upcoming"
+        ]
+      }
+    ]
+  },
+  "next_domain": "medical",
+  "next_action": "author_missing"
+}

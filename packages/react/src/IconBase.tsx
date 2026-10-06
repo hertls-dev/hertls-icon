@@ -11,6 +11,10 @@ export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, "color"> 
   color?: string;
   weight?: IconWeight;
   strokeWidth?: number;
+  /** Line ends for stroke weights and the duotone outline; the icons are drawn with round caps. */
+  strokeLinecap?: "butt" | "round" | "square";
+  /** Corner joins for stroke weights and the duotone outline; the icons are drawn with round joins. */
+  strokeLinejoin?: "miter" | "round" | "bevel";
   mirrored?: boolean;
   secondaryColor?: string;
   secondaryOpacity?: number;
@@ -47,6 +51,8 @@ export const IconBase = React.forwardRef<SVGSVGElement, IconBaseProps>(
       color = "currentColor",
       weight = "regular",
       strokeWidth,
+      strokeLinecap,
+      strokeLinejoin,
       mirrored = false,
       secondaryColor,
       secondaryOpacity,
@@ -88,8 +94,8 @@ export const IconBase = React.forwardRef<SVGSVGElement, IconBaseProps>(
         fill={isStrokeWeight ? "none" : weight === "fill" ? color : undefined}
         stroke={isStrokeWeight ? color : undefined}
         strokeWidth={resolvedStrokeWidth}
-        strokeLinecap={isStrokeWeight ? "round" : undefined}
-        strokeLinejoin={isStrokeWeight ? "round" : undefined}
+        strokeLinecap={isStrokeWeight ? strokeLinecap ?? "round" : undefined}
+        strokeLinejoin={isStrokeWeight ? strokeLinejoin ?? "round" : undefined}
         style={mergedStyle}
         {...ariaProps}
         {...rest}
@@ -103,6 +109,8 @@ export const IconBase = React.forwardRef<SVGSVGElement, IconBaseProps>(
 
           const nodeProps = {
             ...attrs,
+            ...(strokeLinecap !== undefined && attrs.strokeLinecap !== undefined ? { strokeLinecap } : {}),
+            ...(strokeLinejoin !== undefined && attrs.strokeLinejoin !== undefined ? { strokeLinejoin } : {}),
             ...(isSurfaceWeight
               ? {
                   fill: isSecondary

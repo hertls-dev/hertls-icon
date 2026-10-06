@@ -145,12 +145,18 @@ function glyphPrims(ch, x, y, w, hh) {
           `M${x} ${y}H${x + w}L${x + w * 0.35} ${y + hh * 0.42}C${x + w * 1.15} ${y + hh * 0.36} ${x + w * 1.15} ${y + hh} ${x + w * 0.45} ${y + hh}C${x + w * 0.2} ${y + hh} ${x} ${y + hh * 0.95} ${x} ${y + hh * 0.85}`,
         ),
       ];
+    case "4":
+      return [P.poly([[x + w * 0.8, y], [x, y + hh * 0.62], [x + w, y + hh * 0.62]]), P.line(x + w * 0.8, y, x + w * 0.8, y + hh)];
     case "5":
       return [
         P.d(
           `M${x + w} ${y}H${x}V${y + hh * 0.45}C${x + w * 0.35} ${y + hh * 0.33} ${x + w * 1.05} ${y + hh * 0.38} ${x + w} ${y + hh * 0.72}C${x + w * 0.95} ${y + hh * 1.04} ${x + w * 0.2} ${y + hh * 1.04} ${x} ${y + hh * 0.85}`,
         ),
       ];
+    case "8":
+      return [P.rect(x, y, w, hh * 0.46, r), P.rect(x, y + hh * 0.54, w, hh * 0.46, r)];
+    case "K":
+      return [P.line(x, y, x, y + hh), P.line(x, y + hh * 0.5, x + w, y), P.line(x, y + hh * 0.5, x + w, y + hh)];
     case "X":
       return [P.line(x, y, x + w, y + hh), P.line(x + w, y, x, y + hh)];
     case "x":
@@ -315,7 +321,8 @@ for (const [name, str, zh] of [
   ["speed-1-5x", "1.5x", "1.5倍速"],
   ["speed-2x", "2x", "2倍速"],
 ]) {
-  const t = text(str, 12, 12, 7, 2.6);
+  const shortPreset = str === "1x" || str === "2x";
+  const t = text(str, 12, 12, shortPreset ? 8.5 : 7, shortPreset ? 2.8 : 2.6);
   add({
     name,
     tags: [`${str} speed`, "playback rate", zh, "播放速度"],
@@ -993,6 +1000,9 @@ plate("fps", ["fps", "frame rate", "frames per second", "帧率", "每秒帧数"
 add(withBadge(video, "settings", { name: "video-quality", tags: ["video quality", "quality settings", "清晰度", "视频画质"] }));
 plate("hd", ["hd", "high definition", "720p", "高清"], "HD", 7);
 plate("full-hd", ["full hd", "fhd", "1080p", "全高清"], "FHD");
+plate("video-2k", ["2k", "2k video", "1440p", "2K 视频", "2K 画质"], "2K", 7);
+plate("video-4k", ["4k", "4k video", "2160p", "uhd", "4K 视频", "4K 画质"], "4K", 7);
+plate("video-8k", ["8k", "8k video", "4320p", "8K 视频", "8K 画质"], "8K", 7);
 plate("hdr", ["hdr", "high dynamic range", "高动态范围"], "HDR");
 plate("sdr", ["sdr", "standard dynamic range", "标准动态范围"], "SDR");
 plate("dolby-vision", ["dolby vision", "dv", "hdr format", "杜比视界"], "DV", 7);

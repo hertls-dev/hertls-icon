@@ -771,10 +771,7 @@ mk("body-weight", ["body weight", "weight", "scale", "bathroom scale", "体重",
 glyph(base("user"), G.percent, { name: "body-fat", tags: ["body fat", "fat percentage", "bmi", "体脂", "体脂率"] });
 
 const muscleD = shapeD(
-  H.sub(
-    H.union(H.stadium([2, 18], [14, 17.25], 5), H.disc(9, 14.75, 3.5), H.stadium([14, 17.25], [16.5, 7.5], 4.5), H.disc(16.5, 6, 3)),
-    H.rrect(0, 0, 3, 24, 0),
-  ),
+  H.union(H.stadium([4, 18], [14, 17.25], 5), H.disc(9, 14.75, 3.5), H.stadium([14, 17.25], [16.5, 7.5], 4.5), H.disc(16.5, 6, 3)),
 );
 const muscle = mk("muscle-mass", ["muscle mass", "muscle", "strength", "biceps", "肌肉量", "肌肉", "力量"], {
   body: [P.d(muscleD)],
@@ -921,14 +918,14 @@ mk("compression-boots", ["compression boots", "recovery boots", "normatec", "压
 }
 
 {
-  const leg = shapeD(H.union(H.stadium([6, 3], [12, 11.5], 4.5), H.stadium([12, 11.5], [8.5, 19.25], 4), H.stadium([8.25, 19.75], [13, 20.25], 3)));
+  const leg = shapeD(H.union(H.stadium([6, 3.5], [12, 11.5], 4.5), H.stadium([12, 11.5], [8.5, 19.25], 4), H.stadium([8.25, 19.75], [13, 20.25], 3)));
   mk("knee-injury", ["knee injury", "knee pain", "acl", "joint injury", "膝伤", "膝盖受伤", "关节损伤"], {
     body: [P.d(leg)],
     lines: rays([[16.5, 9, 18.5, 7.25], [17, 12, 19.75, 12], [16.5, 15, 18.5, 16.75]]),
   });
 }
 {
-  const foot = shapeD(H.union(H.stadium([11, 3], [11, 16], 4.5), H.stadium([10, 18.5], [18.5, 19], 4)));
+  const foot = shapeD(H.union(H.stadium([11, 3.5], [11, 16], 4.5), H.stadium([10, 18.5], [18.5, 19], 4)));
   mk("ankle-injury", ["ankle injury", "sprained ankle", "ankle sprain", "脚踝受伤", "崴脚"], {
     body: [P.d(foot)],
     lines: rays([[6.5, 13, 4.5, 11.25], [6, 16, 3.5, 16], [6.25, 19.25, 4, 20.75]]),

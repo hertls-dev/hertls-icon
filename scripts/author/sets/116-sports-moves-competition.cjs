@@ -532,10 +532,10 @@ const boardMk = (name, tags, prims, extra = [], solids) =>
 {
   const b = board.map((p) => tf(p, { s: 0.72, rot: 180, cx: 12, cy: 12, dy: -1.25 }));
   const spin = [
-    P.d("M4.5 6.5a5.5 5.5 0 0 0 0 11"),
-    P.poly([[2.25, 15.75], [4.5, 17.5], [2.75, 19.75]]),
-    P.d("M19.5 17.5a5.5 5.5 0 0 0 0-11"),
-    P.poly([[21.75, 8.25], [19.5, 6.5], [21.25, 4.25]]),
+    P.d("M5.5 7a4.25 4.25 0 0 0 0 8.5"),
+    P.poly([[3.25, 14.25], [5.5, 15.5], [3.75, 17.25]]),
+    P.d("M18.5 15.5a4.25 4.25 0 0 0 0-8.5"),
+    P.poly([[20.75, 9.75], [18.5, 7], [20.25, 5.25]]),
   ];
   mk({
     name: "kickflip",
@@ -680,7 +680,7 @@ const boardMk = (name, tags, prims, extra = [], solids) =>
     P.d("M15.25 11.5c1.25-.75 3.5-.75 5 .75"),
     P.rect(9.5, 12.5, 4, 3, 0.75),
   ];
-  const tilted = bike.map((p) => tf(p, { rot: -10, cx: 12, cy: 13 }));
+  const tilted = bike.map((p) => tf(p, { rot: -10, s: 0.96, cx: 12, cy: 13 }));
   mk({
     name: "motocross",
     tags: ["motocross", "dirt bike", "motorbike", "越野摩托", "摩托车越野", "摩托车"],
@@ -820,7 +820,7 @@ function leaf([bx, by], a, L = 3.75, W = 1.9) {
 {
   const stemL = P.d("M10 20.5C5 19 3 13.5 5.25 7");
   const stemR = P.d("M14 20.5C19 19 21 13.5 18.75 7");
-  const leavesL = [leaf([5.25, 7.25], -110, 3.25, 1.6), leaf([4.25, 11.5], -150), leaf([5.25, 15.75], 170), leaf([7.75, 18.75], 135)];
+  const leavesL = [leaf([5.25, 7.25], -110, 3.25, 1.6), leaf([4.75, 11.5], -150, 3.5), leaf([5.25, 15.75], 170), leaf([7.75, 18.75], 135)];
   const leavesR = leavesL.map((l) => tf(l, { s: 1 })).map((l) => {
     const item = H.paper.PathItem.create(l.d);
     item.scale(-1, 1, H.pt(12, 12));

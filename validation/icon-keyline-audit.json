@@ -1,0 +1,2025 @@
+{
+  "generatedAt": "2026-10-06T15:38:54.016Z",
+  "rules": {
+    "canvas": 24,
+    "preferredGeometryKeyline": [
+      2,
+      22
+    ],
+    "preferredGeometryPadding": 2,
+    "regularStroke": 2,
+    "preferredRegularPaintedEnvelope": [
+      1,
+      23
+    ],
+    "tightPaintedMarginWarning": 0.75,
+    "note": "This is an optical audit, not a hard validator. Geometry keylines and stroke-expanded painted bounds are intentionally distinct; 0..24 painted bounds remain the hard repository contract."
+  },
+  "summary": {
+    "auditedRegularIcons": 5458,
+    "outsidePreferredKeyline": 261,
+    "tightMarginWarnings": 112
+  },
+  "tightest": [
+    {
+      "name": "game-controller",
+      "bounds": {
+        "left": 0.2,
+        "top": 5.5,
+        "right": 23.8,
+        "bottom": 19.81
+      },
+      "margins": {
+        "left": 0.2,
+        "top": 5.5,
+        "right": 0.2,
+        "bottom": 4.19
+      },
+      "minMargin": 0.2,
+      "width": 23.61,
+      "height": 14.31,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "golf-fairway",
+      "bounds": {
+        "left": 3.85,
+        "top": 0.25,
+        "right": 20.24,
+        "bottom": 23.76
+      },
+      "margins": {
+        "left": 3.85,
+        "top": 0.25,
+        "right": 3.76,
+        "bottom": 0.24
+      },
+      "minMargin": 0.24,
+      "width": 16.39,
+      "height": 23.51,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "ankle-injury",
+      "bounds": {
+        "left": 2.5,
+        "top": 0.25,
+        "right": 21.5,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2.5,
+        "top": 0.25,
+        "right": 2.5,
+        "bottom": 2
+      },
+      "minMargin": 0.25,
+      "width": 19,
+      "height": 21.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "ankle-joint",
+      "bounds": {
+        "left": 3.5,
+        "top": 1,
+        "right": 20.5,
+        "bottom": 23.75
+      },
+      "margins": {
+        "left": 3.5,
+        "top": 1,
+        "right": 3.5,
+        "bottom": 0.25
+      },
+      "minMargin": 0.25,
+      "width": 17,
+      "height": 22.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "ct-scan",
+      "bounds": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 21.25,
+        "bottom": 22.25
+      },
+      "margins": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 2.75,
+        "bottom": 1.75
+      },
+      "minMargin": 0.25,
+      "width": 18.5,
+      "height": 22,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "football-throw-in",
+      "bounds": {
+        "left": 7.5,
+        "top": 0.25,
+        "right": 16.5,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 7.5,
+        "top": 0.25,
+        "right": 7.5,
+        "bottom": 2
+      },
+      "minMargin": 0.25,
+      "width": 9,
+      "height": 21.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "golf-course",
+      "bounds": {
+        "left": 2.27,
+        "top": 1.5,
+        "right": 21,
+        "bottom": 23.75
+      },
+      "margins": {
+        "left": 2.27,
+        "top": 1.5,
+        "right": 3,
+        "bottom": 0.25
+      },
+      "minMargin": 0.25,
+      "width": 18.73,
+      "height": 22.25,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "handball-jump-shot",
+      "bounds": {
+        "left": 5.75,
+        "top": 0.25,
+        "right": 20.5,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 5.75,
+        "top": 0.25,
+        "right": 3.5,
+        "bottom": 2.5
+      },
+      "minMargin": 0.25,
+      "width": 14.75,
+      "height": 21.25,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "kickflip",
+      "bounds": {
+        "left": 0.25,
+        "top": 4.25,
+        "right": 23.75,
+        "bottom": 18.25
+      },
+      "margins": {
+        "left": 0.25,
+        "top": 4.25,
+        "right": 0.25,
+        "bottom": 5.75
+      },
+      "minMargin": 0.25,
+      "width": 23.5,
+      "height": 14,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "knee-injury",
+      "bounds": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 20.75,
+        "bottom": 22.74
+      },
+      "margins": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 3.25,
+        "bottom": 1.26
+      },
+      "minMargin": 0.25,
+      "width": 18,
+      "height": 22.49,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "livestock-health",
+      "bounds": {
+        "left": 0.25,
+        "top": 2,
+        "right": 22.5,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 0.25,
+        "top": 2,
+        "right": 1.5,
+        "bottom": 1.5
+      },
+      "minMargin": 0.25,
+      "width": 22.25,
+      "height": 20.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "pet-scan",
+      "bounds": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 21.25,
+        "bottom": 20
+      },
+      "margins": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 2.75,
+        "bottom": 4
+      },
+      "minMargin": 0.25,
+      "width": 18.5,
+      "height": 19.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "podcast",
+      "bounds": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 21.25,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 2.75,
+        "bottom": 2
+      },
+      "minMargin": 0.25,
+      "width": 18.5,
+      "height": 21.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "podcast-download",
+      "bounds": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 21.75,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 2.25,
+        "bottom": 2
+      },
+      "minMargin": 0.25,
+      "width": 19,
+      "height": 21.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "podcast-play",
+      "bounds": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 22.07,
+        "bottom": 22.17
+      },
+      "margins": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 1.93,
+        "bottom": 1.83
+      },
+      "minMargin": 0.25,
+      "width": 19.32,
+      "height": 21.91,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "podcast-queue",
+      "bounds": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 22.5,
+        "bottom": 22.25
+      },
+      "margins": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 1.5,
+        "bottom": 1.75
+      },
+      "minMargin": 0.25,
+      "width": 19.75,
+      "height": 22,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "podcast-subscribe",
+      "bounds": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 22,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2.75,
+        "top": 0.25,
+        "right": 2,
+        "bottom": 2
+      },
+      "minMargin": 0.25,
+      "width": 19.25,
+      "height": 21.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "bowling-strike",
+      "bounds": {
+        "left": 1.75,
+        "top": 2.86,
+        "right": 23.7,
+        "bottom": 21.75
+      },
+      "margins": {
+        "left": 1.75,
+        "top": 2.86,
+        "right": 0.3,
+        "bottom": 2.25
+      },
+      "minMargin": 0.3,
+      "width": 21.95,
+      "height": 18.89,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "narration",
+      "bounds": {
+        "left": 2.5,
+        "top": 0.3,
+        "right": 21.5,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 2.5,
+        "top": 0.3,
+        "right": 2.5,
+        "bottom": 1.5
+      },
+      "minMargin": 0.3,
+      "width": 19,
+      "height": 22.2,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "wireless-mic",
+      "bounds": {
+        "left": 4,
+        "top": 0.3,
+        "right": 18.72,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 4,
+        "top": 0.3,
+        "right": 5.28,
+        "bottom": 1.5
+      },
+      "minMargin": 0.3,
+      "width": 14.72,
+      "height": 22.2,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "bike-gear",
+      "bounds": {
+        "left": 0.31,
+        "top": 3.5,
+        "right": 23.5,
+        "bottom": 20.5
+      },
+      "margins": {
+        "left": 0.31,
+        "top": 3.5,
+        "right": 0.5,
+        "bottom": 3.5
+      },
+      "minMargin": 0.31,
+      "width": 23.19,
+      "height": 17,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "spatial-audio",
+      "bounds": {
+        "left": 0.35,
+        "top": 4.5,
+        "right": 23.65,
+        "bottom": 19.5
+      },
+      "margins": {
+        "left": 0.35,
+        "top": 4.5,
+        "right": 0.35,
+        "bottom": 4.5
+      },
+      "minMargin": 0.35,
+      "width": 23.3,
+      "height": 15,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "bone-density",
+      "bounds": {
+        "left": 0.57,
+        "top": 5.7,
+        "right": 23.63,
+        "bottom": 18.6
+      },
+      "margins": {
+        "left": 0.57,
+        "top": 5.7,
+        "right": 0.37,
+        "bottom": 5.4
+      },
+      "minMargin": 0.37,
+      "width": 23.06,
+      "height": 12.91,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "table-tennis-smash",
+      "bounds": {
+        "left": 0.37,
+        "top": 0.37,
+        "right": 21.5,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 0.37,
+        "top": 0.37,
+        "right": 2.5,
+        "bottom": 2.5
+      },
+      "minMargin": 0.37,
+      "width": 21.13,
+      "height": 21.13,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "panic-attack",
+      "bounds": {
+        "left": 1.75,
+        "top": 0.38,
+        "right": 22.5,
+        "bottom": 22.25
+      },
+      "margins": {
+        "left": 1.75,
+        "top": 0.38,
+        "right": 1.5,
+        "bottom": 1.75
+      },
+      "minMargin": 0.38,
+      "width": 20.75,
+      "height": 21.87,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "vacation",
+      "bounds": {
+        "left": 0.38,
+        "top": 2.62,
+        "right": 21,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 0.38,
+        "top": 2.62,
+        "right": 3,
+        "bottom": 2
+      },
+      "minMargin": 0.38,
+      "width": 20.62,
+      "height": 19.38,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "concussion",
+      "bounds": {
+        "left": 1.64,
+        "top": 0.39,
+        "right": 22.36,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 1.64,
+        "top": 0.39,
+        "right": 1.64,
+        "bottom": 2
+      },
+      "minMargin": 0.39,
+      "width": 20.72,
+      "height": 21.61,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "mma-ground-game",
+      "bounds": {
+        "left": 1.5,
+        "top": 3.75,
+        "right": 23.6,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 3.75,
+        "right": 0.4,
+        "bottom": 1.5
+      },
+      "minMargin": 0.4,
+      "width": 22.1,
+      "height": 18.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "vaccine",
+      "bounds": {
+        "left": 1.5,
+        "top": 0.42,
+        "right": 17.07,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 0.42,
+        "right": 6.93,
+        "bottom": 1.5
+      },
+      "minMargin": 0.42,
+      "width": 15.57,
+      "height": 22.08,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "sports-live",
+      "bounds": {
+        "left": 0.44,
+        "top": 3.6,
+        "right": 23.56,
+        "bottom": 20.4
+      },
+      "margins": {
+        "left": 0.44,
+        "top": 3.6,
+        "right": 0.44,
+        "bottom": 3.6
+      },
+      "minMargin": 0.44,
+      "width": 23.12,
+      "height": 16.8,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "recycle",
+      "bounds": {
+        "left": 3.5,
+        "top": 1.23,
+        "right": 23.53,
+        "bottom": 21.48
+      },
+      "margins": {
+        "left": 3.5,
+        "top": 1.23,
+        "right": 0.47,
+        "bottom": 2.52
+      },
+      "minMargin": 0.47,
+      "width": 20.03,
+      "height": 20.25,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "ai-voice-clone",
+      "bounds": {
+        "left": 0.5,
+        "top": 1.5,
+        "right": 22.75,
+        "bottom": 22.75
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 1.5,
+        "right": 1.25,
+        "bottom": 1.25
+      },
+      "minMargin": 0.5,
+      "width": 22.25,
+      "height": 21.25,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "away-trip",
+      "bounds": {
+        "left": 2,
+        "top": 0.5,
+        "right": 22.75,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2,
+        "top": 0.5,
+        "right": 1.25,
+        "bottom": 2
+      },
+      "minMargin": 0.5,
+      "width": 20.75,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "basketball-jump-shot",
+      "bounds": {
+        "left": 2,
+        "top": 0.5,
+        "right": 22,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 2,
+        "top": 0.5,
+        "right": 2,
+        "bottom": 1.5
+      },
+      "minMargin": 0.5,
+      "width": 20,
+      "height": 22,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "best-scorer",
+      "bounds": {
+        "left": 0.5,
+        "top": 4,
+        "right": 22.25,
+        "bottom": 22.07
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 4,
+        "right": 1.75,
+        "bottom": 1.93
+      },
+      "minMargin": 0.5,
+      "width": 21.75,
+      "height": 18.07,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "boom-mic",
+      "bounds": {
+        "left": 2,
+        "top": 0.5,
+        "right": 22.69,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2,
+        "top": 0.5,
+        "right": 1.31,
+        "bottom": 2
+      },
+      "minMargin": 0.5,
+      "width": 20.69,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "catalog",
+      "bounds": {
+        "left": 4,
+        "top": 1.5,
+        "right": 20,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 4,
+        "top": 1.5,
+        "right": 4,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 16,
+      "height": 22,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "ceiling-fan",
+      "bounds": {
+        "left": 0.5,
+        "top": 1.5,
+        "right": 23.5,
+        "bottom": 14.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 1.5,
+        "right": 0.5,
+        "bottom": 9.5
+      },
+      "minMargin": 0.5,
+      "width": 23,
+      "height": 13,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "cpc",
+      "bounds": {
+        "left": 3.21,
+        "top": 2.32,
+        "right": 21.75,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 3.21,
+        "top": 2.32,
+        "right": 2.25,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 18.54,
+      "height": 21.18,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "cpm",
+      "bounds": {
+        "left": 1.5,
+        "top": 4.5,
+        "right": 22.5,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 4.5,
+        "right": 1.5,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 21,
+      "height": 19,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "cpv",
+      "bounds": {
+        "left": 2,
+        "top": 1.5,
+        "right": 21.75,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 2,
+        "top": 1.5,
+        "right": 2.25,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 19.75,
+      "height": 22,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "data-transfer",
+      "bounds": {
+        "left": 3,
+        "top": 1.75,
+        "right": 22,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 3,
+        "top": 1.75,
+        "right": 2,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 19,
+      "height": 21.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "dentist",
+      "bounds": {
+        "left": 1.5,
+        "top": 2.25,
+        "right": 23,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 2.25,
+        "right": 1,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 21.5,
+      "height": 21.25,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "dutch-oven",
+      "bounds": {
+        "left": 0.5,
+        "top": 2,
+        "right": 23.5,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 2,
+        "right": 0.5,
+        "bottom": 2.5
+      },
+      "minMargin": 0.5,
+      "width": 23,
+      "height": 19.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "emergency-room",
+      "bounds": {
+        "left": 2,
+        "top": 0.5,
+        "right": 22,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 2,
+        "top": 0.5,
+        "right": 2,
+        "bottom": 2.5
+      },
+      "minMargin": 0.5,
+      "width": 20,
+      "height": 21,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "family-consultation",
+      "bounds": {
+        "left": 0.5,
+        "top": 1.5,
+        "right": 22.5,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 1.5,
+        "right": 1.5,
+        "bottom": 1.5
+      },
+      "minMargin": 0.5,
+      "width": 22,
+      "height": 21,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "goal-net",
+      "bounds": {
+        "left": 0.5,
+        "top": 4,
+        "right": 23.5,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 4,
+        "right": 0.5,
+        "bottom": 2.5
+      },
+      "minMargin": 0.5,
+      "width": 23,
+      "height": 17.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "human-body",
+      "bounds": {
+        "left": 3.5,
+        "top": 1,
+        "right": 20.5,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 3.5,
+        "top": 1,
+        "right": 3.5,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 17,
+      "height": 22.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "lab-technician",
+      "bounds": {
+        "left": 1.5,
+        "top": 2.25,
+        "right": 23.02,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 2.25,
+        "right": 0.98,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 21.52,
+      "height": 21.25,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "lap",
+      "bounds": {
+        "left": 0.5,
+        "top": 3.25,
+        "right": 23.5,
+        "bottom": 21
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 3.25,
+        "right": 0.5,
+        "bottom": 3
+      },
+      "minMargin": 0.5,
+      "width": 23,
+      "height": 17.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "mountain-bike",
+      "bounds": {
+        "left": 0.5,
+        "top": 5.75,
+        "right": 23.5,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 5.75,
+        "right": 0.5,
+        "bottom": 2.5
+      },
+      "minMargin": 0.5,
+      "width": 23,
+      "height": 15.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "muscle",
+      "bounds": {
+        "left": 3.61,
+        "top": 5,
+        "right": 20,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 3.61,
+        "top": 5,
+        "right": 4,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 16.39,
+      "height": 18.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "muscle-injury",
+      "bounds": {
+        "left": 0.5,
+        "top": 2.01,
+        "right": 20.49,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 2.01,
+        "right": 3.51,
+        "bottom": 2.5
+      },
+      "minMargin": 0.5,
+      "width": 19.99,
+      "height": 19.49,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "muscle-mass",
+      "bounds": {
+        "left": 0.5,
+        "top": 2.01,
+        "right": 20.49,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 2.01,
+        "right": 3.51,
+        "bottom": 2.5
+      },
+      "minMargin": 0.5,
+      "width": 19.99,
+      "height": 19.49,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "nervous-system",
+      "bounds": {
+        "left": 3.5,
+        "top": 1,
+        "right": 20.5,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 3.5,
+        "top": 1,
+        "right": 3.5,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 17,
+      "height": 22.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "nutritionist",
+      "bounds": {
+        "left": 1.5,
+        "top": 2.25,
+        "right": 23,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 2.25,
+        "right": 1,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 21.5,
+      "height": 21.25,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "paid-content",
+      "bounds": {
+        "left": 1.5,
+        "top": 3.5,
+        "right": 22.5,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 3.5,
+        "right": 1.5,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 21,
+      "height": 20,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "replace-background",
+      "bounds": {
+        "left": 2,
+        "top": 2,
+        "right": 22.25,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 2,
+        "top": 2,
+        "right": 1.75,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 20.25,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "revenue-share",
+      "bounds": {
+        "left": 2,
+        "top": 2,
+        "right": 22,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 20,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "snowboard-rail",
+      "bounds": {
+        "left": 1.5,
+        "top": 0.5,
+        "right": 22.5,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 0.5,
+        "right": 1.5,
+        "bottom": 2
+      },
+      "minMargin": 0.5,
+      "width": 21,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "sponsored",
+      "bounds": {
+        "left": 2,
+        "top": 2,
+        "right": 21.75,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 2,
+        "top": 2,
+        "right": 2.25,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 19.75,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "strength",
+      "bounds": {
+        "left": 2.41,
+        "top": 2.53,
+        "right": 19.54,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 2.41,
+        "top": 2.53,
+        "right": 4.46,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 17.13,
+      "height": 20.97,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "stride",
+      "bounds": {
+        "left": 3,
+        "top": 0.5,
+        "right": 21,
+        "bottom": 21.75
+      },
+      "margins": {
+        "left": 3,
+        "top": 0.5,
+        "right": 3,
+        "bottom": 2.25
+      },
+      "minMargin": 0.5,
+      "width": 18,
+      "height": 21.25,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "trampoline",
+      "bounds": {
+        "left": 1.75,
+        "top": 0.5,
+        "right": 22.25,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 1.75,
+        "top": 0.5,
+        "right": 1.75,
+        "bottom": 2
+      },
+      "minMargin": 0.5,
+      "width": 20.5,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "umbrella-stand",
+      "bounds": {
+        "left": 5,
+        "top": 0.5,
+        "right": 19,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 5,
+        "top": 0.5,
+        "right": 5,
+        "bottom": 1.5
+      },
+      "minMargin": 0.5,
+      "width": 14,
+      "height": 22,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "volleyball-jump-serve",
+      "bounds": {
+        "left": 2,
+        "top": 0.5,
+        "right": 22,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2,
+        "top": 0.5,
+        "right": 2,
+        "bottom": 2
+      },
+      "minMargin": 0.5,
+      "width": 20,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "vr-180",
+      "bounds": {
+        "left": 0.5,
+        "top": 4.5,
+        "right": 23.5,
+        "bottom": 20.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 4.5,
+        "right": 0.5,
+        "bottom": 3.5
+      },
+      "minMargin": 0.5,
+      "width": 23,
+      "height": 16,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "wallpaper",
+      "bounds": {
+        "left": 0.5,
+        "top": 3.5,
+        "right": 19.5,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 0.5,
+        "top": 3.5,
+        "right": 4.5,
+        "bottom": 1.5
+      },
+      "minMargin": 0.5,
+      "width": 19,
+      "height": 19,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "waypoint",
+      "bounds": {
+        "left": 1.5,
+        "top": 0.5,
+        "right": 22.5,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 0.5,
+        "right": 1.5,
+        "bottom": 2
+      },
+      "minMargin": 0.5,
+      "width": 21,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "wet-field",
+      "bounds": {
+        "left": 1.5,
+        "top": 3.5,
+        "right": 22.5,
+        "bottom": 23.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 3.5,
+        "right": 1.5,
+        "bottom": 0.5
+      },
+      "minMargin": 0.5,
+      "width": 21,
+      "height": 20,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "wind-turbine",
+      "bounds": {
+        "left": 4,
+        "top": 0.5,
+        "right": 18.13,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 4,
+        "top": 0.5,
+        "right": 5.87,
+        "bottom": 2
+      },
+      "minMargin": 0.5,
+      "width": 14.13,
+      "height": 21.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "wood",
+      "bounds": {
+        "left": 2.5,
+        "top": 6,
+        "right": 23.5,
+        "bottom": 18
+      },
+      "margins": {
+        "left": 2.5,
+        "top": 6,
+        "right": 0.5,
+        "bottom": 6
+      },
+      "minMargin": 0.5,
+      "width": 21,
+      "height": 12,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "pet-toy",
+      "bounds": {
+        "left": 1.25,
+        "top": 0.51,
+        "right": 21.99,
+        "bottom": 21.25
+      },
+      "margins": {
+        "left": 1.25,
+        "top": 0.51,
+        "right": 2.01,
+        "bottom": 2.75
+      },
+      "minMargin": 0.51,
+      "width": 20.74,
+      "height": 20.74,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "dental-mirror",
+      "bounds": {
+        "left": 1.78,
+        "top": 2.5,
+        "right": 21.5,
+        "bottom": 23.47
+      },
+      "margins": {
+        "left": 1.78,
+        "top": 2.5,
+        "right": 2.5,
+        "bottom": 0.53
+      },
+      "minMargin": 0.53,
+      "width": 19.72,
+      "height": 20.97,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "table-tennis-serve",
+      "bounds": {
+        "left": 0.55,
+        "top": 1.75,
+        "right": 19.25,
+        "bottom": 20.25
+      },
+      "margins": {
+        "left": 0.55,
+        "top": 1.75,
+        "right": 4.75,
+        "bottom": 3.75
+      },
+      "minMargin": 0.55,
+      "width": 18.7,
+      "height": 18.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "darts",
+      "bounds": {
+        "left": 1.5,
+        "top": 0.56,
+        "right": 23.44,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 0.56,
+        "right": 0.56,
+        "bottom": 1.5
+      },
+      "minMargin": 0.56,
+      "width": 21.94,
+      "height": 21.94,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "victory",
+      "bounds": {
+        "left": 0.56,
+        "top": 3.2,
+        "right": 23.44,
+        "bottom": 22.4
+      },
+      "margins": {
+        "left": 0.56,
+        "top": 3.2,
+        "right": 0.56,
+        "bottom": 1.6
+      },
+      "minMargin": 0.56,
+      "width": 22.88,
+      "height": 19.2,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "sledding",
+      "bounds": {
+        "left": 0.57,
+        "top": 0.83,
+        "right": 21.25,
+        "bottom": 21.39
+      },
+      "margins": {
+        "left": 0.57,
+        "top": 0.83,
+        "right": 2.75,
+        "bottom": 2.61
+      },
+      "minMargin": 0.57,
+      "width": 20.68,
+      "height": 20.56,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "clapperboard",
+      "bounds": {
+        "left": 1.4,
+        "top": 0.58,
+        "right": 22,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 1.4,
+        "top": 0.58,
+        "right": 2,
+        "bottom": 2.5
+      },
+      "minMargin": 0.58,
+      "width": 20.6,
+      "height": 20.92,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "preproduction",
+      "bounds": {
+        "left": 1.4,
+        "top": 0.58,
+        "right": 22.55,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 1.4,
+        "top": 0.58,
+        "right": 1.45,
+        "bottom": 1.5
+      },
+      "minMargin": 0.58,
+      "width": 21.15,
+      "height": 21.92,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "take-bad",
+      "bounds": {
+        "left": 1.4,
+        "top": 0.58,
+        "right": 22,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 1.4,
+        "top": 0.58,
+        "right": 2,
+        "bottom": 2.5
+      },
+      "minMargin": 0.58,
+      "width": 20.6,
+      "height": 20.92,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "take-good",
+      "bounds": {
+        "left": 1.4,
+        "top": 0.58,
+        "right": 22.25,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 1.4,
+        "top": 0.58,
+        "right": 1.75,
+        "bottom": 2.5
+      },
+      "minMargin": 0.58,
+      "width": 20.85,
+      "height": 20.92,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "voice-health",
+      "bounds": {
+        "left": 2,
+        "top": 2.5,
+        "right": 23.42,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2,
+        "top": 2.5,
+        "right": 0.58,
+        "bottom": 2
+      },
+      "minMargin": 0.58,
+      "width": 21.42,
+      "height": 19.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "satellite-link",
+      "bounds": {
+        "left": 1.55,
+        "top": 3.03,
+        "right": 22.52,
+        "bottom": 23.41
+      },
+      "margins": {
+        "left": 1.55,
+        "top": 3.03,
+        "right": 1.48,
+        "bottom": 0.59
+      },
+      "minMargin": 0.59,
+      "width": 20.97,
+      "height": 20.38,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "trim-left",
+      "bounds": {
+        "left": 2,
+        "top": 0.59,
+        "right": 22.5,
+        "bottom": 20
+      },
+      "margins": {
+        "left": 2,
+        "top": 0.59,
+        "right": 1.5,
+        "bottom": 4
+      },
+      "minMargin": 0.59,
+      "width": 20.5,
+      "height": 19.41,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "trim-right",
+      "bounds": {
+        "left": 1.5,
+        "top": 0.59,
+        "right": 22,
+        "bottom": 20
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 0.59,
+        "right": 2,
+        "bottom": 4
+      },
+      "minMargin": 0.59,
+      "width": 20.5,
+      "height": 19.41,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "suitcase-home",
+      "bounds": {
+        "left": 4,
+        "top": 2.5,
+        "right": 20,
+        "bottom": 23.4
+      },
+      "margins": {
+        "left": 4,
+        "top": 2.5,
+        "right": 4,
+        "bottom": 0.6
+      },
+      "minMargin": 0.6,
+      "width": 16,
+      "height": 20.9,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "pit-stop",
+      "bounds": {
+        "left": 1.5,
+        "top": 1.91,
+        "right": 23.39,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 1.91,
+        "right": 0.61,
+        "bottom": 1.5
+      },
+      "minMargin": 0.61,
+      "width": 21.89,
+      "height": 20.59,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "surgical-scissors",
+      "bounds": {
+        "left": 0.62,
+        "top": 3.75,
+        "right": 20.25,
+        "bottom": 23.38
+      },
+      "margins": {
+        "left": 0.62,
+        "top": 3.75,
+        "right": 3.75,
+        "bottom": 0.62
+      },
+      "minMargin": 0.62,
+      "width": 19.63,
+      "height": 19.63,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "weather-home",
+      "bounds": {
+        "left": 2.5,
+        "top": 2.55,
+        "right": 23.38,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2.5,
+        "top": 2.55,
+        "right": 0.62,
+        "bottom": 2
+      },
+      "minMargin": 0.62,
+      "width": 20.88,
+      "height": 19.45,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "rugby-lineout",
+      "bounds": {
+        "left": 2.5,
+        "top": 0.63,
+        "right": 21.5,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2.5,
+        "top": 0.63,
+        "right": 2.5,
+        "bottom": 2
+      },
+      "minMargin": 0.63,
+      "width": 19,
+      "height": 21.37,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "turner",
+      "bounds": {
+        "left": 5.55,
+        "top": 0.64,
+        "right": 22.13,
+        "bottom": 20.78
+      },
+      "margins": {
+        "left": 5.55,
+        "top": 0.64,
+        "right": 1.87,
+        "bottom": 3.22
+      },
+      "minMargin": 0.64,
+      "width": 16.58,
+      "height": 20.14,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "audio-description",
+      "bounds": {
+        "left": 1.5,
+        "top": 6,
+        "right": 23.35,
+        "bottom": 18
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 6,
+        "right": 0.65,
+        "bottom": 6
+      },
+      "minMargin": 0.65,
+      "width": 21.85,
+      "height": 12,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "leaf-blower",
+      "bounds": {
+        "left": 1.5,
+        "top": 5.38,
+        "right": 22.75,
+        "bottom": 23.35
+      },
+      "margins": {
+        "left": 1.5,
+        "top": 5.38,
+        "right": 1.25,
+        "bottom": 0.65
+      },
+      "minMargin": 0.65,
+      "width": 21.25,
+      "height": 17.97,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "rowing-boat",
+      "bounds": {
+        "left": 0.67,
+        "top": 1.55,
+        "right": 23.33,
+        "bottom": 20.3
+      },
+      "margins": {
+        "left": 0.67,
+        "top": 1.55,
+        "right": 0.67,
+        "bottom": 3.7
+      },
+      "minMargin": 0.67,
+      "width": 22.66,
+      "height": 18.75,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "solar-weather",
+      "bounds": {
+        "left": 2.71,
+        "top": 0.67,
+        "right": 23,
+        "bottom": 21.5
+      },
+      "margins": {
+        "left": 2.71,
+        "top": 0.67,
+        "right": 1,
+        "bottom": 2.5
+      },
+      "minMargin": 0.67,
+      "width": 20.29,
+      "height": 20.83,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "fan-ranking",
+      "bounds": {
+        "left": 2,
+        "top": 0.68,
+        "right": 22,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 2,
+        "top": 0.68,
+        "right": 2,
+        "bottom": 2
+      },
+      "minMargin": 0.68,
+      "width": 20,
+      "height": 21.32,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "rotate-screen",
+      "bounds": {
+        "left": 0.68,
+        "top": 2.14,
+        "right": 23.32,
+        "bottom": 21.86
+      },
+      "margins": {
+        "left": 0.68,
+        "top": 2.14,
+        "right": 0.68,
+        "bottom": 2.14
+      },
+      "minMargin": 0.68,
+      "width": 22.64,
+      "height": 19.72,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "droplet-precautions",
+      "bounds": {
+        "left": 1.75,
+        "top": 2.5,
+        "right": 23.31,
+        "bottom": 22
+      },
+      "margins": {
+        "left": 1.75,
+        "top": 2.5,
+        "right": 0.69,
+        "bottom": 2
+      },
+      "minMargin": 0.69,
+      "width": 21.56,
+      "height": 19.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    },
+    {
+      "name": "repeater",
+      "bounds": {
+        "left": 0.69,
+        "top": 5,
+        "right": 23.31,
+        "bottom": 22.5
+      },
+      "margins": {
+        "left": 0.69,
+        "top": 5,
+        "right": 0.69,
+        "bottom": 1.5
+      },
+      "minMargin": 0.69,
+      "width": 22.62,
+      "height": 17.5,
+      "outsidePreferredKeyline": true,
+      "tight": true
+    }
+  ]
+}

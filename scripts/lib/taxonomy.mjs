@@ -1,4 +1,4 @@
-// Parsers for the plan docs (docs/*-icon-library.md), shared by the taxonomy and import scripts.
+// Parsers for the plan docs (docs/library-*-icon.md), shared by the taxonomy and import scripts.
 
 /**
  * Numbered "<heading>N. Title" blocks with "- name" lists, plus lines of ```text blocks when

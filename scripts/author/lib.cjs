@@ -225,8 +225,14 @@ function duotoneSvg(secondary, prims) {
 function renderIcon(def) {
   const out = {};
   for (const [weight, w] of Object.entries(STROKE_WIDTHS)) out[weight] = strokeSvg(def.stroke, w);
-  out.fill = fillSvg(def.fill(h));
-  out.duotone = duotoneSvg(def.secondary(h), def.stroke);
+
+  const fillItem = def.fill(h);
+  out.fill = fillSvg(fillItem);
+  fillItem.remove();
+
+  const secondaryItem = def.secondary(h);
+  out.duotone = duotoneSvg(secondaryItem, def.stroke);
+  secondaryItem.remove();
   return out;
 }
 
@@ -278,8 +284,42 @@ function clipPrims(prims, knock) {
   return out;
 }
 
+/** Shared 24x24 keyline tokens for authoring and review tooling. */
+const KEYLINE = {
+  canvas: 24,
+  cx: 12,
+  cy: 12,
+  preferredMin: 2,
+  preferredMax: 22,
+  absoluteMin: 0,
+  absoluteMax: 24,
+};
+
 /** Badge zone: bottom-right, so the base silhouette still reads first. */
-const BADGE = { cx: 18, cy: 18, clip: 6.25, fillClip: 6, secondaryClip: 5.5 };
+const BADGE = {
+  cx: 18,
+  cy: 18,
+  clip: 6.25,
+  fillClip: 6,
+  secondaryClip: 5.5,
+  glyphMin: 14.5,
+  glyphMax: 21.5,
+};
+
+/** Canonical off-state slash and knockout channel. */
+const SLASH = {
+  x1: 4,
+  y1: 4,
+  x2: 20,
+  y2: 20,
+  channelX1: 2,
+  channelY1: 2,
+  channelX2: 22,
+  channelY2: 22,
+  channelWidth: 4.5,
+  fillChannelWidth: 5,
+  secondaryChannelWidth: 4,
+};
 
 /**
  * Badge glyphs drawn in the 24 grid around (18, 18). Each has stroke prims and a fill shape.
@@ -355,8 +395,8 @@ function withBadge(base, badgeName, overrides) {
 
 /** Compose `<base>-off`: a diagonal slash with a clear channel cut through the base. */
 function withSlash(base, overrides) {
-  const slash = P.line(4, 4, 20, 20);
-  const channel = band(P.line(2, 2, 22, 22), 4.5);
+  const slash = P.line(SLASH.x1, SLASH.y1, SLASH.x2, SLASH.y2);
+  const channel = band(P.line(SLASH.channelX1, SLASH.channelY1, SLASH.channelX2, SLASH.channelY2), SLASH.channelWidth);
   const stroke = [...clipPrims(base.stroke, channel), slash];
   channel.remove();
   return {
@@ -365,9 +405,13 @@ function withSlash(base, overrides) {
     // A variant is a new name: it never inherits its base's aliases.
     aliases: overrides?.aliases,
     stroke,
-    fill: (hh) => union(sub(base.fill(hh), band(P.line(1.5, 1.5, 22.5, 22.5), 5)), band(P.line(4, 4, 20, 20), 2.5)),
-    secondary: (hh) => sub(base.secondary(hh), band(P.line(1.5, 1.5, 22.5, 22.5), 4)),
+    fill: (hh) =>
+      union(
+        sub(base.fill(hh), band(P.line(1.5, 1.5, 22.5, 22.5), SLASH.fillChannelWidth)),
+        band(P.line(SLASH.x1, SLASH.y1, SLASH.x2, SLASH.y2), 2.5),
+      ),
+    secondary: (hh) => sub(base.secondary(hh), band(P.line(1.5, 1.5, 22.5, 22.5), SLASH.secondaryChannelWidth)),
   };
 }
 
-module.exports = { P, h, renderIcon, rotateDef, rpolyD, fmt, paper, clipPrims, withBadge, withSlash, BADGES };
+module.exports = { P, h, renderIcon, rotateDef, rpolyD, fmt, paper, clipPrims, withBadge, withSlash, KEYLINE, BADGE, BADGES, SLASH };

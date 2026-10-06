@@ -190,7 +190,7 @@ const RUGBY = (() => {
   };
   return xfGroup(g, M().rotate(-45, 12, 12));
 })();
-const rugbyAt = (cx, cy, s, deg = 0) => xfGroup(RUGBY, M().translate(cx - 12, cy - 12).rotate(deg, 12, 12).scale(s, 12, 12));
+const rugbyAt = (cx, cy, s, deg = 0) => xfGroup(RUGBY, M().translate(cx - 12, cy - 12).rotate(deg, 12, 12).scale(s, H.pt(12, 12)));
 /** Small plain rugby ball (no seams) for figures. */
 const miniRugby = (cx, cy, deg = -30, len = 6, wid = 3.6) => {
   const hl = len / 2;
@@ -224,7 +224,7 @@ const GLOVE = {
 const PIN_D =
   "M12 2.5c1.55 0 2.35 1.25 2.35 2.8 0 1.55-.95 2.35-.95 3.55 0 1.4 3.1 3.6 3.1 7.4 0 2.35-.75 3.95-1.75 4.95h-5.5c-1-1-1.75-2.6-1.75-4.95 0-3.8 3.1-6 3.1-7.4 0-1.2-.95-2-.95-3.55 0-1.55.8-2.8 2.35-2.8Z";
 const PIN = { solid: [P.d(PIN_D)], inner: [P.line(10.9, 8, 13.1, 8)] };
-const pinAt = (cx, cy, s, deg = 0) => xfGroup(PIN, M().translate(cx - 12, cy - 12).rotate(deg, 12, 12).scale(s, 12, 12));
+const pinAt = (cx, cy, s, deg = 0) => xfGroup(PIN, M().translate(cx - 12, cy - 12).rotate(deg, 12, 12).scale(s, H.pt(12, 12)));
 
 // Squash racket: closed teardrop head with a short handle.
 const SQ_HEAD = "M12 2.5c3.5 0 5.75 2.7 5.75 6.3 0 3.4-2.4 6.2-4.6 8.2h-2.3c-2.2-2-4.6-4.8-4.6-8.2 0-3.6 2.25-6.3 5.75-6.3Z";
@@ -267,7 +267,7 @@ const stick = mk("ice-hockey-stick", ["hockey stick", "ice hockey stick", "冰�
 layered("ice-hockey", ["ice hockey", "hockey", "冰球", "冰上曲棍球"], [STICK, { solid: [P.rect(14.25, 18, 6.5, 2.75, 1.375)] }]);
 {
   // Puck in flight with speed lines.
-  const puck = xfGroup(PUCK, M().translate(3, 0).scale(0.62, 12, 12));
+  const puck = xfGroup(PUCK, M().translate(3, 0).scale(0.62, H.pt(12, 12)));
   mk("ice-hockey-shot", ["hockey shot", "slapshot", "shoot", "射门", "击球", "大力射门"], {
     ...puck,
     lines: [P.line(2.5, 8.5, 7.5, 8.5), P.line(3.5, 12, 8.25, 12), P.line(2.5, 15.5, 7.5, 15.5)],
@@ -513,7 +513,7 @@ const BAT = xfGroup(
   M().rotate(45, 12, 12),
 );
 const bat = mk("cricket-bat", ["cricket bat", "bat", "板球拍", "球板"], { ...BAT });
-layered("cricket", ["cricket", "bat and ball", "板球", "板球运动"], [xfGroup(BAT, M().translate(-1.5, -1.5).scale(0.95, 12, 12)), { solid: [P.circle(17.5, 17.5, 3)] }]);
+layered("cricket", ["cricket", "bat and ball", "板球", "板球运动"], [xfGroup(BAT, M().translate(-1.5, -1.5).scale(0.95, H.pt(12, 12))), { solid: [P.circle(17.5, 17.5, 3)] }]);
 mk("cricket-wicket", ["wicket", "stumps", "bails", "三柱门", "球门柱", "横木"], {
   lines: [P.line(8, 7, 8, 21.5), P.line(12, 7, 12, 21.5), P.line(16, 7, 16, 21.5), P.line(7.75, 3.75, 10.75, 3.75), P.line(13.25, 3.75, 16.25, 3.75)],
   sec: (h) => h.rrect(8, 7, 8, 14.5, 0),
@@ -698,7 +698,7 @@ athlete(
   { solid: [P.circle(17.5, 16, 2)] },
 );
 {
-  const ball = xfGroup(HANDBALL, M().translate(-5.5, 4.5).scale(0.42, 12, 12));
+  const ball = xfGroup(HANDBALL, M().translate(-5.5, 4.5).scale(0.42, H.pt(12, 12)));
   mk("handball-pass", ["handball pass", "pass", "传球", "手球传球"], {
     ...ball,
     lines: [P.d("M9.75 13.75C11.5 9 15.5 6 20.5 5.75"), head([18.25, 5.6], [20.5, 5.75])],
@@ -738,7 +738,7 @@ mk("squash-wall", ["front wall", "squash wall", "前墙", "壁球墙"], {
   knockW: 1.5,
 });
 {
-  const racket = xfGroup(SQ_RACKET, M().translate(-3, 3).scale(0.72, 12, 12));
+  const racket = xfGroup(SQ_RACKET, M().translate(-3, 3).scale(0.72, H.pt(12, 12)));
   mk("squash-serve", ["serve", "squash serve", "发球", "壁球发球"], {
     solid: [...racket.solid, P.circle(17.5, 5.5, 2)],
     lines: [...racket.lines, P.line(15.5, 9.5, 17, 8.25)],
@@ -761,7 +761,7 @@ mk("bowling-ball", ["bowling ball", "保龄球"], { ...BOWL_BALL });
 mk("bowling-pin", ["bowling pin", "skittle", "保龄球瓶", "球瓶"], { ...PIN, knockW: 1.5 });
 layered("bowling-pins", ["bowling pins", "pin set", "保龄球瓶", "球瓶组"], [pinAt(6.75, 11, 0.78), pinAt(17.25, 11, 0.78), pinAt(12, 12.5, 0.9)],
 );
-layered("bowling", ["bowling", "ten pin", "保龄球", "保龄球运动"], [pinAt(8.5, 11.75, 0.95), xfGroup(BOWL_BALL, M().translate(4.75, 5).scale(0.52, 12, 12))],
+layered("bowling", ["bowling", "ten pin", "保龄球", "保龄球运动"], [pinAt(8.5, 11.75, 0.95), xfGroup(BOWL_BALL, M().translate(4.75, 5).scale(0.52, H.pt(12, 12)))],
 );
 mk("bowling-lane", ["bowling lane", "alley", "球道", "保龄球道"], {
   solid: [P.d(rpolyD([[9, 2.5], [15, 2.5], [20.5, 21.5], [3.5, 21.5]], 1))],
@@ -776,8 +776,8 @@ mk("bowling-lane", ["bowling lane", "alley", "球道", "保龄球道"], {
 });
 layered("bowling-strike", ["strike", "bowling strike", "全中", "一击全倒"], [
     pinAt(15.5, 9.25, 0.62, 28),
-    pinAt(19.5, 13.5, 0.55, 60),
-    xfGroup(BOWL_BALL, M().translate(-5, 4.5).scale(0.5, 12, 12)),
+    pinAt(18.25, 13.5, 0.52, 60),
+    xfGroup(BOWL_BALL, M().translate(-5, 4.5).scale(0.5, H.pt(12, 12))),
   ],
 );
 mk("bowling-spare", ["spare", "bowling spare", "补中", "补全中"], {
@@ -858,12 +858,12 @@ const dartboard = mk("dartboard", ["dartboard", "dart board", "飞镖盘", "镖�
   knockW: 1.25,
 });
 {
-  const d = xfGroup(DART, M().translate(5, -5).scale(0.62, 12, 12));
+  const d = xfGroup(DART, M().translate(5, -5).scale(0.62, H.pt(12, 12)));
   const board = { solid: [P.circle(10.5, 13.5, 8)], inner: [P.circle(10.5, 13.5, 4)] };
   layered("darts", ["darts", "dart game", "飞镖", "掷飞镖"], [board, { ...d, solid: d.solid, lines: [...d.lines, P.line(10.5, 13.5, 12.5, 11.5)] }]);
 }
 {
-  const d = xfGroup(DART, M().translate(-2.5, 2.5).scale(0.8, 12, 12));
+  const d = xfGroup(DART, M().translate(-2.5, 2.5).scale(0.8, H.pt(12, 12)));
   mk("darts-throw", ["dart throw", "throw", "掷镖", "投掷"], {
     ...d,
     lines: [...d.lines, P.line(14.5, 3, 18, 3), P.line(21, 6, 21, 9.5), P.line(18.5, 4.75, 19.25, 4)],
@@ -991,7 +991,7 @@ mk("biathlon-target", ["biathlon target", "five targets", "冬季两项靶", "�
 // §23 Boxing
 // ---------------------------------------------------------------------------------------------
 const glove = mk("boxing-glove", ["boxing glove", "glove", "拳击手套", "手套"], { ...GLOVE, knockW: 1.5 });
-layered("boxing-gloves", ["boxing gloves", "pair of gloves", "boxing", "拳击手套", "拳击"], [xfGroup(GLOVE, M().translate(-4.25, -2).scale(0.8, 12, 12)), xfGroup(GLOVE, M().translate(4, 2).scale(-0.8, 0.8, 12, 12))],
+layered("boxing-gloves", ["boxing gloves", "pair of gloves", "boxing", "拳击手套", "拳击"], [xfGroup(GLOVE, M().translate(-4.25, -2).scale(0.8, H.pt(12, 12))), xfGroup(GLOVE, M().translate(4, 2).scale(-0.8, 0.8, 12, 12))],
 );
 mk("boxing-ring", ["boxing ring", "ring", "拳击台", "擂台"], {
   solid: [P.rect(2.5, 17, 19, 4, 1)],
@@ -1005,7 +1005,7 @@ mk("boxing-bag", ["punching bag", "heavy bag", "沙袋", "拳击沙袋"], {
   knockW: 1.5,
 });
 {
-  const side = (dx, dy, deg, s = 0.78) => xfGroup(GLOVE, M().translate(dx, dy).rotate(deg, 12, 12).scale(s, 12, 12));
+  const side = (dx, dy, deg, s = 0.78) => xfGroup(GLOVE, M().translate(dx, dy).rotate(deg, 12, 12).scale(s, H.pt(12, 12)));
   const g1 = side(3, 0, 90);
   mk("boxing-punch", ["punch", "jab", "strike", "出拳", "直拳", "击打"], {
     ...g1,
@@ -1193,7 +1193,7 @@ athlete(
   // Tap out: an open hand with tap marks.
   const outline =
     "M8 14.5V6a1.5 1.5 0 0 1 3 0V4.5a1.5 1.5 0 0 1 3 0V6a1.5 1.5 0 0 1 3 0v3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2L4 15a1.6 1.6 0 0 1 2.4-2.1Z";
-  const m = M().translate(2, 0).scale(0.82, 12, 13);
+  const m = M().translate(2, 0).scale(0.82, H.pt(12, 13));
   const hand = xf([P.d(outline)], m)[0];
   const gaps = xf([P.line(11, 6, 11, 11.5), P.line(14, 6, 14, 11.5), P.line(17, 9.5, 17, 12)], m);
   mk("mma-submission", ["submission", "tap out", "choke", "armbar", "降服", "拍地认输", "锁技", "裸绞", "十字固"], {

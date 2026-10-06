@@ -1123,7 +1123,7 @@ mk({
   innerW: 1.3,
 });
 {
-  const pd = paddle(8, 15, 135, 4.25);
+  const pd = paddle(9, 15, 135, 4.25);
   const arrow = [P.line(16, 17, 16, 10), P.poly([[13.75, 12.25], [16, 10], [18.25, 12.25]])];
   add({
     name: "table-tennis-serve",
@@ -1134,7 +1134,7 @@ mk({
   });
 }
 {
-  const pd = paddle(8, 8, 135, 4.5);
+  const pd = paddle(9, 9, 135, 4.5);
   const speed = [P.line(12.5, 15.5, 14.25, 17.25), P.line(15.5, 12.5, 17.25, 14.25)];
   add({
     name: "table-tennis-smash",
@@ -1238,11 +1238,11 @@ club("golf-putter", ["putter", "putting club", "推杆"], [[15, 2.5], [10, 17.5]
   });
 }
 {
-  const fairway = "M5 21C5.5 15 9 13.5 12 12.5s4.5-2.5 4.5-4.5";
-  const shape = H.union(H.bandD(fairway, 6), H.disc(16.5, 7.5, 4));
+  const fairway = "M5.5 20.25C6 15 9.25 13.5 12 12.5s4-2.5 4-4.5";
+  const shape = H.union(H.bandD(fairway, 5), H.disc(16, 7.5, 3.5));
   const outline = P.d(toD(shape));
-  const pole = P.line(16.5, 9, 16.5, 2.5);
-  const flag = P.poly([[16.5, 2.5], [20.5, 4], [16.5, 5.5]], true);
+  const pole = P.line(16, 9, 16, 2.5);
+  const flag = P.poly([[16, 2.5], [20, 4], [16, 5.5]], true);
   mk({
     name: "golf-course",
     tags: ["golf course", "links", "hole layout", "高尔夫球场", "球场"],
@@ -1252,13 +1252,13 @@ club("golf-putter", ["putter", "putting club", "推杆"], [[15, 2.5], [10, 17.5]
   });
 }
 {
-  const center = "M6.5 21.5C6.5 15 17.5 9 17.5 2.5";
-  const outline = P.d(toD(H.bandD(center, 7.5)));
+  const center = "M7.5 20C7.5 15 16.5 9 16.5 4";
+  const outline = P.d(toD(H.bandD(center, 5.5)));
   const path = new paper.Path(center);
   const stripes = [0.3, 0.5, 0.7].map((t) => {
     const off = path.length * t;
     const p = path.getPointAt(off);
-    const n = path.getNormalAt(off).normalize(3.75);
+    const n = path.getNormalAt(off).normalize(2.75);
     return P.line(p.x - n.x, p.y - n.y, p.x + n.x, p.y + n.y);
   });
   path.remove();

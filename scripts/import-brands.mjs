@@ -1,4 +1,4 @@
-// Imports brand logos for docs/brand-icon-library.md from the simple-icons package, whose
+// Imports brand logos for docs/library-brand-icon.md from the simple-icons package, whose
 // SVGs are traced from each brand's official assets and carry the official brand colour.
 // Logos are never redrawn here: the path data is copied as-is.
 //
@@ -16,7 +16,7 @@ import process from "node:process";
 import { parseSections } from "./lib/taxonomy.mjs";
 
 const root = process.cwd();
-const docPath = path.join(root, "docs", "brand-icon-library.md");
+const docPath = path.join(root, "docs", "library-brand-icon.md");
 const brandsDir = path.join(root, "brands");
 const catalogPath = path.join(root, "catalog", "brands.json");
 const si = JSON.parse(fs.readFileSync(path.join(root, "node_modules", "simple-icons", "data", "simple-icons.json"), "utf8"));

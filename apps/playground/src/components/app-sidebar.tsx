@@ -1,6 +1,5 @@
 import type { ComponentProps } from "react";
 import { GearSixIcon } from "@phosphor-icons/react";
-import { Grid4 } from "@hertls/icons-react";
 
 import { NavBrands } from "@/components/nav-brands";
 import { NavMain, type NavItem } from "@/components/nav-main";
@@ -53,9 +52,13 @@ export function AppSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" className="before:hidden" onClick={() => select(items[0].value)}>
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <Grid4 size={20} weight="bold" />
-              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}hertls-logo.svg`}
+                alt="Hertls Logo"
+                width={32}
+                height={32}
+                className="size-8 shrink-0 object-contain"
+              />
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-heading font-semibold">Hertls Icons</span>
                 <span className="truncate text-xs text-muted-foreground tabular-nums">

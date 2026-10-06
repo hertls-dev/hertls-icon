@@ -172,7 +172,7 @@ add(withBadge(from(monitoring, "metric"), "search", { name: "analysis", tags: ["
     name: "chart-heatmap",
     tags: ["heatmap", "heat map", "density", "热力图", "热度", "密度"],
     stroke: cells.flatMap((c) =>
-      c.hot ? [P.rect(c.x, c.y, 3.5, 3.5, 1), P.dot(c.x + 1.75, c.y + 1.75, 0.75)] : [P.dot(c.x + 1.75, c.y + 1.75, 0.25)],
+      c.hot ? [P.rect(c.x, c.y, 3.5, 3.5, 1)] : [P.dot(c.x + 1.75, c.y + 1.75, 0.4)],
     ),
     fill: (h) =>
       h.union(cells.map((c) => (c.hot ? h.rrect(c.x - 0.9, c.y - 0.9, 5.3, 5.3, 1.6) : h.disc(c.x + 1.75, c.y + 1.75, 1.4)))),

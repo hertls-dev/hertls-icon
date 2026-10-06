@@ -134,7 +134,7 @@ variant(vr, G.play, "vr-video", ["vr video", "immersive video", "VR 视频", "�
 // ---------- vr-180 / vr-360 ----------
 {
   const arc = P.d("M3 14.5a9 9 0 0 1 18 0");
-  const heads = [P.poly([[1, 12.5], [3, 14.5], [5, 12.5]]), P.poly([[19, 12.5], [21, 14.5], [23, 12.5]])];
+  const heads = [P.poly([[1.5, 12.5], [3.25, 14.5], [5, 12.5]]), P.poly([[19, 12.5], [20.75, 14.5], [22.5, 12.5]])];
   const eye = P.circle(12, 14.5, 2);
   const horizon = P.line(4, 19.5, 20, 19.5);
   add({
@@ -158,6 +158,13 @@ variant(vr, G.play, "vr-video", ["vr video", "immersive video", "VR 视频", "�
     secondary: (h) => h.disc(12, 12, 3.75),
   });
 }
+variant(defs.find((d) => d.name === "vr-360"), G.play, "video-360", [
+  "360 video",
+  "360 degree video",
+  "spherical video",
+  "360 视频",
+  "全景视频",
+]);
 
 // ---------- panorama-360: cylinder with a horizon ----------
 {
@@ -173,6 +180,13 @@ variant(vr, G.play, "vr-video", ["vr video", "immersive video", "VR 视频", "�
     secondary: (h) => h.areaD(silhouette),
   });
 }
+variant(defs.find((d) => d.name === "panorama-360"), G.image, "photo-360", [
+  "360 photo",
+  "360 degree photo",
+  "spherical photo",
+  "360 照片",
+  "全景照片",
+]);
 
 // ---------- cubes: ar (scan corners), ar-camera (phone), ar-object (shadow) ----------
 const hexPts = (cx, cy, r) => [[cx, cy - r], [cx + r * 0.87, cy - r / 2], [cx + r * 0.87, cy + r / 2], [cx, cy + r], [cx - r * 0.87, cy + r / 2], [cx - r * 0.87, cy - r / 2]];

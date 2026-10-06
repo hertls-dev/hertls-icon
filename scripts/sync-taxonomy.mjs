@@ -1,9 +1,12 @@
 // Derives top-level categories' sections from the plan docs and files each entry under the
 // sections that list it:
-//   system <- docs/system-icon-library.md ("## N. Title" sections + the series chapter), icons
-//   media  <- docs/media-icon-library.md  ("## N. Title" sections listing ```text blocks), icons
-//   sports <- docs/sports-icon-library.md ("# N. Title" sections listing ```text blocks), icons
-//   logos  <- docs/brand-icon-library.md  ("### N. Title" sections), brands in catalog/brands.json
+//   system <- docs/library-admin-icon.md ("## N. Title" sections + the series chapter), icons
+//   media  <- docs/library-media-icon.md  ("## N. Title" sections listing ```text blocks), icons
+//   sports <- docs/library-sports-icon.md ("# N. Title" sections listing ```text blocks), icons
+//   home    <- docs/library-home-icon.md      ("## N. Title" bilingual bullet sections), icons
+//   devices <- docs/library-industrial-equipment-icon.md ("## N. Title" bilingual bullet sections), icons
+//   medical <- docs/library-medical-healthcare-icon.md ("## N. Title" bilingual bullet sections), icons
+//   logos   <- docs/library-brand-icon.md     ("### N. Title" sections), brands in catalog/brands.json
 // The section registry lives in catalog/icons.json for both.
 //
 //   node scripts/sync-taxonomy.mjs           update catalog/icons.json
@@ -27,10 +30,25 @@ const brandCatalog = brandsRaw ? JSON.parse(brandsRaw) : { brands: {} };
 // Brand logos live apart from UI icons (x, signal and docker exist in both), so each tree only
 // files its own entries.
 const TREES = [
-  { parent: "system", doc: "docs/system-icon-library.md", heading: "## ", series: true, entries: catalog.icons },
-  { parent: "media", doc: "docs/media-icon-library.md", heading: "## ", textBlocks: true, entries: catalog.icons },
-  { parent: "sports", doc: "docs/sports-icon-library.md", heading: "# ", textBlocks: true, entries: catalog.icons },
-  { parent: "logos", doc: "docs/brand-icon-library.md", heading: "### ", entries: brandCatalog.brands },
+  { parent: "system", doc: "docs/library-admin-icon.md", heading: "## ", series: true, entries: catalog.icons },
+  { parent: "media", doc: "docs/library-media-icon.md", heading: "## ", textBlocks: true, entries: catalog.icons },
+  { parent: "sports", doc: "docs/library-sports-icon.md", heading: "# ", textBlocks: true, entries: catalog.icons },
+  { parent: "home", doc: "docs/library-home-icon.md", heading: "## ", entries: catalog.icons },
+  {
+    parent: "devices",
+    doc: "docs/library-industrial-equipment-icon.md",
+    heading: "## ",
+    retainOrphans: false,
+    entries: catalog.icons,
+  },
+  {
+    parent: "medical",
+    doc: "docs/library-medical-healthcare-icon.md",
+    heading: "## ",
+    retainOrphans: false,
+    entries: catalog.icons,
+  },
+  { parent: "logos", doc: "docs/library-brand-icon.md", heading: "### ", entries: brandCatalog.brands },
 ];
 
 // Lookup by any icon key (name or alias), so a series base like "customer" (an alias of user)
@@ -38,7 +56,7 @@ const TREES = [
 const keysOf = new Map();
 for (const meta of Object.values(catalog.icons)) for (const k of [meta.name, ...meta.aliases]) keysOf.set(k, [meta.name, ...meta.aliases]);
 
-function syncTree({ parent, doc, heading, textBlocks, series, entries }) {
+function syncTree({ parent, doc, heading, textBlocks, series, retainOrphans = true, entries }) {
   const markdown = fs.readFileSync(path.join(root, doc), "utf8");
   const sections = parseSections(markdown, parent, heading, textBlocks);
   const docNames = new Set(sections.flatMap((s) => s.names));
@@ -59,8 +77,10 @@ function syncTree({ parent, doc, heading, textBlocks, series, entries }) {
   const categories = {};
   for (const [id, meta] of Object.entries(catalog.categories)) {
     if (isChild(id)) continue;
-    categories[id] = meta;
+    categories[id] = id === parent ? { ...meta } : meta;
     if (id !== parent) continue;
+    // A doc-driven parent is a container; its ordered entries live in the generated sections.
+    delete categories[id].members;
     for (const section of sections) {
       const existing = catalog.categories[section.id];
       categories[section.id] = {
@@ -85,7 +105,7 @@ function syncTree({ parent, doc, heading, textBlocks, series, entries }) {
     if (found.length) meta.categories = [...others, ...found];
     else if (wasInTree) {
       orphans.push(meta.name);
-      meta.categories = [...others, parent];
+      meta.categories = retainOrphans ? [...others, parent] : others;
     }
   }
   catalog.categories = categories;
@@ -96,7 +116,10 @@ function syncTree({ parent, doc, heading, textBlocks, series, entries }) {
     `Taxonomy ${parent}: ${sections.length} sections, ${covered.size}/${allNames.size} names covered` +
       (seriesCount ? ` (${docNames.size} section names + ${seriesCount} series variants).` : "."),
   );
-  if (orphans.length) console.log(`Not in ${doc} (still filed under "${parent}"): ${orphans.join(", ")}`);
+  if (orphans.length) {
+    const action = retainOrphans ? `still filed under "${parent}"` : `removed from "${parent}"`;
+    console.log(`Not in ${doc} (${action}): ${orphans.join(", ")}`);
+  }
 }
 
 for (const tree of TREES) syncTree(tree);

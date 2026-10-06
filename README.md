@@ -80,11 +80,11 @@ npm run author -- --preview sets/20-actions.cjs   # review sheet only, writes no
 
 Existing icons are only overwritten when named. Catalog entries are added for new icons only, so categories and tags edited later are kept. Review every weight in `dist/author/sheet.html`, then run `npm run generate` and `npm run validate`.
 
-Category sections come from the plan docs: `system` from `docs/system-icon-library.md`, `media` from `docs/media-icon-library.md`, `sports` from `docs/sports-icon-library.md` and `logos` (brand logos) from `docs/brand-icon-library.md`. `npm run taxonomy` (also run by `npm run author`) files each icon under every section that lists its name or an alias, and `npm run validate` fails if the catalog is out of sync. Brand sections only match brand logos (`catalog/brands.json`), so UI icons such as `x` or `signal` never become brand logos.
+Category sections come from the plan docs: `system` from `docs/library-admin-icon.md`, `media` from `docs/library-media-icon.md`, `sports` from `docs/library-sports-icon.md` and `logos` (brand logos) from `docs/library-brand-icon.md`. `npm run taxonomy` (also run by `npm run author`) files each icon under every section that lists its name or an alias, and `npm run validate` fails if the catalog is out of sync. Brand sections only match brand logos (`catalog/brands.json`), so UI icons such as `x` or `signal` never become brand logos.
 
 ## Brand logos
 
-Third-party logos are kept apart from the weighted icon family, as `docs/brand-icon-library.md` requires: `brands/<name>.svg` holds the official mark (one 24×24 path, never redrawn), `catalog/brands.json` records its title, official colour, source and usage guidelines, and React renders it with `BrandIcon`.
+Third-party logos are kept apart from the weighted icon family, as `docs/library-brand-icon.md` requires: `brands/<name>.svg` holds the official mark (one 24×24 path, never redrawn), `catalog/brands.json` records its title, official colour, source and usage guidelines, and React renders it with `BrandIcon`.
 
 ```tsx
 import { BrandIcon } from "@hertls/icons-react";

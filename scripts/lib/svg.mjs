@@ -34,6 +34,17 @@ export function parseSvg(svg, file) {
   return { rootAttrs, nodes };
 }
 
+const COMPONENT_NAME_OVERRIDES = {
+  stockout: "StockoutState",
+};
+
 export function toPascalCase(name) {
-  return name.replace(/(^|-)([a-z0-9])/g, (_, __, ch) => ch.toUpperCase());
+  if (COMPONENT_NAME_OVERRIDES[name]) return COMPONENT_NAME_OVERRIDES[name];
+  const pascal = name.replace(/(^|-)([a-z0-9])/g, (_, __, ch) => ch.toUpperCase());
+  // Every component is also exported as <Name>Icon. A literal "-icon" key therefore needs a
+  // distinct component identifier or it collides with the base icon's convenience export.
+  if (name.endsWith("-icon")) return `${pascal}Mark`;
+  // Direct icon keys may follow established technical names such as 3d-camera or 5g-gateway.
+  // Prefix numeric-leading component names so generated TypeScript identifiers stay valid.
+  return /^\d/.test(pascal) ? `Icon${pascal}` : pascal;
 }

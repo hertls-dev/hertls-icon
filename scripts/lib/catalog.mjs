@@ -16,6 +16,7 @@ export function checkCatalog(catalog, schema) {
   const categories = catalog.categories ?? {};
   const icons = catalog.icons ?? {};
   const pascalOwners = new Map();
+  const componentFileOwners = new Map();
   const claim = (exportName, owner) => {
     if (pascalOwners.has(exportName)) {
       errors.push(`${owner}: export ${exportName} collides with ${pascalOwners.get(exportName)}`);
@@ -36,6 +37,15 @@ export function checkCatalog(catalog, schema) {
       errors.push(`${name}: pascalName should be ${toPascalCase(name)}, got ${meta.pascalName}`);
     }
     // Components are written to <PascalName>.tsx next to index.ts; macOS/Windows disks are case-insensitive.
+    const componentFile = meta.pascalName.toLowerCase();
+    const previousComponent = componentFileOwners.get(componentFile);
+    if (previousComponent && previousComponent.pascalName !== meta.pascalName) {
+      errors.push(
+        `${name}: component file ${meta.pascalName}.tsx collides case-insensitively with ${previousComponent.pascalName}.tsx from ${previousComponent.name}`,
+      );
+    } else if (!previousComponent) {
+      componentFileOwners.set(componentFile, { name, pascalName: meta.pascalName });
+    }
     if (meta.pascalName.toLowerCase() === "index") errors.push(`${name}: "${name}" is reserved (clashes with index.ts)`);
     // Every icon is exported as both <Name> and <Name>Icon; neither may be taken twice.
     for (const exportName of [meta.pascalName, `${meta.pascalName}Icon`]) claim(exportName, name);

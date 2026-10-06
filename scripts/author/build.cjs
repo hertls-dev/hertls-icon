@@ -47,7 +47,11 @@ async function main() {
   const args = process.argv.slice(2);
   const previewAt = args.indexOf("--preview");
   if (previewAt !== -1) {
-    const file = path.resolve(__dirname, args[previewAt + 1]);
+    const previewArg = args[previewAt + 1];
+    if (!previewArg) throw new Error("--preview requires a set path");
+    const file = previewArg.startsWith("scripts/author/")
+      ? path.resolve(root, previewArg)
+      : path.resolve(__dirname, previewArg);
     const outAt = args.indexOf("--out");
     const out = outAt !== -1 ? path.resolve(args[outAt + 1]) : path.join(root, "dist", "author", `${path.basename(file, ".cjs")}.html`);
     const set = loadSet(file);
@@ -70,11 +74,13 @@ async function main() {
   const rows = [];
 
   for (const def of defs) {
-    const svgs = renderIcon(def);
-    rows.push({ name: def.name, svgs });
-
     const exists = fs.existsSync(path.join(iconsDir, def.name));
     if (exists && !requested.has(def.name)) continue;
+
+    // Rendering fill/duotone geometry is the expensive step. Only render icons that will be
+    // written in this run; --preview remains the explicit way to render a whole source set.
+    const svgs = renderIcon(def);
+    rows.push({ name: def.name, svgs });
 
     fs.mkdirSync(path.join(iconsDir, def.name), { recursive: true });
     for (const weight of WEIGHTS) {
@@ -115,16 +121,20 @@ async function main() {
   }
 
   writeSheet(rows, sheetPath);
-  // New icons start in "system" or "media"; file them under their doc's sections.
+  // File new icons and domain names under the authoritative plan documents after source/catalog updates.
   if (written.length || aliasesChanged) {
-    require("node:child_process").execFileSync(process.execPath, [path.join(root, "scripts", "sync-taxonomy.mjs")], {
-      cwd: root,
-      stdio: "inherit",
-    });
+    const { execFileSync } = require("node:child_process");
+    for (const script of ["sync-equipment-names.mjs", "sync-medical-names.mjs", "sync-taxonomy.mjs"]) {
+      execFileSync(process.execPath, [path.join(root, "scripts", script)], {
+        cwd: root,
+        stdio: "inherit",
+      });
+    }
   }
+  const writtenSample = written.length > 20 ? `${written.slice(0, 20).join(", ")}, ...` : written.join(", ");
   console.log(
     written.length
-      ? `Wrote ${written.length} icon(s): ${written.join(", ")}. Next: npm run generate && npm run validate`
+      ? `Wrote ${written.length} icon(s): ${writtenSample} Next: npm run generate && npm run validate`
       : "No new icons to write (name existing icons to regenerate them).",
   );
   console.log(`Review sheet: ${path.relative(root, sheetPath)}`);

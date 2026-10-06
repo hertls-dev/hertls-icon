@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import paper from "paper";
 import { checkCatalog } from "./lib/catalog.mjs";
 import { ALLOWED_TAGS, DEFAULT_STROKE_WIDTH, ICON_WEIGHTS, parseSvg } from "./lib/svg.mjs";
 
@@ -13,6 +14,90 @@ const allowedElements = new Set(["svg", ...ALLOWED_TAGS]);
 const forbidden = [/<script\b/i, /\son\w+\s*=/i, /<filter\b/i, /<mask\b/i, /<text\b/i, /<defs\b/i, /\stransform\s*=/i, /\sstyle\s*=/i, /\sid\s*=/i, /\shref\s*=/i, /url\(/i];
 const errors = checkCatalog(catalog, schema);
 let checked = 0;
+
+// Visual-canvas invariant from docs/spec-icon-drawing-system.md. Paper.js boolean/path
+// serialization can leave sub-pixel floating noise, so keep a 0.1-unit numerical tolerance;
+// anything larger is a real 24x24 overflow and should be fixed in author geometry.
+paper.setup(new paper.Size(24, 24));
+const BOUNDS_EPSILON = 0.1;
+
+function points(value) {
+  return String(value)
+    .trim()
+    .split(/\s+/)
+    .map((pair) => pair.split(",").map(Number));
+}
+
+function nodeItem(tag, attrs) {
+  switch (tag) {
+    case "path":
+      return paper.PathItem.create(String(attrs.d));
+    case "circle":
+      return new paper.Path.Circle(new paper.Point(Number(attrs.cx), Number(attrs.cy)), Number(attrs.r));
+    case "ellipse":
+      return new paper.Path.Ellipse({
+        center: [Number(attrs.cx), Number(attrs.cy)],
+        radius: [Number(attrs.rx), Number(attrs.ry)],
+      });
+    case "line":
+      return new paper.Path.Line(
+        new paper.Point(Number(attrs.x1), Number(attrs.y1)),
+        new paper.Point(Number(attrs.x2), Number(attrs.y2)),
+      );
+    case "polyline":
+      return new paper.Path({ segments: points(attrs.points), closed: false });
+    case "polygon":
+      return new paper.Path({ segments: points(attrs.points), closed: true });
+    case "rect": {
+      const rectangle = new paper.Rectangle(
+        Number(attrs.x),
+        Number(attrs.y),
+        Number(attrs.width),
+        Number(attrs.height),
+      );
+      const rx = Number(attrs.rx ?? 0);
+      const ry = Number(attrs.ry ?? attrs.rx ?? 0);
+      return rx || ry
+        ? new paper.Path.Rectangle({ rectangle, radius: new paper.Size(rx, ry) })
+        : new paper.Path.Rectangle(rectangle);
+    }
+    default:
+      throw new Error(`unsupported node ${tag}`);
+  }
+}
+
+function checkBounds(rootAttrs, nodes, id) {
+  for (const [tag, attrs] of nodes) {
+    let item;
+    try {
+      item = nodeItem(tag, attrs);
+      const bounds = item.bounds;
+      const stroke = attrs.stroke ?? rootAttrs.stroke;
+      const width = Number(attrs["stroke-width"] ?? rootAttrs["stroke-width"] ?? 0);
+      const half = stroke && stroke !== "none" ? width / 2 : 0;
+      const painted = {
+        left: bounds.left - half,
+        top: bounds.top - half,
+        right: bounds.right + half,
+        bottom: bounds.bottom + half,
+      };
+      const outside =
+        painted.left < -BOUNDS_EPSILON ||
+        painted.top < -BOUNDS_EPSILON ||
+        painted.right > 24 + BOUNDS_EPSILON ||
+        painted.bottom > 24 + BOUNDS_EPSILON;
+      if (outside) {
+        errors.push(
+          `${id}: ${tag} painted bounds ${painted.left.toFixed(2)},${painted.top.toFixed(2)}–${painted.right.toFixed(2)},${painted.bottom.toFixed(2)} exceed 0–24`,
+        );
+      }
+    } catch (error) {
+      errors.push(`${id}: cannot inspect ${tag} bounds: ${error.message}`);
+    } finally {
+      item?.remove();
+    }
+  }
+}
 
 for (const [name, meta] of Object.entries(catalog.icons)) {
   for (const weight of meta.weights) {
@@ -39,6 +124,7 @@ for (const [name, meta] of Object.entries(catalog.icons)) {
     const { rootAttrs, nodes } = parsed;
 
     if (rootAttrs.width !== 24 || rootAttrs.height !== 24) errors.push(`${id}: root width and height must be 24`);
+    checkBounds(rootAttrs, nodes, id);
     for (const pattern of forbidden) {
       if (pattern.test(svg)) errors.push(`${id}: contains forbidden SVG feature ${pattern}`);
     }
