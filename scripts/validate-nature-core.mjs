@@ -13,7 +13,7 @@ const natureNames = JSON.parse(fs.readFileSync(path.join(root, "catalog", "natur
 const generatedIndex = fs.readFileSync(path.join(root, "packages", "react", "src", "icons", "generated", "index.ts"), "utf8");
 const playgroundIconsSource = fs.readFileSync(path.join(root, "apps", "playground", "src", "lib", "icons.ts"), "utf8");
 const playgroundAppSource = fs.readFileSync(path.join(root, "apps", "playground", "src", "App.tsx"), "utf8");
-const completedSectionCount = 4;
+const completedSectionCount = 8;
 const scope = `01-${String(completedSectionCount).padStart(2, "0")}`;
 const sections = parseSections(fs.readFileSync(manifestPath, "utf8"), "nature", "## ").slice(0, completedSectionCount);
 

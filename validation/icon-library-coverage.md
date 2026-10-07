@@ -1,10 +1,10 @@
 # Hertls Icon Library Coverage
 
-Generated: 2026-10-07T09:37:04.433Z
+Generated: 2026-10-07T10:04:21.674Z
 
 ## Summary
 
-- Functional icons: **6178**
+- Functional icons: **6217**
 - Brand logos: **244**
 - Complete domains: **8/17**
 - Active domains complete: **6/6**
@@ -25,7 +25,7 @@ Generated: 2026-10-07T09:37:04.433Z
 | medical | P0 | COMPLETE | 42 | 665 | 620 | 563 | 57 | 0 | 0 | 0 | 0 | 620 | 100% | none |
 | transport | P0 | COMPLETE | 47 | 930 | 900 | 738 | 162 | 0 | 0 | 0 | 0 | 900 | 100% | none |
 | education | P0 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
-| nature | P0 | IMPLEMENTATION_PARTIAL | 50 | 667 | 653 | 113 | 15 | 525 | 0 | 0 | 0 | 128 | 19.6% | author_missing |
+| nature | P0 | IMPLEMENTATION_PARTIAL | 50 | 667 | 653 | 152 | 17 | 484 | 0 | 0 | 0 | 169 | 25.88% | author_missing |
 | food | P1 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
 | city | P1 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
 | people | P1 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
@@ -36,7 +36,7 @@ Generated: 2026-10-07T09:37:04.433Z
 
 ## Problem Keys
 
-- **nature:** desert:MISSING, cactus:MISSING, gobi:MISSING, badlands:MISSING, dry-riverbed:MISSING, weathered-rock:MISSING, sandstorm:MISSING, salt-flat:MISSING, scrubland:MISSING, camel:MISSING, conifer-forest:MISSING, deciduous-forest:MISSING, rainforest:MISSING, bamboo-forest:MISSING, woodland:MISSING, forest-path:MISSING, tree-stump:MISSING, fallen-leaves:MISSING, wood-log:MISSING, canopy:MISSING (+505 more)
+- **nature:** coast:MISSING, beach:MISSING, reef:MISSING, tide:MISSING, high-tide:MISSING, low-tide:MISSING, bay:MISSING, lagoon:MISSING, seabed:MISSING, deep-sea:MISSING, ocean-current:MISSING, seashell:MISSING, sea-level:MISSING, archipelago:MISSING, atoll:MISSING, glacier:MISSING, iceberg:MISSING, ice-sheet:MISSING, sea-ice:MISSING, permafrost:MISSING (+464 more)
 
 ## Exact Regular-Geometry Groups
 

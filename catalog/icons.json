@@ -22968,6 +22968,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "badlands": {
+      "name": "badlands",
+      "pascalName": "Badlands",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "badlands",
+        "荒地",
+        "eroded land",
+        "barren hills",
+        "劣地"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "badminton": {
       "name": "badminton",
       "pascalName": "Badminton",
@@ -23713,6 +23738,31 @@
       "aliases": [
         "latin-dance"
       ],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "bamboo-forest": {
+      "name": "bamboo-forest",
+      "pascalName": "BambooForest",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "bamboo forest",
+        "竹林",
+        "bamboo grove",
+        "bamboo stalks",
+        "竹子林"
+      ],
+      "aliases": [],
       "weights": [
         "thin",
         "light",
@@ -33234,6 +33284,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "cactus": {
+      "name": "cactus",
+      "pascalName": "Cactus",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "cactus",
+        "仙人掌",
+        "saguaro",
+        "desert plant",
+        "仙人球"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "cage": {
       "name": "cage",
       "pascalName": "Cage",
@@ -33710,6 +33785,32 @@
         "kcal",
         "消耗卡路里",
         "燃脂"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "camel": {
+      "name": "camel",
+      "pascalName": "Camel",
+      "categories": [
+        "nature-desert-drylands",
+        "nature-domestic-animals-species"
+      ],
+      "tags": [
+        "camel",
+        "骆驼",
+        "dromedary",
+        "desert camel",
+        "单峰驼"
       ],
       "aliases": [],
       "weights": [
@@ -34600,6 +34701,31 @@
       "aliases": [
         "canoe-race"
       ],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "canopy": {
+      "name": "canopy",
+      "pascalName": "Canopy",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "canopy",
+        "林冠",
+        "forest canopy",
+        "tree tops",
+        "树冠层"
+      ],
+      "aliases": [],
       "weights": [
         "thin",
         "light",
@@ -47150,6 +47276,32 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "creek": {
+      "name": "creek",
+      "pascalName": "Creek",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "creek",
+        "小溪",
+        "brook",
+        "stream",
+        "rivulet",
+        "溪流"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "crib": {
       "name": "crib",
       "pascalName": "Crib",
@@ -49302,6 +49454,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "dam": {
+      "name": "dam",
+      "pascalName": "Dam",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "dam",
+        "水坝",
+        "barrage",
+        "hydro dam",
+        "大坝"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "damage-check": {
       "name": "damage-check",
       "pascalName": "DamageCheck",
@@ -50423,6 +50600,31 @@
         "troubleshoot",
         "调试",
         "排错"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "deciduous-forest": {
+      "name": "deciduous-forest",
+      "pascalName": "DeciduousForest",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "deciduous forest",
+        "阔叶林",
+        "broadleaf forest",
+        "deciduous trees",
+        "落叶林"
       ],
       "aliases": [],
       "weights": [
@@ -52059,6 +52261,31 @@
         "clear selection",
         "取消选择",
         "取消全选"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "desert": {
+      "name": "desert",
+      "pascalName": "Desert",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "desert",
+        "沙漠",
+        "dunes",
+        "arid land",
+        "荒漠"
       ],
       "aliases": [],
       "weights": [
@@ -56393,6 +56620,32 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "dry-riverbed": {
+      "name": "dry-riverbed",
+      "pascalName": "DryRiverbed",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "dry riverbed",
+        "干涸河床",
+        "dry river",
+        "wadi",
+        "arroyo",
+        "干河"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "dryer": {
       "name": "dryer",
       "pascalName": "Dryer",
@@ -60004,6 +60257,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "estuary": {
+      "name": "estuary",
+      "pascalName": "Estuary",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "estuary",
+        "河口",
+        "river mouth",
+        "firth",
+        "入海口"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "eur": {
       "name": "eur",
       "pascalName": "Eur",
@@ -61884,6 +62162,31 @@
         "跌倒风险",
         "fall hazard",
         "fall prevention"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "fallen-leaves": {
+      "name": "fallen-leaves",
+      "pascalName": "FallenLeaves",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "fallen leaves",
+        "落叶",
+        "falling leaves",
+        "autumn leaves",
+        "落下的叶子"
       ],
       "aliases": [],
       "weights": [
@@ -69196,7 +69499,9 @@
         "树林",
         "松树"
       ],
-      "aliases": [],
+      "aliases": [
+        "conifer-forest"
+      ],
       "weights": [
         "thin",
         "light",
@@ -73269,6 +73574,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "geyser": {
+      "name": "geyser",
+      "pascalName": "Geyser",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "geyser",
+        "间歇泉",
+        "steam vent",
+        "eruption spring",
+        "喷泉"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "gif": {
       "name": "gif",
       "pascalName": "Gif",
@@ -74030,6 +74360,31 @@
         "uprights",
         "球门柱",
         "门柱"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "gobi": {
+      "name": "gobi",
+      "pascalName": "Gobi",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "gobi",
+        "戈壁",
+        "gravel desert",
+        "stony desert",
+        "砾漠"
       ],
       "aliases": [],
       "weights": [
@@ -74825,6 +75180,32 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "grassland": {
+      "name": "grassland",
+      "pascalName": "Grassland",
+      "categories": [
+        "nature-grassland-wetland"
+      ],
+      "tags": [
+        "grassland",
+        "草原",
+        "prairie",
+        "steppe",
+        "grass plain",
+        "大草原"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "grater": {
       "name": "grater",
       "pascalName": "Grater",
@@ -75292,6 +75673,31 @@
         "购物清单",
         "买菜清单",
         "食材清单"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "groundwater": {
+      "name": "groundwater",
+      "pascalName": "Groundwater",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "groundwater",
+        "地下水",
+        "aquifer",
+        "underground water",
+        "含水层"
       ],
       "aliases": [],
       "weights": [
@@ -80587,6 +80993,31 @@
         "火锅",
         "鸳鸯锅",
         "涮锅"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "hot-spring": {
+      "name": "hot-spring",
+      "pascalName": "HotSpring",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "hot spring",
+        "温泉",
+        "onsen",
+        "thermal spring",
+        "温泉池"
       ],
       "aliases": [],
       "weights": [
@@ -94921,6 +95352,31 @@
         "盯人",
         "人盯人",
         "盯防"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "mangrove": {
+      "name": "mangrove",
+      "pascalName": "Mangrove",
+      "categories": [
+        "nature-grassland-wetland"
+      ],
+      "tags": [
+        "mangrove",
+        "红树林",
+        "mangrove tree",
+        "coastal swamp forest",
+        "红树"
       ],
       "aliases": [],
       "weights": [
@@ -111406,6 +111862,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "peatland": {
+      "name": "peatland",
+      "pascalName": "Peatland",
+      "categories": [
+        "nature-grassland-wetland"
+      ],
+      "tags": [
+        "peatland",
+        "泥炭地",
+        "peat bog",
+        "moor",
+        "泥炭沼泽"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "pedestrian-crossing-sign": {
       "name": "pedestrian-crossing-sign",
       "pascalName": "PedestrianCrossingSign",
@@ -116666,6 +117147,31 @@
         "gymnastics",
         "鞍马",
         "体操器械"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "pond": {
+      "name": "pond",
+      "pascalName": "Pond",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "pond",
+        "池塘",
+        "small lake",
+        "lily pond",
+        "水塘"
       ],
       "aliases": [],
       "weights": [
@@ -122281,6 +122787,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "rainforest": {
+      "name": "rainforest",
+      "pascalName": "Rainforest",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "rainforest",
+        "热带雨林",
+        "jungle",
+        "tropical forest",
+        "丛林"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "rainwater": {
       "name": "rainwater",
       "pascalName": "Rainwater",
@@ -124479,6 +125010,31 @@
         "冗余",
         "备份",
         "副本"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "reeds": {
+      "name": "reeds",
+      "pascalName": "Reeds",
+      "categories": [
+        "nature-grassland-wetland"
+      ],
+      "tags": [
+        "reeds",
+        "芦苇",
+        "cattails",
+        "bulrush",
+        "香蒲"
       ],
       "aliases": [],
       "weights": [
@@ -126916,6 +127472,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "reservoir": {
+      "name": "reservoir",
+      "pascalName": "Reservoir",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "reservoir",
+        "水库",
+        "water storage",
+        "lake reservoir",
+        "蓄水池"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "reset": {
       "name": "reset",
       "pascalName": "Reset",
@@ -128882,6 +129463,31 @@
         "drainage basin",
         "watershed",
         "流域"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "riverbank": {
+      "name": "riverbank",
+      "pascalName": "Riverbank",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "riverbank",
+        "河岸",
+        "bank",
+        "shore",
+        "河堤"
       ],
       "aliases": [],
       "weights": [
@@ -132645,6 +133251,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "salt-flat": {
+      "name": "salt-flat",
+      "pascalName": "SaltFlat",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "salt flat",
+        "盐滩",
+        "salt pan",
+        "salt desert",
+        "盐湖滩"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "same-day-delivery": {
       "name": "same-day-delivery",
       "pascalName": "SameDayDelivery",
@@ -132878,6 +133509,31 @@
         "dune",
         "sand hill",
         "沙山"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "sandstorm": {
+      "name": "sandstorm",
+      "pascalName": "Sandstorm",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "sandstorm",
+        "沙尘",
+        "dust storm",
+        "sand storm",
+        "沙暴"
       ],
       "aliases": [],
       "weights": [
@@ -133166,6 +133822,31 @@
         "steam room",
         "桑拿",
         "蒸汽房"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "savanna": {
+      "name": "savanna",
+      "pascalName": "Savanna",
+      "categories": [
+        "nature-grassland-wetland"
+      ],
+      "tags": [
+        "savanna",
+        "稀树草原",
+        "acacia",
+        "african plains",
+        "热带草原"
       ],
       "aliases": [],
       "weights": [
@@ -134937,6 +135618,31 @@
         "硬毛刷",
         "刷子",
         "清洁刷"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "scrubland": {
+      "name": "scrubland",
+      "pascalName": "Scrubland",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "scrubland",
+        "灌丛荒漠",
+        "shrubland",
+        "brush",
+        "灌丛"
       ],
       "aliases": [],
       "weights": [
@@ -146581,6 +147287,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "spring-water": {
+      "name": "spring-water",
+      "pascalName": "SpringWater",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "spring water",
+        "泉水",
+        "spring",
+        "natural spring",
+        "泉眼"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "springboard-diving": {
       "name": "springboard-diving",
       "pascalName": "SpringboardDiving",
@@ -152141,6 +152872,32 @@
         "sport utility vehicle",
         "crossover",
         "运动型多用途车"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "swamp": {
+      "name": "swamp",
+      "pascalName": "Swamp",
+      "categories": [
+        "nature-grassland-wetland"
+      ],
+      "tags": [
+        "swamp",
+        "沼泽",
+        "marsh",
+        "bog",
+        "bayou",
+        "泥沼"
       ],
       "aliases": [],
       "weights": [
@@ -159507,7 +160264,8 @@
       "pascalName": "Trail",
       "categories": [
         "sports-hiking-trekking",
-        "sports-outdoor-adventure"
+        "sports-outdoor-adventure",
+        "nature-forest-woodland"
       ],
       "tags": [
         "trail",
@@ -159517,7 +160275,9 @@
         "步道",
         "小径"
       ],
-      "aliases": [],
+      "aliases": [
+        "forest-path"
+      ],
       "weights": [
         "thin",
         "light",
@@ -161531,6 +162291,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "tree-stump": {
+      "name": "tree-stump",
+      "pascalName": "TreeStump",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "tree stump",
+        "树桩",
+        "stump",
+        "cut tree",
+        "砍伐后的树桩"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "trekking-pole": {
       "name": "trekking-pole",
       "pascalName": "TrekkingPole",
@@ -162365,6 +163150,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "tundra": {
+      "name": "tundra",
+      "pascalName": "Tundra",
+      "categories": [
+        "nature-grassland-wetland"
+      ],
+      "tags": [
+        "tundra",
+        "苔原",
+        "arctic plain",
+        "permafrost plain",
+        "冻原"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "tunnel": {
       "name": "tunnel",
       "pascalName": "Tunnel",
@@ -162872,6 +163682,31 @@
         "床底收纳",
         "床下收纳箱",
         "床底抽屉"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "undergrowth": {
+      "name": "undergrowth",
+      "pascalName": "Undergrowth",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "undergrowth",
+        "林下植被",
+        "underbrush",
+        "forest floor plants",
+        "下层植被"
       ],
       "aliases": [],
       "weights": [
@@ -170030,6 +170865,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "water-cycle": {
+      "name": "water-cycle",
+      "pascalName": "WaterCycle",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "water cycle",
+        "水循环",
+        "hydrological cycle",
+        "evaporation",
+        "降水循环"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "water-dispenser": {
       "name": "water-dispenser",
       "pascalName": "WaterDispenser",
@@ -170571,6 +171431,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "waterfall": {
+      "name": "waterfall",
+      "pascalName": "Waterfall",
+      "categories": [
+        "nature-rivers-lakes"
+      ],
+      "tags": [
+        "waterfall",
+        "瀑布",
+        "cascade",
+        "falls",
+        "飞瀑"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "watering-can": {
       "name": "watering-can",
       "pascalName": "WateringCan",
@@ -171011,6 +171896,31 @@
       "introducedIn": "0.1.0",
       "deprecated": false
     },
+    "weathered-rock": {
+      "name": "weathered-rock",
+      "pascalName": "WeatheredRock",
+      "categories": [
+        "nature-desert-drylands"
+      ],
+      "tags": [
+        "weathered rock",
+        "风化岩",
+        "hoodoo",
+        "rock pillar",
+        "风蚀岩"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
     "webcam": {
       "name": "webcam",
       "pascalName": "Webcam",
@@ -171411,6 +172321,31 @@
         "湿滑场地",
         "积水场地",
         "湿场"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "wetland": {
+      "name": "wetland",
+      "pascalName": "Wetland",
+      "categories": [
+        "nature-grassland-wetland"
+      ],
+      "tags": [
+        "wetland",
+        "湿地",
+        "marshland",
+        "wet meadow",
+        "沼泽地"
       ],
       "aliases": [],
       "weights": [
@@ -172822,6 +173757,56 @@
         "木地板",
         "实木地板",
         "复合地板"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "wood-log": {
+      "name": "wood-log",
+      "pascalName": "WoodLog",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "wood log",
+        "原木",
+        "log",
+        "timber log",
+        "木头"
+      ],
+      "aliases": [],
+      "weights": [
+        "thin",
+        "light",
+        "regular",
+        "bold",
+        "fill",
+        "duotone"
+      ],
+      "introducedIn": "0.1.0",
+      "deprecated": false
+    },
+    "woodland": {
+      "name": "woodland",
+      "pascalName": "Woodland",
+      "categories": [
+        "nature-forest-woodland"
+      ],
+      "tags": [
+        "woodland",
+        "林地",
+        "woods",
+        "open forest",
+        "树林"
       ],
       "aliases": [],
       "weights": [

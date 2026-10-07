@@ -1,8 +1,8 @@
 {
   "schema": "hertls/icon-library-coverage/v1",
-  "generated_at": "2026-10-07T09:37:04.433Z",
+  "generated_at": "2026-10-07T10:04:21.674Z",
   "catalog": {
-    "functional_icons": 6178,
+    "functional_icons": 6217,
     "brand_logos": 244
   },
   "summary": {
@@ -284,187 +284,23 @@
       "document_rows": 667,
       "unique_desired_keys": 653,
       "duplicate_rows": 14,
-      "implemented_direct": 113,
-      "implemented_alias": 15,
+      "implemented_direct": 152,
+      "implemented_alias": 17,
       "defined_not_built": 0,
       "asset_incomplete": 0,
       "package_missing": 0,
       "site_missing": 0,
-      "missing": 525,
+      "missing": 484,
       "naming_conflicts": 0,
-      "six_weight_complete": 113,
-      "react_components": 113,
-      "react_exports": 113,
-      "website_visible_keys": 128,
+      "six_weight_complete": 152,
+      "react_components": 152,
+      "react_exports": 152,
+      "website_visible_keys": 169,
       "invalid_input": 0,
-      "website_visible_sections": 38,
+      "website_visible_sections": 39,
       "status": "IMPLEMENTATION_PARTIAL",
       "next_action": "author_missing",
       "problem_keys": [
-        {
-          "key": "desert",
-          "status": "MISSING"
-        },
-        {
-          "key": "cactus",
-          "status": "MISSING"
-        },
-        {
-          "key": "gobi",
-          "status": "MISSING"
-        },
-        {
-          "key": "badlands",
-          "status": "MISSING"
-        },
-        {
-          "key": "dry-riverbed",
-          "status": "MISSING"
-        },
-        {
-          "key": "weathered-rock",
-          "status": "MISSING"
-        },
-        {
-          "key": "sandstorm",
-          "status": "MISSING"
-        },
-        {
-          "key": "salt-flat",
-          "status": "MISSING"
-        },
-        {
-          "key": "scrubland",
-          "status": "MISSING"
-        },
-        {
-          "key": "camel",
-          "status": "MISSING"
-        },
-        {
-          "key": "conifer-forest",
-          "status": "MISSING"
-        },
-        {
-          "key": "deciduous-forest",
-          "status": "MISSING"
-        },
-        {
-          "key": "rainforest",
-          "status": "MISSING"
-        },
-        {
-          "key": "bamboo-forest",
-          "status": "MISSING"
-        },
-        {
-          "key": "woodland",
-          "status": "MISSING"
-        },
-        {
-          "key": "forest-path",
-          "status": "MISSING"
-        },
-        {
-          "key": "tree-stump",
-          "status": "MISSING"
-        },
-        {
-          "key": "fallen-leaves",
-          "status": "MISSING"
-        },
-        {
-          "key": "wood-log",
-          "status": "MISSING"
-        },
-        {
-          "key": "canopy",
-          "status": "MISSING"
-        },
-        {
-          "key": "undergrowth",
-          "status": "MISSING"
-        },
-        {
-          "key": "grassland",
-          "status": "MISSING"
-        },
-        {
-          "key": "savanna",
-          "status": "MISSING"
-        },
-        {
-          "key": "tundra",
-          "status": "MISSING"
-        },
-        {
-          "key": "wetland",
-          "status": "MISSING"
-        },
-        {
-          "key": "swamp",
-          "status": "MISSING"
-        },
-        {
-          "key": "peatland",
-          "status": "MISSING"
-        },
-        {
-          "key": "reeds",
-          "status": "MISSING"
-        },
-        {
-          "key": "mangrove",
-          "status": "MISSING"
-        },
-        {
-          "key": "creek",
-          "status": "MISSING"
-        },
-        {
-          "key": "pond",
-          "status": "MISSING"
-        },
-        {
-          "key": "waterfall",
-          "status": "MISSING"
-        },
-        {
-          "key": "spring-water",
-          "status": "MISSING"
-        },
-        {
-          "key": "hot-spring",
-          "status": "MISSING"
-        },
-        {
-          "key": "geyser",
-          "status": "MISSING"
-        },
-        {
-          "key": "estuary",
-          "status": "MISSING"
-        },
-        {
-          "key": "riverbank",
-          "status": "MISSING"
-        },
-        {
-          "key": "dam",
-          "status": "MISSING"
-        },
-        {
-          "key": "reservoir",
-          "status": "MISSING"
-        },
-        {
-          "key": "groundwater",
-          "status": "MISSING"
-        },
-        {
-          "key": "water-cycle",
-          "status": "MISSING"
-        },
         {
           "key": "coast",
           "status": "MISSING"
@@ -2402,7 +2238,7 @@
           "status": "MISSING"
         }
       ],
-      "coverage_percent": 19.6
+      "coverage_percent": 25.88
     },
     {
       "id": "food",
