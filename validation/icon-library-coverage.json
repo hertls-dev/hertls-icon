@@ -1,15 +1,15 @@
 {
   "schema": "hertls/icon-library-coverage/v1",
-  "generated_at": "2026-10-06T04:46:09.793Z",
+  "generated_at": "2026-10-07T05:52:33.323Z",
   "catalog": {
-    "functional_icons": 5091,
+    "functional_icons": 5816,
     "brand_logos": 244
   },
   "summary": {
     "domains_total": 17,
-    "domains_complete": 6,
+    "domains_complete": 7,
     "active_complete": 6,
-    "planned_absent": 10,
+    "planned_absent": 9,
     "exact_regular_geometry_duplicate_groups": 16
   },
   "domains": [
@@ -197,1682 +197,1650 @@
       "document_rows": 665,
       "unique_desired_keys": 620,
       "duplicate_rows": 45,
-      "implemented_direct": 196,
-      "implemented_alias": 17,
+      "implemented_direct": 563,
+      "implemented_alias": 57,
       "defined_not_built": 0,
       "asset_incomplete": 0,
       "package_missing": 0,
       "site_missing": 0,
-      "missing": 407,
+      "missing": 0,
       "naming_conflicts": 0,
-      "six_weight_complete": 196,
-      "react_components": 196,
-      "react_exports": 196,
-      "website_visible_keys": 213,
+      "six_weight_complete": 563,
+      "react_components": 563,
+      "react_exports": 563,
+      "website_visible_keys": 620,
       "invalid_input": 0,
-      "website_visible_sections": 31,
-      "status": "IMPLEMENTATION_PARTIAL",
-      "next_action": "author_missing",
-      "problem_keys": [
-        {
-          "key": "cardiology",
-          "status": "MISSING"
-        },
-        {
-          "key": "neurology",
-          "status": "MISSING"
-        },
-        {
-          "key": "oncology",
-          "status": "MISSING"
-        },
-        {
-          "key": "orthopedics",
-          "status": "MISSING"
-        },
-        {
-          "key": "pediatrics",
-          "status": "MISSING"
-        },
-        {
-          "key": "obstetrics",
-          "status": "MISSING"
-        },
-        {
-          "key": "gynecology",
-          "status": "MISSING"
-        },
-        {
-          "key": "dermatology",
-          "status": "MISSING"
-        },
-        {
-          "key": "ophthalmology",
-          "status": "MISSING"
-        },
-        {
-          "key": "ent-department",
-          "status": "MISSING"
-        },
-        {
-          "key": "dentistry",
-          "status": "MISSING"
-        },
-        {
-          "key": "psychiatry",
-          "status": "MISSING"
-        },
-        {
-          "key": "radiology-department",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgery-department",
-          "status": "MISSING"
-        },
-        {
-          "key": "emergency-department",
-          "status": "MISSING"
-        },
-        {
-          "key": "internal-medicine",
-          "status": "MISSING"
-        },
-        {
-          "key": "hospital-building",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-center",
-          "status": "MISSING"
-        },
-        {
-          "key": "emergency-room",
-          "status": "MISSING"
-        },
-        {
-          "key": "operating-room",
-          "status": "MISSING"
-        },
-        {
-          "key": "intensive-care-unit",
-          "status": "MISSING"
-        },
-        {
-          "key": "hospital-ward",
-          "status": "MISSING"
-        },
-        {
-          "key": "hospital-pharmacy",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-laboratory",
-          "status": "MISSING"
-        },
-        {
-          "key": "radiology-room",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-reception",
-          "status": "MISSING"
-        },
-        {
-          "key": "nurse-station",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-waiting-room",
-          "status": "MISSING"
-        },
-        {
-          "key": "isolation-room",
-          "status": "MISSING"
-        },
-        {
-          "key": "outpatient-clinic",
-          "status": "MISSING"
-        },
-        {
-          "key": "inpatient-department",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgeon",
-          "status": "MISSING"
-        },
-        {
-          "key": "dentist",
-          "status": "MISSING"
-        },
-        {
-          "key": "pharmacist",
-          "status": "MISSING"
-        },
-        {
-          "key": "paramedic",
-          "status": "MISSING"
-        },
-        {
-          "key": "therapist",
-          "status": "MISSING"
-        },
-        {
-          "key": "radiologist",
-          "status": "MISSING"
-        },
-        {
-          "key": "lab-technician",
-          "status": "MISSING"
-        },
-        {
-          "key": "midwife",
-          "status": "MISSING"
-        },
-        {
-          "key": "nutritionist",
-          "status": "MISSING"
-        },
-        {
-          "key": "psychologist",
-          "status": "MISSING"
-        },
-        {
-          "key": "veterinarian",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-assistant",
-          "status": "MISSING"
-        },
-        {
-          "key": "inpatient",
-          "status": "MISSING"
-        },
-        {
-          "key": "outpatient",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-bed",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-id",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-monitoring",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-transfer",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "care-plan",
-          "status": "MISSING"
-        },
-        {
-          "key": "bedside-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-discharge",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-admission",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-safety",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-education",
-          "status": "MISSING"
-        },
-        {
-          "key": "family-consultation",
-          "status": "MISSING"
-        },
-        {
-          "key": "cpr",
-          "status": "MISSING"
-        },
-        {
-          "key": "defibrillator",
-          "status": "MISSING"
-        },
-        {
-          "key": "rescue-breathing",
-          "status": "MISSING"
-        },
-        {
-          "key": "tourniquet",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-splint",
-          "status": "MISSING"
-        },
-        {
-          "key": "stretcher",
-          "status": "MISSING"
-        },
-        {
-          "key": "emergency-blanket",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-triage",
-          "status": "MISSING"
-        },
-        {
-          "key": "trauma-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "poison-control",
-          "status": "MISSING"
-        },
-        {
-          "key": "trauma-shears",
-          "status": "MISSING"
-        },
-        {
-          "key": "emergency-response-medical",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgery",
-          "status": "MISSING"
-        },
-        {
-          "key": "scalpel",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgical-scissors",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgical-forceps",
-          "status": "MISSING"
-        },
-        {
-          "key": "anesthesia",
-          "status": "MISSING"
-        },
-        {
-          "key": "anesthesia-mask",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgical-light",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgical-table",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgical-incision",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgical-sutures",
-          "status": "MISSING"
-        },
-        {
-          "key": "sterile-gloves",
-          "status": "MISSING"
-        },
-        {
-          "key": "surgical-drill",
-          "status": "MISSING"
-        },
-        {
-          "key": "laparoscopy",
-          "status": "MISSING"
-        },
-        {
-          "key": "organ-transplant",
-          "status": "MISSING"
-        },
-        {
-          "key": "postoperative-recovery",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-treatment",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "infusion",
-          "status": "MISSING"
-        },
-        {
-          "key": "injection",
-          "status": "MISSING"
-        },
-        {
-          "key": "intravenous-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "dialysis",
-          "status": "MISSING"
-        },
-        {
-          "key": "radiation-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "chemotherapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "oxygen-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "wound-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "physical-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "occupational-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "speech-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "respiratory-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "heat-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "cold-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "medication",
-          "status": "MISSING"
-        },
-        {
-          "key": "pill",
-          "status": "MISSING"
-        },
-        {
-          "key": "capsule",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-tablet",
-          "status": "MISSING"
-        },
-        {
-          "key": "prescription",
-          "status": "MISSING"
-        },
-        {
-          "key": "medicine-bottle",
-          "status": "MISSING"
-        },
-        {
-          "key": "blister-pack",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-dose",
-          "status": "MISSING"
-        },
-        {
-          "key": "dosage-schedule",
-          "status": "MISSING"
-        },
-        {
-          "key": "prescription-refill",
-          "status": "MISSING"
-        },
-        {
-          "key": "vaccine",
-          "status": "MISSING"
-        },
-        {
-          "key": "insulin",
-          "status": "MISSING"
-        },
-        {
-          "key": "inhaler",
-          "status": "MISSING"
-        },
-        {
-          "key": "eye-drops",
-          "status": "MISSING"
-        },
-        {
-          "key": "ointment",
-          "status": "MISSING"
-        },
-        {
-          "key": "antibiotic",
-          "status": "MISSING"
-        },
-        {
-          "key": "painkiller",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-thermometer",
-          "status": "MISSING"
-        },
-        {
-          "key": "sphygmomanometer",
-          "status": "MISSING"
-        },
-        {
-          "key": "pulse-oximeter",
-          "status": "MISSING"
-        },
-        {
-          "key": "glucometer",
-          "status": "MISSING"
-        },
-        {
-          "key": "ecg-monitor",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-monitor",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-ventilator",
-          "status": "MISSING"
-        },
-        {
-          "key": "infusion-pump",
-          "status": "MISSING"
-        },
-        {
-          "key": "syringe-pump",
-          "status": "MISSING"
-        },
-        {
-          "key": "dialysis-machine",
-          "status": "MISSING"
-        },
-        {
-          "key": "ultrasound-machine",
-          "status": "MISSING"
-        },
-        {
-          "key": "x-ray-machine",
-          "status": "MISSING"
-        },
-        {
-          "key": "mri-machine",
-          "status": "MISSING"
-        },
-        {
-          "key": "ct-scanner",
-          "status": "MISSING"
-        },
-        {
-          "key": "nebulizer",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-suction",
-          "status": "MISSING"
-        },
-        {
-          "key": "hospital-bed",
-          "status": "MISSING"
-        },
-        {
-          "key": "icu-bed",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-bedside-table",
-          "status": "MISSING"
-        },
-        {
-          "key": "nurse-call",
-          "status": "MISSING"
-        },
-        {
-          "key": "bed-rail",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-gown",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-meal-tray",
-          "status": "MISSING"
-        },
-        {
-          "key": "ward-round",
-          "status": "MISSING"
-        },
-        {
-          "key": "ward-number",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-isolation",
-          "status": "MISSING"
-        },
-        {
-          "key": "hospital-visitor",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-discharge",
-          "status": "MISSING"
-        },
-        {
-          "key": "bed-occupancy",
-          "status": "MISSING"
-        },
-        {
-          "key": "inpatient-chart",
-          "status": "MISSING"
-        },
-        {
-          "key": "ward-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-schedule",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-check-in",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-referral",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-follow-up",
-          "status": "MISSING"
-        },
-        {
-          "key": "teleconsultation",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-queue",
-          "status": "MISSING"
-        },
-        {
-          "key": "appointment-reminder-medical",
-          "status": "MISSING"
-        },
-        {
-          "key": "appointment-cancelled-medical",
-          "status": "MISSING"
-        },
-        {
-          "key": "prescription-renewal",
-          "status": "MISSING"
-        },
-        {
-          "key": "outpatient-record",
-          "status": "MISSING"
-        },
-        {
-          "key": "outpatient-payment",
-          "status": "MISSING"
-        },
-        {
-          "key": "outpatient-test",
-          "status": "MISSING"
-        },
-        {
-          "key": "pregnancy",
-          "status": "MISSING"
-        },
-        {
-          "key": "pregnant-person",
-          "status": "MISSING"
-        },
-        {
-          "key": "fetus",
-          "status": "MISSING"
-        },
-        {
-          "key": "prenatal-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "pregnancy-ultrasound",
-          "status": "MISSING"
-        },
-        {
-          "key": "childbirth",
-          "status": "MISSING"
-        },
-        {
-          "key": "labor-delivery",
-          "status": "MISSING"
-        },
-        {
-          "key": "maternity-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "breastfeeding",
-          "status": "MISSING"
-        },
-        {
-          "key": "fertility",
-          "status": "MISSING"
-        },
-        {
-          "key": "contraception",
-          "status": "MISSING"
-        },
-        {
-          "key": "menstrual-cycle",
-          "status": "MISSING"
-        },
-        {
-          "key": "sperm",
-          "status": "MISSING"
-        },
-        {
-          "key": "embryo",
-          "status": "MISSING"
-        },
-        {
-          "key": "newborn",
-          "status": "MISSING"
-        },
-        {
-          "key": "postpartum-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "pediatrician",
-          "status": "MISSING"
-        },
-        {
-          "key": "pediatric-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "child-vaccine",
-          "status": "MISSING"
-        },
-        {
-          "key": "growth-chart",
-          "status": "MISSING"
-        },
-        {
-          "key": "baby-weight",
-          "status": "MISSING"
-        },
-        {
-          "key": "baby-temperature",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-incubator",
-          "status": "MISSING"
-        },
-        {
-          "key": "neonatal-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "child-development",
-          "status": "MISSING"
-        },
-        {
-          "key": "pediatric-medication",
-          "status": "MISSING"
-        },
-        {
-          "key": "pediatric-bed",
-          "status": "MISSING"
-        },
-        {
-          "key": "senior-person",
-          "status": "MISSING"
-        },
-        {
-          "key": "geriatric-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "walking-cane",
-          "status": "MISSING"
-        },
-        {
-          "key": "hearing-aid",
-          "status": "MISSING"
-        },
-        {
-          "key": "dentures",
-          "status": "MISSING"
-        },
-        {
-          "key": "memory-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "fall-risk",
-          "status": "MISSING"
-        },
-        {
-          "key": "home-medical-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "medication-reminder",
-          "status": "MISSING"
-        },
-        {
-          "key": "mobility-aid",
-          "status": "MISSING"
-        },
-        {
-          "key": "senior-checkup",
-          "status": "MISSING"
-        },
-        {
-          "key": "long-term-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "nursing-home",
-          "status": "MISSING"
-        },
-        {
-          "key": "tooth",
-          "status": "MISSING"
-        },
-        {
-          "key": "teeth",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-check",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-cleaning",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-drill",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-mirror",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-chair",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-x-ray",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-braces",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-implant",
-          "status": "MISSING"
-        },
-        {
-          "key": "tooth-extraction",
-          "status": "MISSING"
-        },
-        {
-          "key": "root-canal",
-          "status": "MISSING"
-        },
-        {
-          "key": "dental-cavity",
-          "status": "MISSING"
-        },
-        {
-          "key": "gum",
-          "status": "MISSING"
-        },
-        {
-          "key": "mouth",
-          "status": "MISSING"
-        },
-        {
-          "key": "eye-test",
-          "status": "MISSING"
-        },
-        {
-          "key": "eyeglasses",
-          "status": "MISSING"
-        },
-        {
-          "key": "contact-lens",
-          "status": "MISSING"
-        },
-        {
-          "key": "retina",
-          "status": "MISSING"
-        },
-        {
-          "key": "cataract",
-          "status": "MISSING"
-        },
-        {
-          "key": "glaucoma",
-          "status": "MISSING"
-        },
-        {
-          "key": "blindness",
-          "status": "MISSING"
-        },
-        {
-          "key": "low-vision",
-          "status": "MISSING"
-        },
-        {
-          "key": "color-blindness",
-          "status": "MISSING"
-        },
-        {
-          "key": "visual-field-test",
-          "status": "MISSING"
-        },
-        {
-          "key": "slit-lamp",
-          "status": "MISSING"
-        },
-        {
-          "key": "eye-pressure",
-          "status": "MISSING"
-        },
-        {
-          "key": "ear",
-          "status": "MISSING"
-        },
-        {
-          "key": "hearing",
-          "status": "MISSING"
-        },
-        {
-          "key": "hearing-test",
-          "status": "MISSING"
-        },
-        {
-          "key": "cochlear-implant",
-          "status": "MISSING"
-        },
-        {
-          "key": "otoscope",
-          "status": "MISSING"
-        },
-        {
-          "key": "human-nose",
-          "status": "MISSING"
-        },
-        {
-          "key": "sinus",
-          "status": "MISSING"
-        },
-        {
-          "key": "throat",
-          "status": "MISSING"
-        },
-        {
-          "key": "tonsils",
-          "status": "MISSING"
-        },
-        {
-          "key": "voice-health",
-          "status": "MISSING"
-        },
-        {
-          "key": "sense-of-smell",
-          "status": "MISSING"
-        },
-        {
-          "key": "ear-infection",
-          "status": "MISSING"
-        },
-        {
-          "key": "tinnitus",
-          "status": "MISSING"
-        },
-        {
-          "key": "vertigo",
-          "status": "MISSING"
-        },
-        {
-          "key": "nasal-congestion",
-          "status": "MISSING"
-        },
-        {
-          "key": "mental-health",
-          "status": "MISSING"
-        },
-        {
-          "key": "psychology",
-          "status": "MISSING"
-        },
-        {
-          "key": "therapy-session",
-          "status": "MISSING"
-        },
-        {
-          "key": "counseling",
-          "status": "MISSING"
-        },
-        {
-          "key": "panic-attack",
-          "status": "MISSING"
-        },
-        {
-          "key": "mood",
-          "status": "MISSING"
-        },
-        {
-          "key": "sleep-disorder",
-          "status": "MISSING"
-        },
-        {
-          "key": "addiction",
-          "status": "MISSING"
-        },
-        {
-          "key": "crisis-support",
-          "status": "MISSING"
-        },
-        {
-          "key": "mental-health-hotline",
-          "status": "MISSING"
-        },
-        {
-          "key": "exercise-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "prosthetic-limb",
-          "status": "MISSING"
-        },
-        {
-          "key": "orthotic",
-          "status": "MISSING"
-        },
-        {
-          "key": "crutches",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-parallel-bars",
-          "status": "MISSING"
-        },
-        {
-          "key": "gait-training",
-          "status": "MISSING"
-        },
-        {
-          "key": "balance-training",
-          "status": "MISSING"
-        },
-        {
-          "key": "range-of-motion",
-          "status": "MISSING"
-        },
-        {
-          "key": "rehabilitation-plan",
-          "status": "MISSING"
-        },
-        {
-          "key": "functional-assessment",
-          "status": "MISSING"
-        },
-        {
-          "key": "wheelchair-user",
-          "status": "MISSING"
-        },
-        {
-          "key": "braille",
-          "status": "MISSING"
-        },
-        {
-          "key": "prosthetic-arm",
-          "status": "MISSING"
-        },
-        {
-          "key": "prosthetic-leg",
-          "status": "MISSING"
-        },
-        {
-          "key": "service-dog",
-          "status": "MISSING"
-        },
-        {
-          "key": "communication-board",
-          "status": "MISSING"
-        },
-        {
-          "key": "accessible-healthcare",
-          "status": "MISSING"
-        },
-        {
-          "key": "diet",
-          "status": "MISSING"
-        },
-        {
-          "key": "vitamin",
-          "status": "MISSING"
-        },
-        {
-          "key": "mineral",
-          "status": "MISSING"
-        },
-        {
-          "key": "dietary-fiber",
-          "status": "MISSING"
-        },
-        {
-          "key": "dietary-restriction",
-          "status": "MISSING"
-        },
-        {
-          "key": "feeding-tube",
-          "status": "MISSING"
-        },
-        {
-          "key": "clinical-nutrition",
-          "status": "MISSING"
-        },
-        {
-          "key": "wellness",
-          "status": "MISSING"
-        },
-        {
-          "key": "preventive-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "vaccination",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-screening",
-          "status": "MISSING"
-        },
-        {
-          "key": "stress-management",
-          "status": "MISSING"
-        },
-        {
-          "key": "smoking-cessation",
-          "status": "MISSING"
-        },
-        {
-          "key": "healthy-diet",
-          "status": "MISSING"
-        },
-        {
-          "key": "sun-protection",
-          "status": "MISSING"
-        },
-        {
-          "key": "handwashing",
-          "status": "MISSING"
-        },
-        {
-          "key": "annual-checkup",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-goal",
-          "status": "MISSING"
-        },
-        {
-          "key": "wellness-reminder",
-          "status": "MISSING"
-        },
-        {
-          "key": "infection-control",
-          "status": "MISSING"
-        },
-        {
-          "key": "hand-sanitizer",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-mask",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-gloves",
-          "status": "MISSING"
-        },
-        {
-          "key": "quarantine",
-          "status": "MISSING"
-        },
-        {
-          "key": "disinfection",
-          "status": "MISSING"
-        },
-        {
-          "key": "sterilization",
-          "status": "MISSING"
-        },
-        {
-          "key": "biohazard",
-          "status": "MISSING"
-        },
-        {
-          "key": "sharps-container",
-          "status": "MISSING"
-        },
-        {
-          "key": "contact-precautions",
-          "status": "MISSING"
-        },
-        {
-          "key": "droplet-precautions",
-          "status": "MISSING"
-        },
-        {
-          "key": "airborne-precautions",
-          "status": "MISSING"
-        },
-        {
-          "key": "infection-protection",
-          "status": "MISSING"
-        },
-        {
-          "key": "public-health",
-          "status": "MISSING"
-        },
-        {
-          "key": "epidemiology",
-          "status": "MISSING"
-        },
-        {
-          "key": "disease-outbreak",
-          "status": "MISSING"
-        },
-        {
-          "key": "disease-surveillance",
-          "status": "MISSING"
-        },
-        {
-          "key": "vaccination-campaign",
-          "status": "MISSING"
-        },
-        {
-          "key": "community-health",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-education",
-          "status": "MISSING"
-        },
-        {
-          "key": "sanitation",
-          "status": "MISSING"
-        },
-        {
-          "key": "clean-water-health",
-          "status": "MISSING"
-        },
-        {
-          "key": "maternal-child-health",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-emergency-preparedness",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-statistics",
-          "status": "MISSING"
-        },
-        {
-          "key": "contact-tracing",
-          "status": "MISSING"
-        },
-        {
-          "key": "population-screening",
-          "status": "MISSING"
-        },
-        {
-          "key": "public-health-supplies",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-policy",
-          "status": "MISSING"
-        },
-        {
-          "key": "telemedicine",
-          "status": "MISSING"
-        },
-        {
-          "key": "video-consultation",
-          "status": "MISSING"
-        },
-        {
-          "key": "remote-patient-monitoring",
-          "status": "MISSING"
-        },
-        {
-          "key": "digital-health",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-app",
-          "status": "MISSING"
-        },
-        {
-          "key": "online-pharmacy",
-          "status": "MISSING"
-        },
-        {
-          "key": "e-prescription",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-wearable",
-          "status": "MISSING"
-        },
-        {
-          "key": "connected-medical-device",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-chat",
-          "status": "MISSING"
-        },
-        {
-          "key": "tele-icu",
-          "status": "MISSING"
-        },
-        {
-          "key": "remote-diagnosis",
-          "status": "MISSING"
-        },
-        {
-          "key": "home-health-monitoring",
-          "status": "MISSING"
-        },
-        {
-          "key": "remote-follow-up",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-data-sync",
-          "status": "MISSING"
-        },
-        {
-          "key": "remote-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "electronic-health-record",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-chart",
-          "status": "MISSING"
-        },
-        {
-          "key": "clinical-note",
-          "status": "MISSING"
-        },
-        {
-          "key": "prescription-record",
-          "status": "MISSING"
-        },
-        {
-          "key": "lab-report",
-          "status": "MISSING"
-        },
-        {
-          "key": "imaging-report",
-          "status": "MISSING"
-        },
-        {
-          "key": "discharge-summary",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-consent",
-          "status": "MISSING"
-        },
-        {
-          "key": "allergy-record",
-          "status": "MISSING"
-        },
-        {
-          "key": "medication-list",
-          "status": "MISSING"
-        },
-        {
-          "key": "diagnosis-code",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-data",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-record-share",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-privacy",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-insurance",
-          "status": "MISSING"
-        },
-        {
-          "key": "insurance-card",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-claim",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-bill",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-invoice",
-          "status": "MISSING"
-        },
-        {
-          "key": "copay",
-          "status": "MISSING"
-        },
-        {
-          "key": "deductible",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-reimbursement",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-preauthorization",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-coverage",
-          "status": "MISSING"
-        },
-        {
-          "key": "health-benefit",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-billing-code",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-payment",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-cost-estimate",
-          "status": "MISSING"
-        },
-        {
-          "key": "claim-denied",
-          "status": "MISSING"
-        },
-        {
-          "key": "claim-approved",
-          "status": "MISSING"
-        },
-        {
-          "key": "dna",
-          "status": "MISSING"
-        },
-        {
-          "key": "gene",
-          "status": "MISSING"
-        },
-        {
-          "key": "genome",
-          "status": "MISSING"
-        },
-        {
-          "key": "chromosome",
-          "status": "MISSING"
-        },
-        {
-          "key": "genetic-test",
-          "status": "MISSING"
-        },
-        {
-          "key": "gene-sequencing",
-          "status": "MISSING"
-        },
-        {
-          "key": "stem-cell",
-          "status": "MISSING"
-        },
-        {
-          "key": "molecule",
-          "status": "MISSING"
-        },
-        {
-          "key": "biotechnology",
-          "status": "MISSING"
-        },
-        {
-          "key": "gene-therapy",
-          "status": "MISSING"
-        },
-        {
-          "key": "crispr",
-          "status": "MISSING"
-        },
-        {
-          "key": "biomarker",
-          "status": "MISSING"
-        },
-        {
-          "key": "bioinformatics",
-          "status": "MISSING"
-        },
-        {
-          "key": "cell-culture",
-          "status": "MISSING"
-        },
-        {
-          "key": "veterinary-care",
-          "status": "MISSING"
-        },
-        {
-          "key": "animal-hospital",
-          "status": "MISSING"
-        },
-        {
-          "key": "pet-vaccine",
-          "status": "MISSING"
-        },
-        {
-          "key": "pet-medication",
-          "status": "MISSING"
-        },
-        {
-          "key": "animal-x-ray",
-          "status": "MISSING"
-        },
-        {
-          "key": "animal-surgery",
-          "status": "MISSING"
-        },
-        {
-          "key": "livestock-health",
-          "status": "MISSING"
-        },
-        {
-          "key": "pet-checkup",
-          "status": "MISSING"
-        },
-        {
-          "key": "animal-laboratory",
-          "status": "MISSING"
-        },
-        {
-          "key": "veterinary-record",
-          "status": "MISSING"
-        },
-        {
-          "key": "animal-emergency",
-          "status": "MISSING"
-        },
-        {
-          "key": "animal-stethoscope",
-          "status": "MISSING"
-        },
-        {
-          "key": "animal-care-medical",
-          "status": "MISSING"
-        },
-        {
-          "key": "veterinary-pharmacy",
-          "status": "MISSING"
-        },
-        {
-          "key": "animal-rehabilitation",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-alert",
-          "status": "MISSING"
-        },
-        {
-          "key": "critical-patient",
-          "status": "MISSING"
-        },
-        {
-          "key": "stable-patient",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-improving",
-          "status": "MISSING"
-        },
-        {
-          "key": "patient-deteriorating",
-          "status": "MISSING"
-        },
-        {
-          "key": "critical-lab-result",
-          "status": "MISSING"
-        },
-        {
-          "key": "medication-due",
-          "status": "MISSING"
-        },
-        {
-          "key": "medication-missed",
-          "status": "MISSING"
-        },
-        {
-          "key": "allergy-alert",
-          "status": "MISSING"
-        },
-        {
-          "key": "infection-alert",
-          "status": "MISSING"
-        },
-        {
-          "key": "code-blue",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-code-red",
-          "status": "MISSING"
-        },
-        {
-          "key": "isolation-required",
-          "status": "MISSING"
-        },
-        {
-          "key": "discharge-ready",
-          "status": "MISSING"
-        },
-        {
-          "key": "medical-device-alert",
-          "status": "MISSING"
-        }
-      ],
-      "coverage_percent": 34.35
+      "website_visible_sections": 42,
+      "status": "COMPLETE",
+      "next_action": "none",
+      "problem_keys": [],
+      "coverage_percent": 100
     },
     {
       "id": "transport",
       "label": "Transportation, Maps & Travel",
       "priority": "P0",
       "document": "docs/library-transport-travel-icon.md",
-      "registered": false,
-      "section_count": 0,
-      "document_rows": 0,
-      "unique_desired_keys": 0,
-      "duplicate_rows": 0,
-      "implemented_direct": 0,
-      "implemented_alias": 0,
+      "registered": true,
+      "section_count": 47,
+      "document_rows": 930,
+      "unique_desired_keys": 900,
+      "duplicate_rows": 30,
+      "implemented_direct": 416,
+      "implemented_alias": 85,
       "defined_not_built": 0,
       "asset_incomplete": 0,
       "package_missing": 0,
       "site_missing": 0,
-      "missing": 0,
-      "invalid_input": 0,
+      "missing": 399,
       "naming_conflicts": 0,
-      "six_weight_complete": 0,
-      "react_components": 0,
-      "react_exports": 0,
-      "website_visible_keys": 0,
-      "website_visible_sections": 0,
-      "status": "ABSENT",
-      "next_action": "create_manifest",
-      "problem_keys": [],
-      "coverage_percent": 0
+      "six_weight_complete": 416,
+      "react_components": 416,
+      "react_exports": 416,
+      "website_visible_keys": 501,
+      "invalid_input": 0,
+      "website_visible_sections": 41,
+      "status": "IMPLEMENTATION_PARTIAL",
+      "next_action": "author_missing",
+      "problem_keys": [
+        {
+          "key": "current-location",
+          "status": "MISSING"
+        },
+        {
+          "key": "my-location",
+          "status": "MISSING"
+        },
+        {
+          "key": "gps-signal",
+          "status": "MISSING"
+        },
+        {
+          "key": "gps-off",
+          "status": "MISSING"
+        },
+        {
+          "key": "location-on",
+          "status": "MISSING"
+        },
+        {
+          "key": "location-off",
+          "status": "MISSING"
+        },
+        {
+          "key": "location-share",
+          "status": "MISSING"
+        },
+        {
+          "key": "location-history",
+          "status": "MISSING"
+        },
+        {
+          "key": "live-location",
+          "status": "MISSING"
+        },
+        {
+          "key": "latitude-longitude",
+          "status": "MISSING"
+        },
+        {
+          "key": "location-accuracy",
+          "status": "MISSING"
+        },
+        {
+          "key": "crosshair-location",
+          "status": "MISSING"
+        },
+        {
+          "key": "north-direction",
+          "status": "MISSING"
+        },
+        {
+          "key": "location-search",
+          "status": "MISSING"
+        },
+        {
+          "key": "location-add",
+          "status": "MISSING"
+        },
+        {
+          "key": "location-check",
+          "status": "MISSING"
+        },
+        {
+          "key": "turn-by-turn",
+          "status": "MISSING"
+        },
+        {
+          "key": "navigation-start",
+          "status": "MISSING"
+        },
+        {
+          "key": "navigation-stop",
+          "status": "MISSING"
+        },
+        {
+          "key": "recalculate-route",
+          "status": "MISSING"
+        },
+        {
+          "key": "compass-rose",
+          "status": "MISSING"
+        },
+        {
+          "key": "north-arrow",
+          "status": "MISSING"
+        },
+        {
+          "key": "signpost",
+          "status": "MISSING"
+        },
+        {
+          "key": "direction-sign",
+          "status": "MISSING"
+        },
+        {
+          "key": "bear-left",
+          "status": "MISSING"
+        },
+        {
+          "key": "bear-right",
+          "status": "MISSING"
+        },
+        {
+          "key": "sharp-left",
+          "status": "MISSING"
+        },
+        {
+          "key": "sharp-right",
+          "status": "MISSING"
+        },
+        {
+          "key": "roundabout-exit",
+          "status": "MISSING"
+        },
+        {
+          "key": "keep-lane",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-destination",
+          "status": "MISSING"
+        },
+        {
+          "key": "arrival-flag",
+          "status": "MISSING"
+        },
+        {
+          "key": "voice-guidance",
+          "status": "MISSING"
+        },
+        {
+          "key": "heading",
+          "status": "MISSING"
+        },
+        {
+          "key": "route-planning",
+          "status": "MISSING"
+        },
+        {
+          "key": "add-stop",
+          "status": "MISSING"
+        },
+        {
+          "key": "multi-stop-route",
+          "status": "MISSING"
+        },
+        {
+          "key": "alternative-route",
+          "status": "MISSING"
+        },
+        {
+          "key": "fastest-route",
+          "status": "MISSING"
+        },
+        {
+          "key": "shortest-route",
+          "status": "MISSING"
+        },
+        {
+          "key": "eco-route",
+          "status": "MISSING"
+        },
+        {
+          "key": "avoid-tolls",
+          "status": "MISSING"
+        },
+        {
+          "key": "avoid-highways",
+          "status": "MISSING"
+        },
+        {
+          "key": "avoid-ferries",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-time",
+          "status": "MISSING"
+        },
+        {
+          "key": "estimated-arrival",
+          "status": "MISSING"
+        },
+        {
+          "key": "route-distance",
+          "status": "MISSING"
+        },
+        {
+          "key": "round-trip",
+          "status": "MISSING"
+        },
+        {
+          "key": "one-way-trip",
+          "status": "MISSING"
+        },
+        {
+          "key": "departure-time",
+          "status": "MISSING"
+        },
+        {
+          "key": "arrival-time",
+          "status": "MISSING"
+        },
+        {
+          "key": "saved-route",
+          "status": "MISSING"
+        },
+        {
+          "key": "route-share",
+          "status": "MISSING"
+        },
+        {
+          "key": "road-traffic",
+          "status": "MISSING"
+        },
+        {
+          "key": "live-traffic",
+          "status": "MISSING"
+        },
+        {
+          "key": "traffic-jam",
+          "status": "MISSING"
+        },
+        {
+          "key": "heavy-traffic",
+          "status": "MISSING"
+        },
+        {
+          "key": "light-traffic",
+          "status": "MISSING"
+        },
+        {
+          "key": "slow-traffic",
+          "status": "MISSING"
+        },
+        {
+          "key": "traffic-flow",
+          "status": "MISSING"
+        },
+        {
+          "key": "accident",
+          "status": "MISSING"
+        },
+        {
+          "key": "construction-zone",
+          "status": "MISSING"
+        },
+        {
+          "key": "road-hazard",
+          "status": "MISSING"
+        },
+        {
+          "key": "flooded-road",
+          "status": "MISSING"
+        },
+        {
+          "key": "icy-road",
+          "status": "MISSING"
+        },
+        {
+          "key": "foggy-road",
+          "status": "MISSING"
+        },
+        {
+          "key": "detour",
+          "status": "MISSING"
+        },
+        {
+          "key": "traffic-delay",
+          "status": "MISSING"
+        },
+        {
+          "key": "congestion-map",
+          "status": "MISSING"
+        },
+        {
+          "key": "incident-report",
+          "status": "MISSING"
+        },
+        {
+          "key": "police-checkpoint",
+          "status": "MISSING"
+        },
+        {
+          "key": "speed-trap",
+          "status": "MISSING"
+        },
+        {
+          "key": "road-condition",
+          "status": "MISSING"
+        },
+        {
+          "key": "public-transport",
+          "status": "MISSING"
+        },
+        {
+          "key": "transit-card",
+          "status": "MISSING"
+        },
+        {
+          "key": "transit-pass",
+          "status": "MISSING"
+        },
+        {
+          "key": "fare",
+          "status": "MISSING"
+        },
+        {
+          "key": "transit-card-top-up",
+          "status": "MISSING"
+        },
+        {
+          "key": "timetable",
+          "status": "MISSING"
+        },
+        {
+          "key": "real-time-arrival",
+          "status": "MISSING"
+        },
+        {
+          "key": "transit-transfer",
+          "status": "MISSING"
+        },
+        {
+          "key": "route-number",
+          "status": "MISSING"
+        },
+        {
+          "key": "service-alert",
+          "status": "MISSING"
+        },
+        {
+          "key": "service-suspended",
+          "status": "MISSING"
+        },
+        {
+          "key": "crowd-level",
+          "status": "MISSING"
+        },
+        {
+          "key": "accessible-transit",
+          "status": "MISSING"
+        },
+        {
+          "key": "bike-on-transit",
+          "status": "MISSING"
+        },
+        {
+          "key": "night-service",
+          "status": "MISSING"
+        },
+        {
+          "key": "express-service",
+          "status": "MISSING"
+        },
+        {
+          "key": "ticket-validator",
+          "status": "MISSING"
+        },
+        {
+          "key": "mobile-ticket",
+          "status": "MISSING"
+        },
+        {
+          "key": "contactless-fare",
+          "status": "MISSING"
+        },
+        {
+          "key": "airplane-front",
+          "status": "MISSING"
+        },
+        {
+          "key": "airliner",
+          "status": "MISSING"
+        },
+        {
+          "key": "jet",
+          "status": "MISSING"
+        },
+        {
+          "key": "private-jet",
+          "status": "MISSING"
+        },
+        {
+          "key": "propeller-plane",
+          "status": "MISSING"
+        },
+        {
+          "key": "cargo-plane",
+          "status": "MISSING"
+        },
+        {
+          "key": "seaplane",
+          "status": "MISSING"
+        },
+        {
+          "key": "glider",
+          "status": "MISSING"
+        },
+        {
+          "key": "hot-air-balloon",
+          "status": "MISSING"
+        },
+        {
+          "key": "airship",
+          "status": "MISSING"
+        },
+        {
+          "key": "takeoff",
+          "status": "MISSING"
+        },
+        {
+          "key": "landing",
+          "status": "MISSING"
+        },
+        {
+          "key": "airplane-wing",
+          "status": "MISSING"
+        },
+        {
+          "key": "cockpit",
+          "status": "MISSING"
+        },
+        {
+          "key": "jet-engine",
+          "status": "MISSING"
+        },
+        {
+          "key": "airport",
+          "status": "MISSING"
+        },
+        {
+          "key": "airport-terminal",
+          "status": "MISSING"
+        },
+        {
+          "key": "control-tower",
+          "status": "MISSING"
+        },
+        {
+          "key": "runway",
+          "status": "MISSING"
+        },
+        {
+          "key": "boarding-gate",
+          "status": "MISSING"
+        },
+        {
+          "key": "check-in-counter",
+          "status": "MISSING"
+        },
+        {
+          "key": "airport-security",
+          "status": "MISSING"
+        },
+        {
+          "key": "baggage-claim",
+          "status": "MISSING"
+        },
+        {
+          "key": "baggage-carousel",
+          "status": "MISSING"
+        },
+        {
+          "key": "departures",
+          "status": "MISSING"
+        },
+        {
+          "key": "arrivals",
+          "status": "MISSING"
+        },
+        {
+          "key": "airport-lounge",
+          "status": "MISSING"
+        },
+        {
+          "key": "duty-free",
+          "status": "MISSING"
+        },
+        {
+          "key": "transfer-desk",
+          "status": "MISSING"
+        },
+        {
+          "key": "jet-bridge",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-board",
+          "status": "MISSING"
+        },
+        {
+          "key": "airport-parking",
+          "status": "MISSING"
+        },
+        {
+          "key": "airport-train",
+          "status": "MISSING"
+        },
+        {
+          "key": "boarding-pass",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-ticket",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-booking",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-search",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-status",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-delayed",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-cancelled",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-on-time",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-departure",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-arrival",
+          "status": "MISSING"
+        },
+        {
+          "key": "connecting-flight",
+          "status": "MISSING"
+        },
+        {
+          "key": "layover",
+          "status": "MISSING"
+        },
+        {
+          "key": "seat-selection",
+          "status": "MISSING"
+        },
+        {
+          "key": "window-seat",
+          "status": "MISSING"
+        },
+        {
+          "key": "aisle-seat",
+          "status": "MISSING"
+        },
+        {
+          "key": "cabin-class",
+          "status": "MISSING"
+        },
+        {
+          "key": "business-class",
+          "status": "MISSING"
+        },
+        {
+          "key": "economy-class",
+          "status": "MISSING"
+        },
+        {
+          "key": "in-flight-meal",
+          "status": "MISSING"
+        },
+        {
+          "key": "in-flight-wifi",
+          "status": "MISSING"
+        },
+        {
+          "key": "carry-on",
+          "status": "MISSING"
+        },
+        {
+          "key": "checked-baggage",
+          "status": "MISSING"
+        },
+        {
+          "key": "boarding",
+          "status": "MISSING"
+        },
+        {
+          "key": "deplaning",
+          "status": "MISSING"
+        },
+        {
+          "key": "flight-change",
+          "status": "MISSING"
+        },
+        {
+          "key": "frequent-flyer",
+          "status": "MISSING"
+        },
+        {
+          "key": "cruise-ship",
+          "status": "MISSING"
+        },
+        {
+          "key": "cargo-ship",
+          "status": "MISSING"
+        },
+        {
+          "key": "container-ship",
+          "status": "MISSING"
+        },
+        {
+          "key": "tanker-ship",
+          "status": "MISSING"
+        },
+        {
+          "key": "fishing-boat",
+          "status": "MISSING"
+        },
+        {
+          "key": "motorboat",
+          "status": "MISSING"
+        },
+        {
+          "key": "speedboat",
+          "status": "MISSING"
+        },
+        {
+          "key": "rowboat",
+          "status": "MISSING"
+        },
+        {
+          "key": "submarine",
+          "status": "MISSING"
+        },
+        {
+          "key": "tugboat",
+          "status": "MISSING"
+        },
+        {
+          "key": "lifeboat",
+          "status": "MISSING"
+        },
+        {
+          "key": "ship-wheel",
+          "status": "MISSING"
+        },
+        {
+          "key": "lighthouse",
+          "status": "MISSING"
+        },
+        {
+          "key": "buoy",
+          "status": "MISSING"
+        },
+        {
+          "key": "lifebuoy",
+          "status": "MISSING"
+        },
+        {
+          "key": "nautical-chart",
+          "status": "MISSING"
+        },
+        {
+          "key": "seaport",
+          "status": "MISSING"
+        },
+        {
+          "key": "harbor",
+          "status": "MISSING"
+        },
+        {
+          "key": "pier",
+          "status": "MISSING"
+        },
+        {
+          "key": "boat-dock",
+          "status": "MISSING"
+        },
+        {
+          "key": "marina",
+          "status": "MISSING"
+        },
+        {
+          "key": "ferry-terminal",
+          "status": "MISSING"
+        },
+        {
+          "key": "cruise-terminal",
+          "status": "MISSING"
+        },
+        {
+          "key": "container-terminal",
+          "status": "MISSING"
+        },
+        {
+          "key": "shipping-container",
+          "status": "MISSING"
+        },
+        {
+          "key": "mooring",
+          "status": "MISSING"
+        },
+        {
+          "key": "berth",
+          "status": "MISSING"
+        },
+        {
+          "key": "port-gate",
+          "status": "MISSING"
+        },
+        {
+          "key": "breakwater",
+          "status": "MISSING"
+        },
+        {
+          "key": "ship-loading",
+          "status": "MISSING"
+        },
+        {
+          "key": "dry-dock",
+          "status": "MISSING"
+        },
+        {
+          "key": "freight",
+          "status": "MISSING"
+        },
+        {
+          "key": "cargo",
+          "status": "MISSING"
+        },
+        {
+          "key": "air-cargo",
+          "status": "MISSING"
+        },
+        {
+          "key": "sea-freight",
+          "status": "MISSING"
+        },
+        {
+          "key": "road-freight",
+          "status": "MISSING"
+        },
+        {
+          "key": "rail-freight",
+          "status": "MISSING"
+        },
+        {
+          "key": "intermodal",
+          "status": "MISSING"
+        },
+        {
+          "key": "distribution-center",
+          "status": "MISSING"
+        },
+        {
+          "key": "cross-dock",
+          "status": "MISSING"
+        },
+        {
+          "key": "shipment-tracking",
+          "status": "MISSING"
+        },
+        {
+          "key": "bill-of-lading",
+          "status": "MISSING"
+        },
+        {
+          "key": "customs-clearance",
+          "status": "MISSING"
+        },
+        {
+          "key": "freight-weight",
+          "status": "MISSING"
+        },
+        {
+          "key": "freight-quote",
+          "status": "MISSING"
+        },
+        {
+          "key": "dangerous-goods",
+          "status": "MISSING"
+        },
+        {
+          "key": "fragile-cargo",
+          "status": "MISSING"
+        },
+        {
+          "key": "temperature-controlled",
+          "status": "MISSING"
+        },
+        {
+          "key": "courier",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-person",
+          "status": "MISSING"
+        },
+        {
+          "key": "parcel-locker",
+          "status": "MISSING"
+        },
+        {
+          "key": "pickup-station",
+          "status": "MISSING"
+        },
+        {
+          "key": "doorstep-delivery",
+          "status": "MISSING"
+        },
+        {
+          "key": "contactless-delivery",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-drone",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-robot",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-bike",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-scooter",
+          "status": "MISSING"
+        },
+        {
+          "key": "food-delivery",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-time",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-tracking",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivered",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-failed",
+          "status": "MISSING"
+        },
+        {
+          "key": "return-package",
+          "status": "MISSING"
+        },
+        {
+          "key": "delivery-signature",
+          "status": "MISSING"
+        },
+        {
+          "key": "same-day-delivery",
+          "status": "MISSING"
+        },
+        {
+          "key": "express-delivery",
+          "status": "MISSING"
+        },
+        {
+          "key": "car-rental",
+          "status": "MISSING"
+        },
+        {
+          "key": "car-sharing",
+          "status": "MISSING"
+        },
+        {
+          "key": "rental-pickup",
+          "status": "MISSING"
+        },
+        {
+          "key": "rental-return",
+          "status": "MISSING"
+        },
+        {
+          "key": "rental-agreement",
+          "status": "MISSING"
+        },
+        {
+          "key": "rental-key",
+          "status": "MISSING"
+        },
+        {
+          "key": "unlock-vehicle",
+          "status": "MISSING"
+        },
+        {
+          "key": "lock-vehicle",
+          "status": "MISSING"
+        },
+        {
+          "key": "vehicle-reservation",
+          "status": "MISSING"
+        },
+        {
+          "key": "hourly-rental",
+          "status": "MISSING"
+        },
+        {
+          "key": "rental-deposit",
+          "status": "MISSING"
+        },
+        {
+          "key": "rental-insurance",
+          "status": "MISSING"
+        },
+        {
+          "key": "fleet",
+          "status": "MISSING"
+        },
+        {
+          "key": "car-subscription",
+          "status": "MISSING"
+        },
+        {
+          "key": "rental-counter",
+          "status": "MISSING"
+        },
+        {
+          "key": "damage-check",
+          "status": "MISSING"
+        },
+        {
+          "key": "autonomous-car",
+          "status": "MISSING"
+        },
+        {
+          "key": "self-driving",
+          "status": "MISSING"
+        },
+        {
+          "key": "robotaxi",
+          "status": "MISSING"
+        },
+        {
+          "key": "lidar",
+          "status": "MISSING"
+        },
+        {
+          "key": "radar-sensor",
+          "status": "MISSING"
+        },
+        {
+          "key": "vehicle-camera",
+          "status": "MISSING"
+        },
+        {
+          "key": "sensor-fusion",
+          "status": "MISSING"
+        },
+        {
+          "key": "driver-assist",
+          "status": "MISSING"
+        },
+        {
+          "key": "autopilot",
+          "status": "MISSING"
+        },
+        {
+          "key": "hands-free-driving",
+          "status": "MISSING"
+        },
+        {
+          "key": "lane-detection",
+          "status": "MISSING"
+        },
+        {
+          "key": "obstacle-detection",
+          "status": "MISSING"
+        },
+        {
+          "key": "pedestrian-detection",
+          "status": "MISSING"
+        },
+        {
+          "key": "v2x-communication",
+          "status": "MISSING"
+        },
+        {
+          "key": "connected-car",
+          "status": "MISSING"
+        },
+        {
+          "key": "remote-driving",
+          "status": "MISSING"
+        },
+        {
+          "key": "autonomous-shuttle",
+          "status": "MISSING"
+        },
+        {
+          "key": "takeover-request",
+          "status": "MISSING"
+        },
+        {
+          "key": "driving-automation-level",
+          "status": "MISSING"
+        },
+        {
+          "key": "hd-map",
+          "status": "MISSING"
+        },
+        {
+          "key": "accessible-vehicle",
+          "status": "MISSING"
+        },
+        {
+          "key": "wheelchair-ramp",
+          "status": "MISSING"
+        },
+        {
+          "key": "wheelchair-lift",
+          "status": "MISSING"
+        },
+        {
+          "key": "low-floor-bus",
+          "status": "MISSING"
+        },
+        {
+          "key": "accessible-entrance",
+          "status": "MISSING"
+        },
+        {
+          "key": "tactile-paving",
+          "status": "MISSING"
+        },
+        {
+          "key": "guide-dog",
+          "status": "MISSING"
+        },
+        {
+          "key": "audio-announcement",
+          "status": "MISSING"
+        },
+        {
+          "key": "accessible-elevator",
+          "status": "MISSING"
+        },
+        {
+          "key": "step-free-route",
+          "status": "MISSING"
+        },
+        {
+          "key": "assistance-request",
+          "status": "MISSING"
+        },
+        {
+          "key": "seat-belt",
+          "status": "MISSING"
+        },
+        {
+          "key": "airbag",
+          "status": "MISSING"
+        },
+        {
+          "key": "child-car-seat",
+          "status": "MISSING"
+        },
+        {
+          "key": "breakdown-triangle",
+          "status": "MISSING"
+        },
+        {
+          "key": "emergency-hammer",
+          "status": "MISSING"
+        },
+        {
+          "key": "roadside-assistance",
+          "status": "MISSING"
+        },
+        {
+          "key": "breakdown",
+          "status": "MISSING"
+        },
+        {
+          "key": "car-crash",
+          "status": "MISSING"
+        },
+        {
+          "key": "fire-truck",
+          "status": "MISSING"
+        },
+        {
+          "key": "police-car",
+          "status": "MISSING"
+        },
+        {
+          "key": "rescue-helicopter",
+          "status": "MISSING"
+        },
+        {
+          "key": "emergency-call-car",
+          "status": "MISSING"
+        },
+        {
+          "key": "coast-guard",
+          "status": "MISSING"
+        },
+        {
+          "key": "drunk-driving",
+          "status": "MISSING"
+        },
+        {
+          "key": "speeding",
+          "status": "MISSING"
+        },
+        {
+          "key": "distracted-driving",
+          "status": "MISSING"
+        },
+        {
+          "key": "safe-distance",
+          "status": "MISSING"
+        },
+        {
+          "key": "itinerary",
+          "status": "MISSING"
+        },
+        {
+          "key": "trip",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-calendar",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-budget",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-checklist",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-booking",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-guide",
+          "status": "MISSING"
+        },
+        {
+          "key": "trip-duration",
+          "status": "MISSING"
+        },
+        {
+          "key": "packing-list",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-documents",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-insurance",
+          "status": "MISSING"
+        },
+        {
+          "key": "wishlist-destination",
+          "status": "MISSING"
+        },
+        {
+          "key": "holiday",
+          "status": "MISSING"
+        },
+        {
+          "key": "road-trip",
+          "status": "MISSING"
+        },
+        {
+          "key": "group-travel",
+          "status": "MISSING"
+        },
+        {
+          "key": "solo-travel",
+          "status": "MISSING"
+        },
+        {
+          "key": "family-travel",
+          "status": "MISSING"
+        },
+        {
+          "key": "suitcase",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-backpack",
+          "status": "MISSING"
+        },
+        {
+          "key": "duffel-bag",
+          "status": "MISSING"
+        },
+        {
+          "key": "luggage-tag",
+          "status": "MISSING"
+        },
+        {
+          "key": "luggage-lock",
+          "status": "MISSING"
+        },
+        {
+          "key": "luggage-scale",
+          "status": "MISSING"
+        },
+        {
+          "key": "luggage-cart",
+          "status": "MISSING"
+        },
+        {
+          "key": "lost-luggage",
+          "status": "MISSING"
+        },
+        {
+          "key": "oversized-baggage",
+          "status": "MISSING"
+        },
+        {
+          "key": "baggage-allowance",
+          "status": "MISSING"
+        },
+        {
+          "key": "luggage-wrap",
+          "status": "MISSING"
+        },
+        {
+          "key": "garment-bag",
+          "status": "MISSING"
+        },
+        {
+          "key": "packing-cube",
+          "status": "MISSING"
+        },
+        {
+          "key": "hostel",
+          "status": "MISSING"
+        },
+        {
+          "key": "motel",
+          "status": "MISSING"
+        },
+        {
+          "key": "resort",
+          "status": "MISSING"
+        },
+        {
+          "key": "guesthouse",
+          "status": "MISSING"
+        },
+        {
+          "key": "bed-and-breakfast",
+          "status": "MISSING"
+        },
+        {
+          "key": "vacation-rental",
+          "status": "MISSING"
+        },
+        {
+          "key": "serviced-apartment",
+          "status": "MISSING"
+        },
+        {
+          "key": "room-key",
+          "status": "MISSING"
+        },
+        {
+          "key": "hotel-check-in",
+          "status": "MISSING"
+        },
+        {
+          "key": "hotel-check-out",
+          "status": "MISSING"
+        },
+        {
+          "key": "reception",
+          "status": "MISSING"
+        },
+        {
+          "key": "room-service",
+          "status": "MISSING"
+        },
+        {
+          "key": "hotel-booking",
+          "status": "MISSING"
+        },
+        {
+          "key": "single-room",
+          "status": "MISSING"
+        },
+        {
+          "key": "double-room",
+          "status": "MISSING"
+        },
+        {
+          "key": "twin-room",
+          "status": "MISSING"
+        },
+        {
+          "key": "suite",
+          "status": "MISSING"
+        },
+        {
+          "key": "breakfast-included",
+          "status": "MISSING"
+        },
+        {
+          "key": "late-checkout",
+          "status": "MISSING"
+        },
+        {
+          "key": "hotel-rating",
+          "status": "MISSING"
+        },
+        {
+          "key": "attraction",
+          "status": "MISSING"
+        },
+        {
+          "key": "sightseeing",
+          "status": "MISSING"
+        },
+        {
+          "key": "tour-guide",
+          "status": "MISSING"
+        },
+        {
+          "key": "guided-tour",
+          "status": "MISSING"
+        },
+        {
+          "key": "tourist",
+          "status": "MISSING"
+        },
+        {
+          "key": "photo-spot",
+          "status": "MISSING"
+        },
+        {
+          "key": "observation-deck",
+          "status": "MISSING"
+        },
+        {
+          "key": "theme-park",
+          "status": "MISSING"
+        },
+        {
+          "key": "ferris-wheel",
+          "status": "MISSING"
+        },
+        {
+          "key": "roller-coaster",
+          "status": "MISSING"
+        },
+        {
+          "key": "island",
+          "status": "MISSING"
+        },
+        {
+          "key": "beach-holiday",
+          "status": "MISSING"
+        },
+        {
+          "key": "safari",
+          "status": "MISSING"
+        },
+        {
+          "key": "city-tour",
+          "status": "MISSING"
+        },
+        {
+          "key": "sightseeing-bus",
+          "status": "MISSING"
+        },
+        {
+          "key": "tourist-information",
+          "status": "MISSING"
+        },
+        {
+          "key": "souvenir",
+          "status": "MISSING"
+        },
+        {
+          "key": "entrance-ticket",
+          "status": "MISSING"
+        },
+        {
+          "key": "audio-guide",
+          "status": "MISSING"
+        },
+        {
+          "key": "passport-control",
+          "status": "MISSING"
+        },
+        {
+          "key": "border-control",
+          "status": "MISSING"
+        },
+        {
+          "key": "border-crossing",
+          "status": "MISSING"
+        },
+        {
+          "key": "customs",
+          "status": "MISSING"
+        },
+        {
+          "key": "customs-declaration",
+          "status": "MISSING"
+        },
+        {
+          "key": "immigration",
+          "status": "MISSING"
+        },
+        {
+          "key": "id-check",
+          "status": "MISSING"
+        },
+        {
+          "key": "e-gate",
+          "status": "MISSING"
+        },
+        {
+          "key": "visa-application",
+          "status": "MISSING"
+        },
+        {
+          "key": "visa-approved",
+          "status": "MISSING"
+        },
+        {
+          "key": "visa-rejected",
+          "status": "MISSING"
+        },
+        {
+          "key": "entry-stamp",
+          "status": "MISSING"
+        },
+        {
+          "key": "exit-stamp",
+          "status": "MISSING"
+        },
+        {
+          "key": "residence-permit",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-permit",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-agency",
+          "status": "MISSING"
+        },
+        {
+          "key": "currency-exchange",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-sim",
+          "status": "MISSING"
+        },
+        {
+          "key": "roaming",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-adapter",
+          "status": "MISSING"
+        },
+        {
+          "key": "tour-package",
+          "status": "MISSING"
+        },
+        {
+          "key": "booking-confirmation",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-support",
+          "status": "MISSING"
+        },
+        {
+          "key": "airport-transfer",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-wallet",
+          "status": "MISSING"
+        },
+        {
+          "key": "tax-refund",
+          "status": "MISSING"
+        },
+        {
+          "key": "visa-service",
+          "status": "MISSING"
+        },
+        {
+          "key": "luggage-delivery",
+          "status": "MISSING"
+        },
+        {
+          "key": "on-time",
+          "status": "MISSING"
+        },
+        {
+          "key": "trip-delayed",
+          "status": "MISSING"
+        },
+        {
+          "key": "trip-cancelled",
+          "status": "MISSING"
+        },
+        {
+          "key": "service-disruption",
+          "status": "MISSING"
+        },
+        {
+          "key": "transport-strike",
+          "status": "MISSING"
+        },
+        {
+          "key": "weather-disruption",
+          "status": "MISSING"
+        },
+        {
+          "key": "missed-connection",
+          "status": "MISSING"
+        },
+        {
+          "key": "rebooking",
+          "status": "MISSING"
+        },
+        {
+          "key": "refund-request",
+          "status": "MISSING"
+        },
+        {
+          "key": "overbooked",
+          "status": "MISSING"
+        },
+        {
+          "key": "gate-change",
+          "status": "MISSING"
+        },
+        {
+          "key": "platform-change",
+          "status": "MISSING"
+        },
+        {
+          "key": "diversion",
+          "status": "MISSING"
+        },
+        {
+          "key": "schedule-change",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-advisory",
+          "status": "MISSING"
+        },
+        {
+          "key": "travel-ban",
+          "status": "MISSING"
+        },
+        {
+          "key": "waitlist",
+          "status": "MISSING"
+        },
+        {
+          "key": "trip-in-progress",
+          "status": "MISSING"
+        },
+        {
+          "key": "trip-upcoming",
+          "status": "MISSING"
+        },
+        {
+          "key": "trip-completed",
+          "status": "MISSING"
+        }
+      ],
+      "coverage_percent": 55.67
     },
     {
       "id": "education",
@@ -2254,6 +2222,6 @@
       }
     ]
   },
-  "next_domain": "medical",
+  "next_domain": "transport",
   "next_action": "author_missing"
 }

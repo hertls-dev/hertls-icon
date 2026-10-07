@@ -204,6 +204,10 @@ const TOP_LEVEL: Record<string, { en: string; zhDescription: string }> = {
     en: "Medical",
     zhDescription: "医疗、人体、诊断、治疗、药品、康复与公共卫生。",
   },
+  transport: {
+    en: "Transport",
+    zhDescription: "车辆、道路、公共交通、地图导航、航空航海、物流配送与旅行住宿。",
+  },
   logos: { en: "Brand logos", zhDescription: "品牌、产品与公司标志。" },
 };
 

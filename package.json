@@ -6,7 +6,7 @@
   "description": "Hertls expressive 24x24 multi-weight icon system.",
   "scripts": {
     "generate": "node scripts/generate-icons.mjs && node scripts/generate-brands.mjs && node scripts/generate-preview.mjs",
-    "validate": "node scripts/validate-icons.mjs && node scripts/validate-equipment-icons.mjs && node scripts/validate-medical-core.mjs && node scripts/generate-brands.mjs --check && node scripts/sync-equipment-names.mjs --check && node scripts/sync-medical-names.mjs --check && node scripts/sync-taxonomy.mjs --check",
+    "validate": "node scripts/validate-icons.mjs && node scripts/validate-equipment-icons.mjs && node scripts/validate-medical-core.mjs && node scripts/validate-transport-core.mjs && node scripts/generate-brands.mjs --check && node scripts/sync-equipment-names.mjs --check && node scripts/sync-medical-names.mjs --check && node scripts/sync-transport-names.mjs --check && node scripts/sync-taxonomy.mjs --check",
     "typecheck": "node --max-old-space-size=16384 node_modules/typescript/bin/tsc --noEmit",
     "check": "npm run validate && npm run generate && npm run typecheck",
     "dev": "npm run generate && vite",
@@ -15,9 +15,10 @@
     "author": "node scripts/author/build.cjs",
     "audit:keylines": "node scripts/audit-icon-keylines.mjs",
     "coverage": "node scripts/report-icon-library-coverage.mjs",
-    "taxonomy": "node scripts/sync-equipment-names.mjs && node scripts/sync-medical-names.mjs && node scripts/sync-taxonomy.mjs",
+    "taxonomy": "node scripts/sync-equipment-names.mjs && node scripts/sync-medical-names.mjs && node scripts/sync-transport-names.mjs && node scripts/sync-taxonomy.mjs",
     "brands": "node scripts/import-brands.mjs && node scripts/sync-taxonomy.mjs && node scripts/generate-brands.mjs",
-    "validate:medical-core": "node scripts/validate-medical-core.mjs"
+    "validate:medical-core": "node scripts/validate-medical-core.mjs",
+    "validate:transport-core": "node scripts/validate-transport-core.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

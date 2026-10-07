@@ -1,15 +1,15 @@
 # Hertls Icon Library Coverage
 
-Generated: 2026-10-06T04:46:09.793Z
+Generated: 2026-10-07T05:52:33.323Z
 
 ## Summary
 
-- Functional icons: **5091**
+- Functional icons: **5816**
 - Brand logos: **244**
-- Complete domains: **6/17**
+- Complete domains: **7/17**
 - Active domains complete: **6/6**
-- Planned domains absent: **10**
-- Next domain: **medical**
+- Planned domains absent: **9**
+- Next domain: **transport**
 - Next action: **author_missing**
 
 ## Domains
@@ -22,8 +22,8 @@ Generated: 2026-10-06T04:46:09.793Z
 | home | ACTIVE | COMPLETE | 60 | 1780 | 1637 | 1397 | 240 | 0 | 0 | 0 | 0 | 1637 | 100% | none |
 | industrial | ACTIVE | COMPLETE | 20 | 270 | 270 | 256 | 14 | 0 | 0 | 0 | 0 | 270 | 100% | none |
 | brands | ACTIVE | COMPLETE | 14 | 286 | 253 | 244 | 9 | 0 | 0 | 0 | 0 | 253 | 100% | none |
-| medical | P0 | IMPLEMENTATION_PARTIAL | 42 | 665 | 620 | 196 | 17 | 407 | 0 | 0 | 0 | 213 | 34.35% | author_missing |
-| transport | P0 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
+| medical | P0 | COMPLETE | 42 | 665 | 620 | 563 | 57 | 0 | 0 | 0 | 0 | 620 | 100% | none |
+| transport | P0 | IMPLEMENTATION_PARTIAL | 47 | 930 | 900 | 416 | 85 | 399 | 0 | 0 | 0 | 501 | 55.67% | author_missing |
 | education | P0 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
 | nature | P0 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
 | food | P1 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
@@ -36,7 +36,7 @@ Generated: 2026-10-06T04:46:09.793Z
 
 ## Problem Keys
 
-- **medical:** cardiology:MISSING, neurology:MISSING, oncology:MISSING, orthopedics:MISSING, pediatrics:MISSING, obstetrics:MISSING, gynecology:MISSING, dermatology:MISSING, ophthalmology:MISSING, ent-department:MISSING, dentistry:MISSING, psychiatry:MISSING, radiology-department:MISSING, surgery-department:MISSING, emergency-department:MISSING, internal-medicine:MISSING, hospital-building:MISSING, health-center:MISSING, emergency-room:MISSING, operating-room:MISSING (+387 more)
+- **transport:** current-location:MISSING, my-location:MISSING, gps-signal:MISSING, gps-off:MISSING, location-on:MISSING, location-off:MISSING, location-share:MISSING, location-history:MISSING, live-location:MISSING, latitude-longitude:MISSING, location-accuracy:MISSING, crosshair-location:MISSING, north-direction:MISSING, location-search:MISSING, location-add:MISSING, location-check:MISSING, turn-by-turn:MISSING, navigation-start:MISSING, navigation-stop:MISSING, recalculate-route:MISSING (+379 more)
 
 ## Exact Regular-Geometry Groups
 

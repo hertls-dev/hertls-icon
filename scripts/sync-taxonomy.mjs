@@ -6,6 +6,7 @@
 //   home    <- docs/library-home-icon.md      ("## N. Title" bilingual bullet sections), icons
 //   devices <- docs/library-industrial-equipment-icon.md ("## N. Title" bilingual bullet sections), icons
 //   medical <- docs/library-medical-healthcare-icon.md ("## N. Title" bilingual bullet sections), icons
+//   transport <- docs/library-transport-travel-icon.md ("## N. Title" bilingual bullet sections), icons
 //   logos   <- docs/library-brand-icon.md     ("### N. Title" sections), brands in catalog/brands.json
 // The section registry lives in catalog/icons.json for both.
 //
@@ -44,6 +45,13 @@ const TREES = [
   {
     parent: "medical",
     doc: "docs/library-medical-healthcare-icon.md",
+    heading: "## ",
+    retainOrphans: false,
+    entries: catalog.icons,
+  },
+  {
+    parent: "transport",
+    doc: "docs/library-transport-travel-icon.md",
     heading: "## ",
     retainOrphans: false,
     entries: catalog.icons,

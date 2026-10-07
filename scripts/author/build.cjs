@@ -124,7 +124,7 @@ async function main() {
   // File new icons and domain names under the authoritative plan documents after source/catalog updates.
   if (written.length || aliasesChanged) {
     const { execFileSync } = require("node:child_process");
-    for (const script of ["sync-equipment-names.mjs", "sync-medical-names.mjs", "sync-taxonomy.mjs"]) {
+    for (const script of ["sync-equipment-names.mjs", "sync-medical-names.mjs", "sync-transport-names.mjs", "sync-taxonomy.mjs"]) {
       execFileSync(process.execPath, [path.join(root, "scripts", script)], {
         cwd: root,
         stdio: "inherit",

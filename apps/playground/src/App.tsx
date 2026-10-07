@@ -2,6 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   AppWindowIcon,
   ArrowCounterClockwiseIcon,
+  CarIcon,
   DevicesIcon,
   HouseIcon,
   MagnifyingGlassIcon,
@@ -148,6 +149,7 @@ const CATEGORY_ICONS: Record<string, PhosphorIcon> = {
   media: PlayCircleIcon,
   devices: DevicesIcon,
   medical: StethoscopeIcon,
+  transport: CarIcon,
   [UNCATEGORIZED]: QuestionIcon,
 };
 
@@ -354,7 +356,7 @@ export default function App() {
     ),
   ).size;
   const selectedSection = selected?.categories.find(
-    (id) => id.startsWith("devices-") || id.startsWith("medical-"),
+    (id) => id.startsWith("devices-") || id.startsWith("medical-") || id.startsWith("transport-"),
   );
   const selectedLabel =
     (selected && lang === "zh"
