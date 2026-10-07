@@ -1,16 +1,16 @@
 # Hertls Icon Library Coverage
 
-Generated: 2026-10-07T05:52:33.323Z
+Generated: 2026-10-07T09:37:04.433Z
 
 ## Summary
 
-- Functional icons: **5816**
+- Functional icons: **6178**
 - Brand logos: **244**
-- Complete domains: **7/17**
+- Complete domains: **8/17**
 - Active domains complete: **6/6**
-- Planned domains absent: **9**
-- Next domain: **transport**
-- Next action: **author_missing**
+- Planned domains absent: **8**
+- Next domain: **education**
+- Next action: **create_manifest**
 
 ## Domains
 
@@ -23,9 +23,9 @@ Generated: 2026-10-07T05:52:33.323Z
 | industrial | ACTIVE | COMPLETE | 20 | 270 | 270 | 256 | 14 | 0 | 0 | 0 | 0 | 270 | 100% | none |
 | brands | ACTIVE | COMPLETE | 14 | 286 | 253 | 244 | 9 | 0 | 0 | 0 | 0 | 253 | 100% | none |
 | medical | P0 | COMPLETE | 42 | 665 | 620 | 563 | 57 | 0 | 0 | 0 | 0 | 620 | 100% | none |
-| transport | P0 | IMPLEMENTATION_PARTIAL | 47 | 930 | 900 | 416 | 85 | 399 | 0 | 0 | 0 | 501 | 55.67% | author_missing |
+| transport | P0 | COMPLETE | 47 | 930 | 900 | 738 | 162 | 0 | 0 | 0 | 0 | 900 | 100% | none |
 | education | P0 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
-| nature | P0 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
+| nature | P0 | IMPLEMENTATION_PARTIAL | 50 | 667 | 653 | 113 | 15 | 525 | 0 | 0 | 0 | 128 | 19.6% | author_missing |
 | food | P1 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
 | city | P1 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
 | people | P1 | ABSENT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0% | create_manifest |
@@ -36,7 +36,7 @@ Generated: 2026-10-07T05:52:33.323Z
 
 ## Problem Keys
 
-- **transport:** current-location:MISSING, my-location:MISSING, gps-signal:MISSING, gps-off:MISSING, location-on:MISSING, location-off:MISSING, location-share:MISSING, location-history:MISSING, live-location:MISSING, latitude-longitude:MISSING, location-accuracy:MISSING, crosshair-location:MISSING, north-direction:MISSING, location-search:MISSING, location-add:MISSING, location-check:MISSING, turn-by-turn:MISSING, navigation-start:MISSING, navigation-stop:MISSING, recalculate-route:MISSING (+379 more)
+- **nature:** desert:MISSING, cactus:MISSING, gobi:MISSING, badlands:MISSING, dry-riverbed:MISSING, weathered-rock:MISSING, sandstorm:MISSING, salt-flat:MISSING, scrubland:MISSING, camel:MISSING, conifer-forest:MISSING, deciduous-forest:MISSING, rainforest:MISSING, bamboo-forest:MISSING, woodland:MISSING, forest-path:MISSING, tree-stump:MISSING, fallen-leaves:MISSING, wood-log:MISSING, canopy:MISSING (+505 more)
 
 ## Exact Regular-Geometry Groups
 

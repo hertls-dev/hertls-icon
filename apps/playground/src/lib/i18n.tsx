@@ -208,6 +208,10 @@ const TOP_LEVEL: Record<string, { en: string; zhDescription: string }> = {
     en: "Transport",
     zhDescription: "车辆、道路、公共交通、地图导航、航空航海、物流配送与旅行住宿。",
   },
+  nature: {
+    en: "Nature",
+    zhDescription: "地貌、水体、动植物、天气气候、灾害、污染、生态保护与基础天文。",
+  },
   logos: { en: "Brand logos", zhDescription: "品牌、产品与公司标志。" },
 };
 

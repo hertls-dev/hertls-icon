@@ -8,6 +8,7 @@ import catalog from "../../../../catalog/icons.json";
 import equipmentZhNames from "../../../../catalog/equipment.names.zh.json";
 import medicalZhNames from "../../../../catalog/medical.names.zh.json";
 import transportZhNames from "../../../../catalog/transport.names.zh.json";
+import natureZhNames from "../../../../catalog/nature.names.zh.json";
 import zhNames from "../../../../catalog/names.zh.json";
 
 const ZH_ICONS = zhNames.icons as Record<string, string | undefined>;
@@ -15,6 +16,7 @@ const ZH_BRANDS = zhNames.brands as Record<string, string | undefined>;
 const ZH_EQUIPMENT = equipmentZhNames.icons as Record<string, string | undefined>;
 const ZH_MEDICAL = medicalZhNames.icons as Record<string, string | undefined>;
 const ZH_TRANSPORT = transportZhNames.icons as Record<string, string | undefined>;
+const ZH_NATURE = natureZhNames.icons as Record<string, string | undefined>;
 
 function isDomainSection(sectionId: string | undefined, parentId: string) {
   return sectionId === parentId || Boolean(sectionId?.startsWith(`${parentId}-`));
@@ -26,6 +28,7 @@ export function zhName(name: string, brand: boolean, sectionId?: string): string
   if (isDomainSection(sectionId, "devices")) return ZH_EQUIPMENT[name] ?? ZH_ICONS[name];
   if (isDomainSection(sectionId, "medical")) return ZH_MEDICAL[name] ?? ZH_ICONS[name];
   if (isDomainSection(sectionId, "transport")) return ZH_TRANSPORT[name] ?? ZH_ICONS[name];
+  if (isDomainSection(sectionId, "nature")) return ZH_NATURE[name] ?? ZH_ICONS[name];
   return ZH_ICONS[name];
 }
 
@@ -103,7 +106,7 @@ export const ICONS: IconEntry[] = Object.values(catalog.icons)
           ...meta.tags,
           ...meta.aliases,
           ...[meta.name, ...meta.aliases].flatMap((key) =>
-            [ZH_ICONS[key], ZH_EQUIPMENT[key], ZH_MEDICAL[key], ZH_TRANSPORT[key]].filter(
+            [ZH_ICONS[key], ZH_EQUIPMENT[key], ZH_MEDICAL[key], ZH_TRANSPORT[key], ZH_NATURE[key]].filter(
               (value): value is string => Boolean(value),
             ),
           ),

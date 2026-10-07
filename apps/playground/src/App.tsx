@@ -5,6 +5,7 @@ import {
   CarIcon,
   DevicesIcon,
   HouseIcon,
+  LeafIcon,
   MagnifyingGlassIcon,
   MoonIcon,
   PaletteIcon,
@@ -150,6 +151,7 @@ const CATEGORY_ICONS: Record<string, PhosphorIcon> = {
   devices: DevicesIcon,
   medical: StethoscopeIcon,
   transport: CarIcon,
+  nature: LeafIcon,
   [UNCATEGORIZED]: QuestionIcon,
 };
 
@@ -356,7 +358,7 @@ export default function App() {
     ),
   ).size;
   const selectedSection = selected?.categories.find(
-    (id) => id.startsWith("devices-") || id.startsWith("medical-") || id.startsWith("transport-"),
+    (id) => id.startsWith("devices-") || id.startsWith("medical-") || id.startsWith("transport-") || id.startsWith("nature-"),
   );
   const selectedLabel =
     (selected && lang === "zh"
